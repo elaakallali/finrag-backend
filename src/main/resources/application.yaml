@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: finrag
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+
+      chat:
+        options:
+          model: llama3
+
+      embedding:
+        options:
+          model: nomic-embed-text
