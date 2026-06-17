@@ -1,30 +1,92 @@
 package com.talan.finrag.service.impl;
 
-import org.apache.tika.metadata.Metadata;
-import org.apache.tika.parser.AutoDetectParser;
-import org.apache.tika.parser.ParseContext;
-import org.apache.tika.sax.BodyContentHandler;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 @Service
 public class ParsingService {
 
     public String extractText(MultipartFile file) throws Exception {
+        String pythonExe =
+                "parser-service/venv/Scripts/python.exe";
+        Path tempPdf = Files.createTempFile("upload-", ".pdf");
 
-        AutoDetectParser parser = new AutoDetectParser();
+        file.transferTo(tempPdf.toFile());
 
-        BodyContentHandler handler = new BodyContentHandler(-1);
+        System.out.println("PDF reçu : " + tempPdf);
 
-        Metadata metadata = new Metadata();
+        // =========================
+        // 1. Découpage du PDF
+        // =========================
 
-        parser.parse(
-                file.getInputStream(),
-                handler,
-                metadata,
-                new ParseContext()
+        ProcessBuilder splitProcess = new ProcessBuilder(
+                "parser-service\\venv\\Scripts\\python.exe",
+                "parser-service\\split_blocks.py",
+                tempPdf.toAbsolutePath().toString()
         );
 
-        return handler.toString();
+        splitProcess.redirectErrorStream(true);
+
+        Process p1 = splitProcess.start();
+
+        BufferedReader splitReader =
+                new BufferedReader(
+                        new InputStreamReader(p1.getInputStream())
+                );
+
+        String line;
+
+        while ((line = splitReader.readLine()) != null) {
+            System.out.println(line);
+        }
+
+        p1.waitFor();
+
+        System.out.println("Code retour split = " + p1.exitValue());
+        System.out.println("Découpage terminé");
+
+        // =========================
+        // 2. Parsing Docling
+        // =========================
+
+        ProcessBuilder parseProcess = new ProcessBuilder(
+                "parser-service\\venv\\Scripts\\python.exe",
+                "parser-service\\parse_blocks.py"
+        );
+
+        parseProcess.redirectErrorStream(true);
+
+        Process p2 = parseProcess.start();
+
+        BufferedReader parseReader =
+                new BufferedReader(
+                        new InputStreamReader(p2.getInputStream())
+                );
+
+        while ((line = parseReader.readLine()) != null) {
+            System.out.println(line);
+        }
+
+        p2.waitFor();
+
+        System.out.println("Code retour parse = " + p2.exitValue());
+        System.out.println("Parsing terminé");
+
+
+
+        // =========================
+        // 3. Lecture du markdown
+        // =========================
+
+        Path markdownPath =
+                Path.of(System.getProperty("user.dir"))
+                        .resolve("output_final002.md");
+
+        return Files.readString(markdownPath);
     }
 }
