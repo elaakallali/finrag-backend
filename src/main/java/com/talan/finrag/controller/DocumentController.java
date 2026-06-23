@@ -1,6 +1,7 @@
 package com.talan.finrag.controller;
 
-import com.talan.finrag.service.impl.ParsingService;
+import com.talan.finrag.dto.DocumentUploadResponseDto;
+import com.talan.finrag.service.IDocumentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -10,13 +11,10 @@ import org.springframework.web.multipart.MultipartFile;
 @RequiredArgsConstructor
 public class DocumentController {
 
-    private final ParsingService parsingService;
+    private final IDocumentService documentService;
 
     @PostMapping("/upload")
-    public String uploadDocument(
-            @RequestParam("file") MultipartFile file
-    ) throws Exception {
-
-        return parsingService.extractText(file);
+    public DocumentUploadResponseDto uploadDocument(@RequestParam("file") MultipartFile file) throws Exception {
+        return documentService.upload(file);
     }
 }

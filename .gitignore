@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Parser Python ###
+src/main/resources/parser-service/venv/
+src/main/resources/parser-service/blocks/
+src/main/resources/parser-service/work/
+src/main/resources/parser-service/output/
