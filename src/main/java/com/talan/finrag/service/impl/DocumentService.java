@@ -22,7 +22,7 @@ public class DocumentService implements IDocumentService {
     @Override
     public DocumentUploadResponseDto upload(MultipartFile file) throws Exception {
         String document = resolveDocumentName(file);
-        log.info("Traitement du document {}", document);
+        log.info("Traitement du documentt {}", document);
 
         String markdown = parsingService.extractText(file);
         var drafts = chunkingService.chunk(markdown);
