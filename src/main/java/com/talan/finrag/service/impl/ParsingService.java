@@ -7,9 +7,9 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
-
+import com.talan.finrag.service.IParsingService;
 @Service
-public class ParsingService {
+public class ParsingService implements IParsingService {
 
     public String extractText(MultipartFile file) throws Exception {
         String pythonExe =

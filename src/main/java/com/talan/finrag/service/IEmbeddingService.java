@@ -1,4 +1,4 @@
-package com.talan.finrag.service.impl;
+package com.talan.finrag.service;
 
 public interface IEmbeddingService {
 }

@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/embedding")
 @RequiredArgsConstructor
-public class cntrl {
+public class EmbeddingController {
 
     private final EmbeddingService embeddingService;
 
