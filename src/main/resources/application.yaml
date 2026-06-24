@@ -2,17 +2,6 @@ spring:
   application:
     name: finrag
 
-  datasource:
-    url: jdbc:postgresql://localhost:5432/ragdb
-    username: postgres
-    password: postgres
-    driver-class-name: org.postgresql.Driver
-
-  sql:
-    init:
-      mode: always
-      schema-locations: classpath:init-db.sql
-
   servlet:
     multipart:
       max-file-size: 100MB
@@ -24,19 +13,6 @@ spring:
       embedding:
         options:
           model: nomic-embed-text
-    vectorstore:
-      pgvector:
-        initialize-schema: true
-        dimensions: 768
 
 server:
   port: 8081
-
-finrag:
-  parser:
-    base-dir: src/main/resources/parser-service
-    python: venv/Scripts/python.exe
-    scripts:
-      split: split_blocks.py
-      parse: parse_blocks.py
-    output-dir: output

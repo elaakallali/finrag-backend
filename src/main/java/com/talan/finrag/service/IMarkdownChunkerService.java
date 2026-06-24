@@ -9,4 +9,6 @@ public interface IMarkdownChunkerService {
     String normalize(String markdown);
 
     List<Chunk> extractChunks(String normalizedMarkdown);
+
+    List<String> splitByHeading(String markdown);
 }

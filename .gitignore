@@ -33,7 +33,8 @@ build/
 .vscode/
 
 ### Parser Python ###
-src/main/resources/parser-service/venv/
-src/main/resources/parser-service/blocks/
-src/main/resources/parser-service/work/
-src/main/resources/parser-service/output/
+blocks/
+output_final002.md
+src/main/resources/python/venv/
+src/main/resources/python/work/
+src/main/resources/python/output/

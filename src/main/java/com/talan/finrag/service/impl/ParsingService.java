@@ -1,8 +1,6 @@
 package com.talan.finrag.service.impl;
 
-import com.talan.finrag.config.ParserProperties;
 import com.talan.finrag.service.IParsingService;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -14,56 +12,37 @@ import java.nio.file.Path;
 
 @Slf4j
 @Service
-@RequiredArgsConstructor
 public class ParsingService implements IParsingService {
 
-    private final ParserProperties parserProperties;
+    private static final Path PROJECT_ROOT = Path.of(System.getProperty("user.dir"));
+    private static final Path PYTHON = PROJECT_ROOT.resolve("src/main/resources/python/venv/Scripts/python.exe");
+    private static final Path SPLIT_SCRIPT = PROJECT_ROOT.resolve("src/main/resources/python/split_blocks.py");
+    private static final Path PARSE_SCRIPT = PROJECT_ROOT.resolve("src/main/resources/python/parse_blocks.py");
+    private static final Path MARKDOWN_OUTPUT = PROJECT_ROOT.resolve("output_final002.md");
 
     @Override
     public String extractText(MultipartFile file) throws Exception {
-        String filename = file.getOriginalFilename() != null ? file.getOriginalFilename() : "unknown.pdf";
-        Path parserDir = resolvePath(parserProperties.baseDir());
-        Path python = resolveFromBase(parserDir, parserProperties.python());
-        Path splitScript = resolveFromBase(parserDir, parserProperties.scripts().split());
-        Path parseScript = resolveFromBase(parserDir, parserProperties.scripts().parse());
-        Path markdownPath = buildOutputPath(parserDir, filename);
-
-        log.info("Parsing du PDF {} vers {}", filename, markdownPath);
-
         Path tempPdf = Files.createTempFile("upload-", ".pdf");
         file.transferTo(tempPdf.toFile());
 
-        runPythonProcess(parserDir, python, splitScript, tempPdf.toAbsolutePath().toString());
-        runPythonProcess(parserDir, python, parseScript, markdownPath.toAbsolutePath().toString());
+        log.info("PDF reçu : {}", tempPdf);
 
-        log.info("Parsing terminé pour {}", filename);
-        return Files.readString(markdownPath);
+        runPythonProcess(SPLIT_SCRIPT, tempPdf.toAbsolutePath().toString());
+        log.info("Découpage terminé");
+
+        runPythonProcess(PARSE_SCRIPT, MARKDOWN_OUTPUT.toAbsolutePath().toString());
+        log.info("Parsing terminé");
+
+        return Files.readString(MARKDOWN_OUTPUT);
     }
 
-    private Path buildOutputPath(Path parserDir, String originalFilename) throws Exception {
-        String baseName = originalFilename != null && !originalFilename.isBlank()
-                ? originalFilename
-                : "document";
-
-        if (baseName.toLowerCase().endsWith(".pdf")) {
-            baseName = baseName.substring(0, baseName.length() - 4);
-        }
-
-        baseName = baseName.replaceAll("[\\\\/:*?\"<>|]", "_");
-
-        Path outputDir = resolveFromBase(parserDir, parserProperties.outputDir());
-        Files.createDirectories(outputDir);
-        return outputDir.resolve(baseName + ".md");
-    }
-
-    private void runPythonProcess(Path workingDir, Path python, Path script, String... args) throws Exception {
+    private void runPythonProcess(Path script, String... args) throws Exception {
         String[] command = new String[2 + args.length];
-        command[0] = python.toString();
+        command[0] = PYTHON.toString();
         command[1] = script.toString();
         System.arraycopy(args, 0, command, 2, args.length);
 
         ProcessBuilder processBuilder = new ProcessBuilder(command);
-        processBuilder.directory(workingDir.toFile());
         processBuilder.redirectErrorStream(true);
 
         Process process = processBuilder.start();
@@ -77,25 +56,8 @@ public class ParsingService implements IParsingService {
 
         int exitCode = process.waitFor();
         if (exitCode != 0) {
-            log.error("Script {} terminé avec le code {}", script.getFileName(), exitCode);
             throw new IllegalStateException(
                     "Le script " + script.getFileName() + " a échoué avec le code " + exitCode);
         }
-    }
-
-    private Path resolveFromBase(Path baseDir, String configuredPath) {
-        Path path = Path.of(configuredPath);
-        if (path.isAbsolute()) {
-            return path.normalize();
-        }
-        return baseDir.resolve(path).normalize();
-    }
-
-    private Path resolvePath(String configuredPath) {
-        Path path = Path.of(configuredPath);
-        if (!path.isAbsolute()) {
-            path = Path.of(System.getProperty("user.dir")).resolve(path);
-        }
-        return path.normalize();
     }
 }

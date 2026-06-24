@@ -5,8 +5,8 @@ from pathlib import Path
 
 from docling.document_converter import DocumentConverter
 
-BASE_DIR = Path(__file__).resolve().parent
-blocks_dir = BASE_DIR / "blocks"
+PROJECT_ROOT = Path(__file__).resolve().parents[4]
+blocks_dir = PROJECT_ROOT / "blocks"
 
 if len(sys.argv) < 2:
     raise SystemExit("Usage: parse_blocks.py <output_markdown_path>")

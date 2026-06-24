@@ -44,6 +44,29 @@ public class MarkdownChunkerService implements IMarkdownChunkerService {
         return chunks;
     }
 
+    @Override
+    public List<String> splitByHeading(String markdown) {
+        String normalized = normalize(markdown);
+        List<String> sections = new ArrayList<>();
+
+        for (Section section : splitByHeaders(normalized)) {
+            StringBuilder sb = new StringBuilder();
+            if (!section.title().isBlank()) {
+                sb.append("## ").append(section.title()).append("\n\n");
+            }
+            String body = section.body().strip();
+            if (!body.isEmpty()) {
+                sb.append(body);
+            }
+            String formatted = sb.toString().strip();
+            if (!formatted.isEmpty()) {
+                sections.add(formatted);
+            }
+        }
+
+        return sections;
+    }
+
     private List<Section> splitByHeaders(String markdown) {
         List<Section> sections = new ArrayList<>();
         String[] lines = markdown.split("\n", -1);

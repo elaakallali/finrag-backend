@@ -4,8 +4,8 @@ from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
 
-BASE_DIR = Path(__file__).resolve().parent
-blocks_dir = BASE_DIR / "blocks"
+PROJECT_ROOT = Path(__file__).resolve().parents[4]
+blocks_dir = PROJECT_ROOT / "blocks"
 blocks_dir.mkdir(exist_ok=True)
 
 for pdf_file in blocks_dir.glob("*.pdf"):
