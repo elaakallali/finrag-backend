@@ -7,9 +7,12 @@ import com.talan.finrag.service.IDynamicChunkingService;
 import com.talan.finrag.service.IParsingService;
 import com.talan.finrag.service.impl.ChunkingStrategyFactory;
 import com.talan.finrag.service.impl.ParsingService;
-import org.springframework.http.MediaType;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.ArrayList;
@@ -27,47 +30,23 @@ public class DocumentController {
 
     @PostMapping("/upload")
     public List<Chunk> uploadDocument(
-
-            @RequestParam("file")
-            MultipartFile file,
-
-            @RequestParam(defaultValue = "HEADING")
-            String strategy
-
+            @RequestParam("file") MultipartFile file,
+            @RequestParam(defaultValue = "MIXED") String strategy
     ) throws Exception {
-
-        String markdown =
-                parsingService.extractText(file);
-
-        IChunkingService chunkingService =
-                chunkingStrategyFactory.getStrategy(strategy);
-
-        List<String> sections =
-                chunkingService.chunkDocument(markdown);
-
+        String markdown = parsingService.extractText(file);
+        IChunkingService chunkingService = chunkingStrategyFactory.getStrategy(strategy);
+        List<String> sections = chunkingService.chunkDocument(markdown);
         return buildChunks(sections);
     }
 
     @PostMapping("/upload/chunks")
     public List<Chunk> uploadDocumentChunks(
-
-            @RequestParam("file")
-            MultipartFile file,
-
-            @RequestParam(defaultValue = "HEADING")
-            String strategy
-
+            @RequestParam("file") MultipartFile file,
+            @RequestParam(defaultValue = "MIXED") String strategy
     ) throws Exception {
-
-        String markdown =
-                parsingService.extractText(file);
-
-        IChunkingService chunkingService =
-                chunkingStrategyFactory.getStrategy(strategy);
-
-        List<String> sections =
-                chunkingService.chunkDocument(markdown);
-
+        String markdown = parsingService.extractText(file);
+        IChunkingService chunkingService = chunkingStrategyFactory.getStrategy(strategy);
+        List<String> sections = chunkingService.chunkDocument(markdown);
         return buildChunks(sections);
     }
 
@@ -76,9 +55,7 @@ public class DocumentController {
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE,
             produces = "text/plain;charset=UTF-8"
     )
-    public String uploadDocumentRaw(
-            @RequestParam("file") MultipartFile file
-    ) throws Exception {
+    public String uploadDocumentRaw(@RequestParam("file") MultipartFile file) throws Exception {
         return parsingServiceV2.extractText(file);
     }
 
@@ -96,26 +73,16 @@ public class DocumentController {
     }
 
     private List<Chunk> buildChunks(List<String> sections) {
-
-        List<Chunk> result =
-                new ArrayList<>();
+        List<Chunk> result = new ArrayList<>();
 
         for (int i = 0; i < sections.size(); i++) {
-
             String section = sections.get(i);
-
             String title = section
                     .split("\n")[0]
                     .replace("##", "")
                     .trim();
 
-            result.add(
-                    new Chunk(
-                            i,
-                            title,
-                            section
-                    )
-            );
+            result.add(new Chunk(i, title, section));
         }
 
         return result;

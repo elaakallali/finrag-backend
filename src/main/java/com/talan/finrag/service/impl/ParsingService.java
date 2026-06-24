@@ -1,5 +1,7 @@
 package com.talan.finrag.service.impl;
 
+import com.talan.finrag.service.IParsingService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -7,86 +9,55 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import com.talan.finrag.service.IParsingService;
+
+@Slf4j
 @Service
 public class ParsingService implements IParsingService {
 
-    public String extractText(MultipartFile file) throws Exception {
-        String pythonExe =
-                "parser-service/venv/Scripts/python.exe";
-        Path tempPdf = Files.createTempFile("upload-", ".pdf");
+    private static final Path PROJECT_ROOT = Path.of(System.getProperty("user.dir"));
+    private static final Path PYTHON = PROJECT_ROOT.resolve("src/main/resources/python/venv/Scripts/python.exe");
+    private static final Path SPLIT_SCRIPT = PROJECT_ROOT.resolve("src/main/resources/python/split_blocks.py");
+    private static final Path PARSE_SCRIPT = PROJECT_ROOT.resolve("src/main/resources/python/parse_blocks.py");
+    private static final Path MARKDOWN_OUTPUT = PROJECT_ROOT.resolve("output_final002.md");
 
+    @Override
+    public String extractText(MultipartFile file) throws Exception {
+        Path tempPdf = Files.createTempFile("upload-", ".pdf");
         file.transferTo(tempPdf.toFile());
 
-        System.out.println("PDF reçu : " + tempPdf);
+        log.info("PDF recu : {}", tempPdf);
 
-        // =========================
-        // 1. Découpage du PDF
-        // =========================
+        runPythonProcess(SPLIT_SCRIPT, tempPdf.toAbsolutePath().toString());
+        log.info("Decoupage termine");
 
-        ProcessBuilder splitProcess = new ProcessBuilder(
-                "parser-service\\venv\\Scripts\\python.exe",
-                "src\\main\\resources\\python\\split_blocks.py",
-                tempPdf.toAbsolutePath().toString()
-        );
+        runPythonProcess(PARSE_SCRIPT, MARKDOWN_OUTPUT.toAbsolutePath().toString());
+        log.info("Parsing termine");
 
-        splitProcess.redirectErrorStream(true);
+        return Files.readString(MARKDOWN_OUTPUT);
+    }
 
-        Process p1 = splitProcess.start();
+    private void runPythonProcess(Path script, String... args) throws Exception {
+        String[] command = new String[2 + args.length];
+        command[0] = PYTHON.toString();
+        command[1] = script.toString();
+        System.arraycopy(args, 0, command, 2, args.length);
 
-        BufferedReader splitReader =
-                new BufferedReader(
-                        new InputStreamReader(p1.getInputStream())
-                );
+        ProcessBuilder processBuilder = new ProcessBuilder(command);
+        processBuilder.redirectErrorStream(true);
 
-        String line;
+        Process process = processBuilder.start();
 
-        while ((line = splitReader.readLine()) != null) {
-            System.out.println(line);
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                log.debug("[{}] {}", script.getFileName(), line);
+            }
         }
 
-        p1.waitFor();
-
-        System.out.println("Code retour split = " + p1.exitValue());
-        System.out.println("Découpage terminé");
-
-        // =========================
-        // 2. Parsing Docling
-        // =========================
-
-        ProcessBuilder parseProcess = new ProcessBuilder(
-                "parser-service\\venv\\Scripts\\python.exe",
-                "src\\main\\resources\\python\\parse_blocks.py"
-        );
-
-        parseProcess.redirectErrorStream(true);
-
-        Process p2 = parseProcess.start();
-
-        BufferedReader parseReader =
-                new BufferedReader(
-                        new InputStreamReader(p2.getInputStream())
-                );
-
-        while ((line = parseReader.readLine()) != null) {
-            System.out.println(line);
+        int exitCode = process.waitFor();
+        if (exitCode != 0) {
+            throw new IllegalStateException(
+                    "Le script " + script.getFileName() + " a echoue avec le code " + exitCode);
         }
-
-        p2.waitFor();
-
-        System.out.println("Code retour parse = " + p2.exitValue());
-        System.out.println("Parsing terminé");
-
-
-
-        // =========================
-        // 3. Lecture du markdown
-        // =========================
-
-        Path markdownPath =
-                Path.of(System.getProperty("user.dir"))
-                        .resolve("output_final002.md");
-
-        return Files.readString(markdownPath);
     }
 }

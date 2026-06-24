@@ -12,33 +12,19 @@ public class ChunkingStrategyFactory {
 
     private final Map<String, IChunkingService> strategies;
 
-    public ChunkingStrategyFactory(
-            List<IChunkingService> services
-    ) {
-
-        this.strategies =
-                services.stream()
-                        .collect(Collectors.toMap(
-                                IChunkingService::getStrategyName,
-                                service -> service
-                        ));
+    public ChunkingStrategyFactory(List<IChunkingService> services) {
+        this.strategies = services.stream()
+                .collect(Collectors.toMap(
+                        IChunkingService::getStrategyName,
+                        service -> service
+                ));
     }
 
-    public IChunkingService getStrategy(
-            String strategyName
-    ) {
-
-        IChunkingService strategy =
-                strategies.get(
-                        strategyName.toUpperCase()
-                );
+    public IChunkingService getStrategy(String strategyName) {
+        IChunkingService strategy = strategies.get(strategyName.toUpperCase());
 
         if (strategy == null) {
-
-            throw new IllegalArgumentException(
-                    "Unknown strategy : "
-                            + strategyName
-            );
+            throw new IllegalArgumentException("Unknown strategy : " + strategyName);
         }
 
         return strategy;

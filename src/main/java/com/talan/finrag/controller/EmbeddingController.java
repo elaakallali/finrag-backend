@@ -1,8 +1,10 @@
 package com.talan.finrag.controller;
 
-import com.talan.finrag.service.impl.EmbeddingService;
+import com.talan.finrag.dto.EmbeddingResponseDto;
+import com.talan.finrag.service.IEmbeddingService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -11,17 +13,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class EmbeddingController {
 
-    private final EmbeddingService embeddingService;
+    private final IEmbeddingService embeddingService;
 
-    @GetMapping("/test")
-    public String testEmbedding() {
-
-        float[] vector =
-                embeddingService.embed(
-                        "Les créances clients"
-                );
-
-        return "Dimension = "
-                + vector.length;
+    @PostMapping
+    public EmbeddingResponseDto embed(@RequestBody String text) {
+        return new EmbeddingResponseDto(embeddingService.embed(text));
     }
 }

@@ -1,3 +1,79 @@
+## Frédéric Leclercq et Associés
+
+## LUCULLUS
+
+Société par Actions Simplifiée Capital social :  185.370 Euros Siège social  :  325 rue Aimé Cesaire Parc d'Activité de l'Aérodrome Ouest 59121 PROUVY
+
+R.C.S. VALENCIENNES  514 261 320
+
+## EXERCICE CLOS LE 31 DECEMBRE 2025
+
+## RAPPORT DU COMMISSAIRE AUX COMPTES SUR LES COMPTES ANNUELS
+
+Aux Associés,
+
+## Opinion
+
+En  exécution  de  la  mission  qui  nous  a  été  confiée  par  votre  Assemblée  Générale , nous avons  effectué  l'audit  des  comptes  annuels  de  la  société LUCULLUS  SAS relatifs  à l'exercice clos le 31 Décembre 2025 tels qu'ils sont joints au présent rapport.
+
+Nous certifions que les comptes annuels sont, au regard des règles et principes comptables français,  réguliers  et  sincères  et  donnent  une  image  fidèle  du  résultat  des  opérations  de l'exercice écoulé ainsi que de la situation financière et du patrimoine de la société à la fin de cet exercice.
+
+## FONDEMENT DE L'OPINION
+
+## Référentiel d'audit
+
+Nous avons effectué notre audit selon les normes d'exercice professionnel applicables en France.  Nous  estimons  que  les  éléments  que  nous  avons  collectés  sont  suffisants  et appropriés pour fonder notre opinion.
+
+Les  responsabilités  qui  nous  incombent  en  vertu  de  ces  normes  sont  indiquées  dans  la partie  « Responsabilités  du  commissaire aux  comptes  relatives  à  l'audit  des  comptes annuels » du présent rapport.
+
+## Indépendance
+
+Nous avons réalisé notre mission d'audit dans le respect des règles d'indépendance prévues par le code de commerce et par le code de déontologie de la profession de Commissaire aux Comptes, sur la période du 01/01/2025 à la date d'émission de notre rapport.
+
+## JUSTIFICATION DES APPRECIATIONS
+
+En application  des  dispositions  des  articles  L.821-53  et  R.821-180  du  code  de  commerce relatives à la justification de nos appréciations, nous vous informons que les appréciations les  plus  importantes  auxquelles  nous  avons  procédé,  selon  notre  jugement  professionnel, ont porté sur le caractère approprié des principes comptables appliqués.
+
+Les appréciations ainsi portées s'inscrivent dans le contexte de l'audit des comptes annuels pris  dans  leur  ensemble,  arrêtés  dans  les  conditions  rappelés  précédemment,  et  de  la formation  de  notre  opinion  exprimée  ciavant.  Nous  n'exprimons  pas  d'opinion  sur  des éléments de ces comptes annuels pris isolément.
+
+## Vérifications spécifiques
+
+Nous  avons  également  procédé,  conformément  aux  normes  d'exercice  professionnel applicables  en  France,  aux  vérifications  spécifiques  prévues  par  les  textes  légaux  et réglementaires.
+
+Nous  n'avons  pas  d'observation  à  formuler  sur  la  sincérité  et  la  concordance  avec  les comptes annuels des informations données dans le rapport de gestion du Président et dans les  autres  documents  sur  la  situation  financière  et  les  comptes  annuels  adressés  aux Associés.
+
+Nous  attestons  de  la  sincérité  et  de  la  concordance  avec  les  comptes  annuels  des informations  relatives  aux  délais  de  paiement  mentionnées  à  l'article  D.441 -4  du  code  de commerce.
+
+## Responsabilités de la direction et des personnes constituant le gouvernement d'entreprise relatives aux comptes annuels
+
+Il  appartient  à  la  direction  d'établir  des  comptes  annuels  présentant  une  image  fidèle conformément aux règles et principes comptables français ainsi que de mettre en place le contrôle interne qu'elle estime nécessaire  à l'établissement  de  comptes  annuels  ne comportant pas d'anomalies significatives, que celles-ci proviennent de fraudes ou résultent
+
+d'erreurs. Lors de l'établissement des comptes annuels, il incombe à la direction d'évaluer la capacité de la société à poursuivre son exploitation, de présenter dans ces comptes, le cas échéant, les    informations  nécessaires  relatives  à  la  continuité  d'exploitation  et  d'appliquer  la convention comptable de continuité d'exploitation, sauf s'il est prévu de liquider la société ou
+
+de cesser son activité.
+
+Les comptes annuels ont été arrêtés par votre Président.
+
+## Responsabilités du Commissaire aux Comptes relatives à l'audit des comptes annuels
+
+Il  nous  appartient  d'établir  un  rapport  sur  les  comptes  annuels.  Notre  objectif  est  d'obtenir l'assurance  raisonnable  que  les  comptes  annuels  pris  dans  leur  ensemble  ne  comportent pas  d'anomalies  significatives.  L'assurance  raisonnable  correspond  à  un  niveau  élevé d'assurance, sans toutefois garantir qu'un audit réalisé conformément aux normes d'exercice professionnel permet de systématiquement  détecter toute anomalie significative. Les anomalies  peuvent  provenir  de  fraudes  ou  résulter  d'erreurs  et  sont  considérées  comme significatives  lorsque  l'on  peut  raisonnablement  s'attendre  à  ce  qu'elles  puissent,  prises individuellement ou en cumulé, influencer les décisions économiques que les utilisateurs des comptes prennent en se fondant sur ceux-ci.
+
+Comme précisé par l'article L.82 1-55 du code de commerce, notre mission de certification des  comptes  ne  consiste  pas  à  garantir  la  viabilité  ou  la  qualité  de  la  gestion  de  votre société.
+
+Dans  le  cadre  d'un  audit  réalisé  conformément  aux  normes  d'exercice  professionnel applicables en France, le commissaire aux comptes exerce son jugement professionnel tout au long de cet audit. En outre :
+
+- il  identifie  et  évalue  les  risques  que  les  comptes  annuels  comportent  des  anomalies significatives, que cellesci proviennent de fraudes ou résultent d'erreurs, définit et met en  œuvre des procédures d'audit face  à  ces risques,  et  recueille  des  éléments  qu'il estime  suffisants  et  appropriés  pour  fonder  son  opinion.  Le  risque  de  non-détection d'une  anomalie  significative  provenant  d'une  fraude  est  plus  élevé  que  celui  d'une anomalie significative résultant d'une erreur, car la fraude peut impliquer la collusion, la falsification, les omissions volontaires, les fausses déclarations ou le contournement du contrôle interne ;
+- il  prend connaissance  du  contrôle  interne  pertinent  pour  l'audit  afin  de  définir  des procédures d'audit appropriées en la circonstance, et non dans le but d'exprimer une opinion sur l'efficacité du contrôle interne ;
+- il  apprécie le caractère approprié des méthodes comptables retenues et le caractère raisonnable des estimations comptables faites par la direction, ainsi que les informations les concernant fournies dans les comptes annuels ;
+- il  apprécie  le  caractère  approprié  de l'application  par  la  direction  de  la  convention comptable de continuité d'exploitation et, selon les éléments collectés, l'existence ou non  d'une  incertitude  significative  liée  à  des  événements  ou  à  des  circonstances susceptibles de mettre en cause la capacité de la société à poursuivre son exploitation. Cette appréciation s'appuie sur les éléments collectés jusqu'à la date de son rapport, étant  toutefois  rappelé  que  des  circonstances  ou  événements  ultérieurs  pourraient mettre en cause la continuité d'exploitation. S'il conclut à l'existence d'une incertitude significative, il attire l'attention des lecteurs de son rapport sur les informations fournies dans les comptes annuels au sujet de cette incertitude ou, si ces informations ne sont pas fournies ou ne sont pas pertinentes, il formule une certification avec réserve ou un refus de certifier ;
+- il  apprécie la présentation d'ensemble des comptes annuels et évalue si les comptes annuels reflètent les opérations et événements sous-jacents de manière à en donner une image fidèle.
+
+Fait à Marcq-En-Baroeul, le 4 Avril 2026 Pour la S.A.S.  F. LECLERCQ ET ASSOCIES
+
+<!-- image -->
+
+Maud PARZYJAGLA Commissaire aux Comptes
+
 ## Bilan Actif
 
 |                        |                                                                    |                                                        | 31/12/2025   | 31/12/2025        | 31/12/2025   | 31/12/2024   |
@@ -253,8 +329,6 @@ Etat exprimé en euros
 
 ## Immobilisations
 
-<!-- image -->
-
 |               |                                                  | Valeurs      | Mouvements de l'exercice   | Mouvements de l'exercice   | Mouvements de l'exercice   | Mouvements de l'exercice   | Valeurs au   |
 |---------------|--------------------------------------------------|--------------|----------------------------|----------------------------|----------------------------|----------------------------|--------------|
 |               |                                                  | brutes début | Augmentations              | Augmentations              | Diminutions                | Diminutions                | brutes       |
@@ -315,8 +389,6 @@ Etat exprimé en euros
 SAS LUCULLUS
 
 ## Provisions
-
-<!-- image -->
 
 |                                                                                                                                                                          | Etat exprimé en euros RèglementANC 2022-06                                                                                                                                                                                                                                                         | Début exercice                                                                                                                                                           | Augmentations   | Diminutions   |   31/12/2025 |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------|---------------|--------------|
