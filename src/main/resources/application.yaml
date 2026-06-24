@@ -26,7 +26,7 @@ spring:
 
     vectorstore:
       pgvector:
-        initialize-schema: true
+        initialize-schema: false
         dimensions: 768
 
   servlet:
@@ -36,3 +36,18 @@ spring:
 
 server:
   port: 8081
+
+finrag:
+  parser:
+    python-executable: parser-service/venv/Scripts/python.exe
+    split-script-path: parser-service/split_blocks.py
+    parse-script-path: parser-service/parse_blocks.py
+    output-directory: ${java.io.tmpdir}/finrag/parsed
+    output-markdown-file: output_final002.md
+  vectorstore:
+    dimension: 768
+    schema: public
+    report-table: fin_report_embeddings
+    regulation-table: fin_regulation_embeddings
+  chunking:
+    default-strategy: MARKDOWN
