@@ -39,6 +39,6 @@ public class DocumentService implements IDocumentService {
 
     private String resolveDocumentName(MultipartFile file) {
         String filename = file.getOriginalFilename();
-        return filename != null && !filename.isBlank() ? filename : "unknown.pdf";
+        return filename != null && !filename.isBlank() ? filename : "unknownn.pdf";
     }
 }
