@@ -26,7 +26,7 @@ public class ParsingService implements IParsingService {
 
         ProcessBuilder splitProcess = new ProcessBuilder(
                 "parser-service\\venv\\Scripts\\python.exe",
-                "parser-service\\split_blocks.py",
+                "src\\main\\resources\\python\\split_blocks.py",
                 tempPdf.toAbsolutePath().toString()
         );
 
@@ -56,7 +56,7 @@ public class ParsingService implements IParsingService {
 
         ProcessBuilder parseProcess = new ProcessBuilder(
                 "parser-service\\venv\\Scripts\\python.exe",
-                "parser-service\\parse_blocks.py"
+                "src\\main\\resources\\python\\parse_blocks.py"
         );
 
         parseProcess.redirectErrorStream(true);

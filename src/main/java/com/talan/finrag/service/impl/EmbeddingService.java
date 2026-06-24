@@ -11,6 +11,7 @@ public class EmbeddingService implements IEmbeddingService {
 
     private final EmbeddingModel embeddingModel;
 
+    @Override
     public float[] embed(String text) {
         return embeddingModel.embed(text);
     }
