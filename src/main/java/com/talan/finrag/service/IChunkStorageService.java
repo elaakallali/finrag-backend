@@ -7,5 +7,5 @@ import java.util.List;
 
 public interface IChunkStorageService {
 
-    List<Chunk> store(List<Chunk> chunks, String document, DocumentType documentType);
+    List<Chunk> store(List<Chunk> chunks, String document, DocumentType documentType, String chunkConfig);
 }

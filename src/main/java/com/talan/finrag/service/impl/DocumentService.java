@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 @Slf4j
@@ -23,25 +24,46 @@ public class DocumentService implements IDocumentService {
     private final IChunkStorageService chunkStorageService;
 
     @Override
-    public DocumentUploadResponseDto ingestReport(MultipartFile file, String strategy) throws Exception {
-        return ingest(file, strategy, DocumentType.REPORT);
+    public DocumentUploadResponseDto ingestReport(
+            MultipartFile file,
+            String strategy,
+            Integer chunkSize,
+            Integer overlap
+    ) throws Exception {
+        return ingest(file, strategy, chunkSize, overlap, DocumentType.REPORT);
     }
 
     @Override
-    public DocumentUploadResponseDto ingestRegulation(MultipartFile file, String strategy) throws Exception {
-        return ingest(file, strategy, DocumentType.REGULATION);
+    public DocumentUploadResponseDto ingestRegulation(
+            MultipartFile file,
+            String strategy,
+            Integer chunkSize,
+            Integer overlap
+    ) throws Exception {
+        return ingest(file, strategy, chunkSize, overlap, DocumentType.REGULATION);
     }
 
-    private DocumentUploadResponseDto ingest(MultipartFile file, String strategy, DocumentType documentType) throws Exception {
+    private DocumentUploadResponseDto ingest(
+            MultipartFile file,
+            String strategy,
+            Integer chunkSize,
+            Integer overlap,
+            DocumentType documentType
+    ) throws Exception {
         String document = resolveDocumentName(file);
         log.info("Ingestion {} → vector store {}", document, documentType.getValue());
 
         String markdown = parsingService.extractText(file);
-        List<String> sections = chunkingStrategyFactory.getStrategy(strategy).chunkDocument(markdown);
+        validateChunkConfig(chunkSize, overlap);
+        List<String> sections = hasChunkConfig(chunkSize, overlap)
+                ? chunkByTokenBudget(markdown, chunkSize, overlap)
+                : chunkingStrategyFactory.getStrategy(strategy).chunkDocument(markdown);
         List<Chunk> chunks = buildChunks(sections);
-        List<Chunk> stored = chunkStorageService.store(chunks, document, documentType);
+        String chunkConfig = resolveChunkConfig(strategy, chunkSize, overlap);
+        List<Chunk> stored = chunkStorageService.store(chunks, document, documentType, chunkConfig);
 
-        log.info("Document {} ingéré dans {} ({} chunks)", document, documentType.getValue(), stored.size());
+        log.info("Document {} ingéré dans {} avec {} ({} chunks)",
+                document, documentType.getValue(), chunkConfig, stored.size());
         return new DocumentUploadResponseDto(
                 "OK",
                 document,
@@ -64,6 +86,72 @@ public class DocumentService implements IDocumentService {
         }
 
         return result;
+    }
+
+    private List<String> chunkByTokenBudget(String markdown, int chunkSize, int overlap) {
+        if (chunkSize <= 0) {
+            throw new IllegalArgumentException("chunkSize doit etre superieur a 0");
+        }
+        if (overlap < 0 || overlap >= chunkSize) {
+            throw new IllegalArgumentException("overlap doit etre positif et inferieur a chunkSize");
+        }
+
+        List<String> chunks = new ArrayList<>();
+        String[] sections = markdown.replace("\r\n", "\n").replace('\r', '\n').split("(?=## )");
+
+        for (String section : sections) {
+            String trimmed = section.trim();
+            if (trimmed.isBlank()) {
+                continue;
+            }
+            chunks.addAll(splitSectionByTokens(trimmed, chunkSize, overlap));
+        }
+
+        return chunks;
+    }
+
+    private List<String> splitSectionByTokens(String section, int chunkSize, int overlap) {
+        List<String> chunks = new ArrayList<>();
+        List<String> tokens = Arrays.stream(section.split("\\s+"))
+                .filter(token -> !token.isBlank())
+                .toList();
+
+        if (tokens.isEmpty()) {
+            return chunks;
+        }
+
+        int start = 0;
+        while (start < tokens.size()) {
+            int end = Math.min(start + chunkSize, tokens.size());
+            chunks.add(String.join(" ", tokens.subList(start, end)));
+
+            if (end >= tokens.size()) {
+                break;
+            }
+            int nextStart = end - overlap;
+            start = nextStart <= start ? end : nextStart;
+        }
+
+        return chunks;
+    }
+
+    private boolean hasChunkConfig(Integer chunkSize, Integer overlap) {
+        return chunkSize != null || overlap != null;
+    }
+
+    private void validateChunkConfig(Integer chunkSize, Integer overlap) {
+        if (chunkSize == null || overlap == null) {
+            if (hasChunkConfig(chunkSize, overlap)) {
+                throw new IllegalArgumentException("chunkSize et overlap doivent etre fournis ensemble");
+            }
+        }
+    }
+
+    private String resolveChunkConfig(String strategy, Integer chunkSize, Integer overlap) {
+        if (!hasChunkConfig(chunkSize, overlap)) {
+            return strategy.toUpperCase();
+        }
+        return chunkSize + "_" + overlap;
     }
 
     private String resolveDocumentName(MultipartFile file) {

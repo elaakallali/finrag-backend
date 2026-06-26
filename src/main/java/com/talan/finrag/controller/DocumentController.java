@@ -58,11 +58,13 @@ public class DocumentController {
     @PostMapping("/report/ingest")
     public ResponseEntity<IngestionResponseDto> ingestReport(
             @RequestParam("file") MultipartFile file,
-            @RequestParam(defaultValue = "MIXED") String strategy
+            @RequestParam(defaultValue = "MIXED") String strategy,
+            @RequestParam(required = false) Integer chunkSize,
+            @RequestParam(required = false) Integer overlap
     ) {
         long start = System.currentTimeMillis();
         try {
-            documentService.ingestReport(file, strategy);
+            documentService.ingestReport(file, strategy, chunkSize, overlap);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body(IngestionResponseDto.ok(System.currentTimeMillis() - start));
         } catch (Exception e) {
@@ -74,11 +76,13 @@ public class DocumentController {
     @PostMapping("/regulation/ingest")
     public ResponseEntity<IngestionResponseDto> ingestRegulation(
             @RequestParam("file") MultipartFile file,
-            @RequestParam(defaultValue = "MIXED") String strategy
+            @RequestParam(defaultValue = "MIXED") String strategy,
+            @RequestParam(required = false) Integer chunkSize,
+            @RequestParam(required = false) Integer overlap
     ) {
         long start = System.currentTimeMillis();
         try {
-            documentService.ingestRegulation(file, strategy);
+            documentService.ingestRegulation(file, strategy, chunkSize, overlap);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body(IngestionResponseDto.ok(System.currentTimeMillis() - start));
         } catch (Exception e) {

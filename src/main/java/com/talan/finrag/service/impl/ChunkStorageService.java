@@ -9,6 +9,7 @@ import org.springframework.ai.document.Document;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -20,20 +21,22 @@ public class ChunkStorageService implements IChunkStorageService {
     private final VectorStoreRouter vectorStoreRouter;
 
     @Override
-    public List<Chunk> store(List<Chunk> chunks, String document, DocumentType documentType) {
+    public List<Chunk> store(List<Chunk> chunks, String document, DocumentType documentType, String chunkConfig) {
         log.info("Stockage de {} chunks pour {} dans {}", chunks.size(), document, documentType.getValue());
 
         List<Document> documents = new ArrayList<>();
         int total = chunks.size();
 
         for (Chunk chunk : chunks) {
-            documents.add(new Document(chunk.content(), Map.of(
-                    "chunk", chunk.id(),
-                    "total", total,
-                    "source", document,
-                    "filename", document,
-                    "documentType", documentType.getValue()
-            )));
+            Map<String, Object> metadata = new HashMap<>();
+            metadata.put("chunk", chunk.id());
+            metadata.put("total", total);
+            metadata.put("source", document);
+            metadata.put("filename", document);
+            metadata.put("documentType", documentType.getValue());
+            metadata.put("chunkConfig", chunkConfig);
+
+            documents.add(new Document(chunk.content(), metadata));
         }
 
         vectorStoreRouter.get(documentType).add(documents);

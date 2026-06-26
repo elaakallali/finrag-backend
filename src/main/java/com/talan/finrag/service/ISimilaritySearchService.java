@@ -7,5 +7,5 @@ import java.util.List;
 
 public interface ISimilaritySearchService {
 
-    List<SearchResultDto> search(String query, int topK, DocumentType documentType);
+    List<SearchResultDto> search(String query, int topK, DocumentType documentType, String chunkConfig);
 }

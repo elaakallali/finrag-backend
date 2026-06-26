@@ -22,16 +22,18 @@ public class SearchController {
     @PostMapping("/report/search")
     public ResponseEntity<List<SearchResultDto>> searchReport(
             @RequestParam String query,
-            @RequestParam(defaultValue = "5") int topK
+            @RequestParam(defaultValue = "5") int topK,
+            @RequestParam(required = false) String chunkConfig
     ) {
-        return ResponseEntity.ok(similaritySearchService.search(query, topK, DocumentType.REPORT));
+        return ResponseEntity.ok(similaritySearchService.search(query, topK, DocumentType.REPORT, chunkConfig));
     }
 
     @PostMapping("/regulation/search")
     public ResponseEntity<List<SearchResultDto>> searchRegulation(
             @RequestParam String query,
-            @RequestParam(defaultValue = "5") int topK
+            @RequestParam(defaultValue = "5") int topK,
+            @RequestParam(required = false) String chunkConfig
     ) {
-        return ResponseEntity.ok(similaritySearchService.search(query, topK, DocumentType.REGULATION));
+        return ResponseEntity.ok(similaritySearchService.search(query, topK, DocumentType.REGULATION, chunkConfig));
     }
 }

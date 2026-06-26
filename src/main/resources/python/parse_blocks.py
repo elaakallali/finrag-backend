@@ -4,7 +4,9 @@ import time
 import traceback
 from pathlib import Path
 
-from docling.document_converter import DocumentConverter
+from docling.datamodel.base_models import InputFormat
+from docling.datamodel.pipeline_options import PdfPipelineOptions
+from docling.document_converter import DocumentConverter, PdfFormatOption
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 blocks_dir = PROJECT_ROOT / "blocks"
@@ -15,6 +17,12 @@ if len(sys.argv) < 2:
 output_file = Path(sys.argv[1])
 output_file.parent.mkdir(parents=True, exist_ok=True)
 
+# OCR desactive : les PDF financiers sont numeriques (texte selectionnable).
+# L'OCR (RapidOCR) saturait la memoire et provoquait un crash natif (std::bad_alloc).
+pipeline_options = PdfPipelineOptions()
+pipeline_options.do_ocr = False
+pipeline_options.do_table_structure = True
+pipeline_options.table_structure_options.do_cell_matching = True
 print("DOSSIER =", blocks_dir.resolve())
 
 pdf_files_found = list(blocks_dir.glob("*.pdf"))
@@ -36,7 +44,11 @@ except Exception:
     sys.exit(1)
 
 try:
-    converter = DocumentConverter()
+    converter = DocumentConverter(
+        format_options={
+            InputFormat.PDF: PdfFormatOption(pipeline_options=pipeline_options)
+        }
+    )
 except Exception:
     print("ERREUR lors de l'initialisation de DocumentConverter :")
     traceback.print_exc()
