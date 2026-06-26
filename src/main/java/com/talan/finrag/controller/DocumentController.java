@@ -10,7 +10,9 @@ import com.talan.finrag.service.IParsingService;
 import com.talan.finrag.service.impl.ChunkingStrategyFactory;
 import com.talan.finrag.service.impl.ParsingService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -21,7 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @RestController
-@RequestMapping("/documents")
+@RequestMapping("/api")
 @RequiredArgsConstructor
 public class DocumentController {
 
@@ -32,41 +34,43 @@ public class DocumentController {
     private final IDocumentService documentService;
 
     @PostMapping("/upload")
-    public List<Chunk> uploadDocument(
+    public ResponseEntity<List<Chunk>> uploadDocument(
             @RequestParam("file") MultipartFile file,
             @RequestParam(defaultValue = "MIXED") String strategy
     ) throws Exception {
         String markdown = parsingService.extractText(file);
         IChunkingService chunkingService = chunkingStrategyFactory.getStrategy(strategy);
         List<String> sections = chunkingService.chunkDocument(markdown);
-        return buildChunks(sections);
+        return ResponseEntity.ok(buildChunks(sections));
     }
 
     @PostMapping("/upload/chunks")
-    public List<Chunk> uploadDocumentChunks(
+    public ResponseEntity<List<Chunk>> uploadDocumentChunks(
             @RequestParam("file") MultipartFile file,
             @RequestParam(defaultValue = "MIXED") String strategy
     ) throws Exception {
         String markdown = parsingService.extractText(file);
         IChunkingService chunkingService = chunkingStrategyFactory.getStrategy(strategy);
         List<String> sections = chunkingService.chunkDocument(markdown);
-        return buildChunks(sections);
+        return ResponseEntity.ok(buildChunks(sections));
     }
 
-    @PostMapping("/fin-report/ingest")
-    public DocumentUploadResponseDto ingestReport(
+    @PostMapping("/report/ingest")
+    public ResponseEntity<DocumentUploadResponseDto> ingestReport(
             @RequestParam("file") MultipartFile file,
             @RequestParam(defaultValue = "MIXED") String strategy
     ) throws Exception {
-        return documentService.ingestReport(file, strategy);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(documentService.ingestReport(file, strategy));
     }
 
-    @PostMapping("/fin-regulation/ingest")
-    public DocumentUploadResponseDto ingestRegulation(
+    @PostMapping("/regulation/ingest")
+    public ResponseEntity<DocumentUploadResponseDto> ingestRegulation(
             @RequestParam("file") MultipartFile file,
             @RequestParam(defaultValue = "MIXED") String strategy
     ) throws Exception {
-        return documentService.ingestRegulation(file, strategy);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(documentService.ingestRegulation(file, strategy));
     }
 
     @PostMapping(
@@ -74,8 +78,10 @@ public class DocumentController {
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE,
             produces = "text/plain;charset=UTF-8"
     )
-    public String uploadDocumentRaw(@RequestParam("file") MultipartFile file) throws Exception {
-        return parsingServiceV2.extractText(file);
+    public ResponseEntity<String> uploadDocumentRaw(@RequestParam("file") MultipartFile file) throws Exception {
+        return ResponseEntity.ok()
+                .contentType(MediaType.TEXT_PLAIN)
+                .body(parsingServiceV2.extractText(file));
     }
 
     @PostMapping(
@@ -83,12 +89,12 @@ public class DocumentController {
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE + ";charset=UTF-8"
     )
-    public List<DocumentChunkDto> uploadDocumentDynamicChunks(
+    public ResponseEntity<List<DocumentChunkDto>> uploadDocumentDynamicChunks(
             @RequestParam("file") MultipartFile file,
             @RequestParam(defaultValue = "markdown") String chunkingStrategy
     ) throws Exception {
         String markdown = parsingServiceV2.extractText(file);
-        return dynamicChunkingService.chunk(markdown, file.getOriginalFilename(), chunkingStrategy);
+        return ResponseEntity.ok(dynamicChunkingService.chunk(markdown, file.getOriginalFilename(), chunkingStrategy));
     }
 
     private List<Chunk> buildChunks(List<String> sections) {

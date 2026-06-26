@@ -31,6 +31,7 @@ public class ChunkStorageService implements IChunkStorageService {
                     "chunk", chunk.id(),
                     "total", total,
                     "source", document,
+                    "filename", document,
                     "documentType", documentType.getValue()
             )));
         }
