@@ -1,8 +1,10 @@
 package com.talan.finrag.controller;
 
 import com.talan.finrag.dto.DocumentChunkDto;
+import com.talan.finrag.dto.DocumentUploadResponseDto;
 import com.talan.finrag.model.Chunk;
 import com.talan.finrag.service.IChunkingService;
+import com.talan.finrag.service.IDocumentService;
 import com.talan.finrag.service.IDynamicChunkingService;
 import com.talan.finrag.service.IParsingService;
 import com.talan.finrag.service.impl.ChunkingStrategyFactory;
@@ -27,6 +29,7 @@ public class DocumentController {
     private final ChunkingStrategyFactory chunkingStrategyFactory;
     private final IParsingService parsingServiceV2;
     private final IDynamicChunkingService dynamicChunkingService;
+    private final IDocumentService documentService;
 
     @PostMapping("/upload")
     public List<Chunk> uploadDocument(
@@ -48,6 +51,22 @@ public class DocumentController {
         IChunkingService chunkingService = chunkingStrategyFactory.getStrategy(strategy);
         List<String> sections = chunkingService.chunkDocument(markdown);
         return buildChunks(sections);
+    }
+
+    @PostMapping("/fin-report/ingest")
+    public DocumentUploadResponseDto ingestReport(
+            @RequestParam("file") MultipartFile file,
+            @RequestParam(defaultValue = "MIXED") String strategy
+    ) throws Exception {
+        return documentService.ingestReport(file, strategy);
+    }
+
+    @PostMapping("/fin-regulation/ingest")
+    public DocumentUploadResponseDto ingestRegulation(
+            @RequestParam("file") MultipartFile file,
+            @RequestParam(defaultValue = "MIXED") String strategy
+    ) throws Exception {
+        return documentService.ingestRegulation(file, strategy);
     }
 
     @PostMapping(
