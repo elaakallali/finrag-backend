@@ -1,6 +1,7 @@
 import re
 import sys
 import time
+import traceback
 from pathlib import Path
 
 from docling.document_converter import DocumentConverter
@@ -14,22 +15,37 @@ if len(sys.argv) < 2:
 output_file = Path(sys.argv[1])
 output_file.parent.mkdir(parents=True, exist_ok=True)
 
-converter = DocumentConverter()
-all_markdown = ""
-
 print("DOSSIER =", blocks_dir.resolve())
 
-for pdf_file in blocks_dir.glob("*.pdf"):
+pdf_files_found = list(blocks_dir.glob("*.pdf"))
+for pdf_file in pdf_files_found:
     print("FICHIER =", pdf_file.name)
 
-pdf_files = sorted(
-    blocks_dir.glob("*.pdf"),
-    key=lambda path: int(re.search(r"block_(\d+)_", path.name).group(1)),
-)
+if not pdf_files_found:
+    print("ERREUR : aucun fichier PDF trouve dans", blocks_dir)
+    sys.exit(1)
+
+try:
+    pdf_files = sorted(
+        pdf_files_found,
+        key=lambda path: int(re.search(r"block_(\d+)_", path.name).group(1)),
+    )
+except Exception:
+    print("ERREUR lors du tri des fichiers PDF :")
+    traceback.print_exc()
+    sys.exit(1)
+
+try:
+    converter = DocumentConverter()
+except Exception:
+    print("ERREUR lors de l'initialisation de DocumentConverter :")
+    traceback.print_exc()
+    sys.exit(1)
+
+all_markdown = ""
 
 for pdf_file in pdf_files:
     print(f"Traitement : {pdf_file.name}")
-
     try:
         start = time.time()
         result = converter.convert(str(pdf_file))
@@ -41,10 +57,14 @@ for pdf_file in pdf_files:
         print("OK")
 
     except Exception as error:
-        print(f"ERREUR : {pdf_file.name}")
-        print(error)
+        print(f"ERREUR lors du traitement de {pdf_file.name} :")
+        traceback.print_exc()
+
+if not all_markdown.strip():
+    print("ERREUR : aucun contenu markdown genere")
+    sys.exit(1)
 
 with open(output_file, "w", encoding="utf-8") as file:
     file.write(all_markdown)
 
-print("TERMINÉ")
+print("TERMINE")

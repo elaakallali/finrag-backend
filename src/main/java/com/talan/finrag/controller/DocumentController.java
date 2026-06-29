@@ -1,7 +1,7 @@
 package com.talan.finrag.controller;
 
 import com.talan.finrag.dto.DocumentChunkDto;
-import com.talan.finrag.dto.DocumentUploadResponseDto;
+import com.talan.finrag.dto.IngestionResponseDto;
 import com.talan.finrag.model.Chunk;
 import com.talan.finrag.service.IChunkingService;
 import com.talan.finrag.service.IDocumentService;
@@ -56,21 +56,35 @@ public class DocumentController {
     }
 
     @PostMapping("/report/ingest")
-    public ResponseEntity<DocumentUploadResponseDto> ingestReport(
+    public ResponseEntity<IngestionResponseDto> ingestReport(
             @RequestParam("file") MultipartFile file,
             @RequestParam(defaultValue = "MIXED") String strategy
-    ) throws Exception {
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(documentService.ingestReport(file, strategy));
+    ) {
+        long start = System.currentTimeMillis();
+        try {
+            documentService.ingestReport(file, strategy);
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(IngestionResponseDto.ok(System.currentTimeMillis() - start));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(IngestionResponseDto.fail(System.currentTimeMillis() - start, e.getMessage()));
+        }
     }
 
     @PostMapping("/regulation/ingest")
-    public ResponseEntity<DocumentUploadResponseDto> ingestRegulation(
+    public ResponseEntity<IngestionResponseDto> ingestRegulation(
             @RequestParam("file") MultipartFile file,
             @RequestParam(defaultValue = "MIXED") String strategy
-    ) throws Exception {
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(documentService.ingestRegulation(file, strategy));
+    ) {
+        long start = System.currentTimeMillis();
+        try {
+            documentService.ingestRegulation(file, strategy);
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(IngestionResponseDto.ok(System.currentTimeMillis() - start));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(IngestionResponseDto.fail(System.currentTimeMillis() - start, e.getMessage()));
+        }
     }
 
     @PostMapping(

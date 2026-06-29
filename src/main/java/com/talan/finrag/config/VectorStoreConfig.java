@@ -43,7 +43,7 @@ public class VectorStoreConfig {
                 .vectorTableName(tableName)
                 .distanceType(PgVectorStore.PgDistanceType.COSINE_DISTANCE)
                 .indexType(PgVectorStore.PgIndexType.HNSW)
-                .initializeSchema(false)
+                .initializeSchema(true)
                 .build();
     }
 }

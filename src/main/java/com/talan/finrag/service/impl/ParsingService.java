@@ -15,8 +15,7 @@ import java.nio.file.Path;
 public class ParsingService implements IParsingService {
 
     private static final Path PROJECT_ROOT = Path.of(System.getProperty("user.dir"));
-    private static final Path PYTHON = PROJECT_ROOT.resolve("src/main/resources/python/venv/Scripts/python.exe");
-    private static final Path SPLIT_SCRIPT = PROJECT_ROOT.resolve("src/main/resources/python/split_blocks.py");
+    private static final Path PYTHON = PROJECT_ROOT.resolve("parser-service/venv/Scripts/python.exe");    private static final Path SPLIT_SCRIPT = PROJECT_ROOT.resolve("src/main/resources/python/split_blocks.py");
     private static final Path PARSE_SCRIPT = PROJECT_ROOT.resolve("src/main/resources/python/parse_blocks.py");
     private static final Path MARKDOWN_OUTPUT = PROJECT_ROOT.resolve("output_final002.md");
 
@@ -50,7 +49,7 @@ public class ParsingService implements IParsingService {
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
             String line;
             while ((line = reader.readLine()) != null) {
-                log.debug("[{}] {}", script.getFileName(), line);
+                log.info("[{}] {}", script.getFileName(), line);
             }
         }
 
