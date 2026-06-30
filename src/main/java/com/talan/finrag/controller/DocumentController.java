@@ -5,10 +5,11 @@ import com.talan.finrag.dto.IngestionResponseDto;
 import com.talan.finrag.model.Chunk;
 import com.talan.finrag.service.IChunkingService;
 import com.talan.finrag.service.IDocumentService;
-import com.talan.finrag.service.IDynamicChunkingService;
+import com.talan.finrag.service.IDynamicChunkingFactory;
 import com.talan.finrag.service.IParsingService;
 import com.talan.finrag.service.impl.ChunkingStrategyFactory;
 import com.talan.finrag.service.impl.ParsingService;
+import com.talan.finrag.util.TokenChunkingAdjuster;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -30,39 +31,64 @@ public class DocumentController {
     private final ParsingService parsingService;
     private final ChunkingStrategyFactory chunkingStrategyFactory;
     private final IParsingService parsingServiceV2;
-    private final IDynamicChunkingService dynamicChunkingService;
+    private final IDynamicChunkingFactory dynamicChunkingFactory;
     private final IDocumentService documentService;
+    private final TokenChunkingAdjuster tokenChunkingAdjuster;
 
     @PostMapping("/upload")
     public ResponseEntity<List<Chunk>> uploadDocument(
             @RequestParam("file") MultipartFile file,
-            @RequestParam(defaultValue = "MIXED") String strategy
+            @RequestParam(defaultValue = "MIXED") String strategy,
+            @RequestParam(required = false) Integer maxTokens,
+            @RequestParam(required = false, defaultValue = "0") Integer overlapTokens
     ) throws Exception {
         String markdown = parsingService.extractText(file);
         IChunkingService chunkingService = chunkingStrategyFactory.getStrategy(strategy);
         List<String> sections = chunkingService.chunkDocument(markdown);
-        return ResponseEntity.ok(buildChunks(sections));
+        return ResponseEntity.ok(tokenChunkingAdjuster.applyClassic(buildChunks(sections), maxTokens, overlapTokens));
     }
 
     @PostMapping("/upload/chunks")
     public ResponseEntity<List<Chunk>> uploadDocumentChunks(
             @RequestParam("file") MultipartFile file,
-            @RequestParam(defaultValue = "MIXED") String strategy
+            @RequestParam(defaultValue = "MIXED") String strategy,
+            @RequestParam(required = false) Integer maxTokens,
+            @RequestParam(required = false, defaultValue = "0") Integer overlapTokens
     ) throws Exception {
         String markdown = parsingService.extractText(file);
         IChunkingService chunkingService = chunkingStrategyFactory.getStrategy(strategy);
         List<String> sections = chunkingService.chunkDocument(markdown);
-        return ResponseEntity.ok(buildChunks(sections));
+        return ResponseEntity.ok(tokenChunkingAdjuster.applyClassic(buildChunks(sections), maxTokens, overlapTokens));
     }
 
     @PostMapping("/report/ingest")
     public ResponseEntity<IngestionResponseDto> ingestReport(
             @RequestParam("file") MultipartFile file,
-            @RequestParam(defaultValue = "MIXED") String strategy
+            @RequestParam(defaultValue = "MIXED") String strategy,
+            @RequestParam(required = false) Integer maxTokens,
+            @RequestParam(required = false, defaultValue = "0") Integer overlapTokens
     ) {
         long start = System.currentTimeMillis();
         try {
-            documentService.ingestReport(file, strategy);
+            documentService.ingestReport(file, strategy, maxTokens, overlapTokens);
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(IngestionResponseDto.ok(System.currentTimeMillis() - start));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(IngestionResponseDto.fail(System.currentTimeMillis() - start, e.getMessage()));
+        }
+    }
+
+    @PostMapping("/report/ingest/dynamic")
+    public ResponseEntity<IngestionResponseDto> ingestReportDynamic(
+            @RequestParam("file") MultipartFile file,
+            @RequestParam(defaultValue = "markdown") String chunkingStrategy,
+            @RequestParam(required = false) Integer maxTokens,
+            @RequestParam(required = false, defaultValue = "0") Integer overlapTokens
+    ) {
+        long start = System.currentTimeMillis();
+        try {
+            documentService.ingestReportDynamic(file, chunkingStrategy, maxTokens, overlapTokens);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body(IngestionResponseDto.ok(System.currentTimeMillis() - start));
         } catch (Exception e) {
@@ -74,11 +100,31 @@ public class DocumentController {
     @PostMapping("/regulation/ingest")
     public ResponseEntity<IngestionResponseDto> ingestRegulation(
             @RequestParam("file") MultipartFile file,
-            @RequestParam(defaultValue = "MIXED") String strategy
+            @RequestParam(defaultValue = "MIXED") String strategy,
+            @RequestParam(required = false) Integer maxTokens,
+            @RequestParam(required = false, defaultValue = "0") Integer overlapTokens
     ) {
         long start = System.currentTimeMillis();
         try {
-            documentService.ingestRegulation(file, strategy);
+            documentService.ingestRegulation(file, strategy, maxTokens, overlapTokens);
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(IngestionResponseDto.ok(System.currentTimeMillis() - start));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(IngestionResponseDto.fail(System.currentTimeMillis() - start, e.getMessage()));
+        }
+    }
+
+    @PostMapping("/regulation/ingest/dynamic")
+    public ResponseEntity<IngestionResponseDto> ingestRegulationDynamic(
+            @RequestParam("file") MultipartFile file,
+            @RequestParam(defaultValue = "markdown") String chunkingStrategy,
+            @RequestParam(required = false) Integer maxTokens,
+            @RequestParam(required = false, defaultValue = "0") Integer overlapTokens
+    ) {
+        long start = System.currentTimeMillis();
+        try {
+            documentService.ingestRegulationDynamic(file, chunkingStrategy, maxTokens, overlapTokens);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body(IngestionResponseDto.ok(System.currentTimeMillis() - start));
         } catch (Exception e) {
@@ -105,10 +151,12 @@ public class DocumentController {
     )
     public ResponseEntity<List<DocumentChunkDto>> uploadDocumentDynamicChunks(
             @RequestParam("file") MultipartFile file,
-            @RequestParam(defaultValue = "markdown") String chunkingStrategy
+            @RequestParam(defaultValue = "markdown") String chunkingStrategy,
+            @RequestParam(required = false) Integer maxTokens,
+            @RequestParam(required = false, defaultValue = "0") Integer overlapTokens
     ) throws Exception {
         String markdown = parsingServiceV2.extractText(file);
-        return ResponseEntity.ok(dynamicChunkingService.chunk(markdown, file.getOriginalFilename(), chunkingStrategy));
+        return ResponseEntity.ok(dynamicChunkingFactory.chunk(markdown, file.getOriginalFilename(), chunkingStrategy, maxTokens, overlapTokens));
     }
 
     private List<Chunk> buildChunks(List<String> sections) {

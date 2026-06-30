@@ -46,7 +46,7 @@ finrag:
   vectorstore:
     dimension: 768
     schema: public
-    report-table: fin_report
-    regulation-table: fin_regulation
+    report-table: fin_report_embeddings
+    regulation-table: fin_regulation_embeddings
   chunking:
     default-strategy: MARKDOWN

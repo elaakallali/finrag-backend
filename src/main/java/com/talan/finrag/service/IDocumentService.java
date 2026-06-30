@@ -5,7 +5,11 @@ import org.springframework.web.multipart.MultipartFile;
 
 public interface IDocumentService {
 
-    DocumentUploadResponseDto ingestReport(MultipartFile file, String strategy) throws Exception;
+    DocumentUploadResponseDto ingestReport(MultipartFile file, String strategy, Integer maxTokens, Integer overlapTokens) throws Exception;
 
-    DocumentUploadResponseDto ingestRegulation(MultipartFile file, String strategy) throws Exception;
+    DocumentUploadResponseDto ingestRegulation(MultipartFile file, String strategy, Integer maxTokens, Integer overlapTokens) throws Exception;
+
+    DocumentUploadResponseDto ingestReportDynamic(MultipartFile file, String chunkingStrategy, Integer maxTokens, Integer overlapTokens) throws Exception;
+
+    DocumentUploadResponseDto ingestRegulationDynamic(MultipartFile file, String chunkingStrategy, Integer maxTokens, Integer overlapTokens) throws Exception;
 }
