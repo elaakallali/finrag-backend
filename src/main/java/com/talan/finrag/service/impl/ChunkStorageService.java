@@ -6,9 +6,11 @@ import com.talan.finrag.service.IChunkStorageService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.document.Document;
+import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -22,23 +24,32 @@ public class ChunkStorageService implements IChunkStorageService {
     @Override
     public List<Chunk> store(List<Chunk> chunks, String document, DocumentType documentType) {
         log.info("Stockage de {} chunks pour {} dans {}", chunks.size(), document, documentType.getValue());
+        store(chunks, vectorStoreRouter.get(documentType), document, Map.of("documentType", documentType.getValue()));
+        log.info("{} chunks stockés dans {}", chunks.size(), documentType.getValue());
+        return chunks;
+    }
 
+    @Override
+    public List<Chunk> store(List<Chunk> chunks, VectorStore targetStore, String document, Map<String, Object> extraMetadata) {
+        List<Document> documents = toDocuments(chunks, document, extraMetadata);
+        targetStore.add(documents);
+        return chunks;
+    }
+
+    private List<Document> toDocuments(List<Chunk> chunks, String document, Map<String, Object> extraMetadata) {
         List<Document> documents = new ArrayList<>();
         int total = chunks.size();
 
         for (Chunk chunk : chunks) {
-            documents.add(new Document(chunk.content(), Map.of(
-                    "chunk", chunk.id(),
-                    "total", total,
-                    "source", document,
-                    "filename", document,
-                    "documentType", documentType.getValue()
-            )));
+            Map<String, Object> metadata = new HashMap<>(extraMetadata);
+            metadata.put("chunk", chunk.id());
+            metadata.put("total", total);
+            metadata.put("source", document);
+            metadata.put("filename", document);
+
+            documents.add(new Document(chunk.content(), metadata));
         }
 
-        vectorStoreRouter.get(documentType).add(documents);
-
-        log.info("{} chunks stockés dans {}", chunks.size(), documentType.getValue());
-        return chunks;
+        return documents;
     }
 }

@@ -1,19 +1,32 @@
 package com.talan.finrag.service.impl;
 
+import com.talan.finrag.dto.ChunkingConfig;
 import com.talan.finrag.service.IChunkingService;
+import com.talan.finrag.util.TextChunker;
+import com.talan.finrag.util.TokenTextSizer;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class RecursiveChunkingService implements IChunkingService {
 
     private static final int MAX_CHUNK_SIZE = 1500;
-    
+
+    private final TextChunker textChunker;
+    private final TokenTextSizer tokenTextSizer;
+
     @Override
     public String getStrategyName() {
         return "RECURSIVE";
+    }
+
+    @Override
+    public boolean supportsCustomSizing() {
+        return true;
     }
 
     @Override
@@ -32,7 +45,25 @@ public class RecursiveChunkingService implements IChunkingService {
                 continue;
             }
 
-            splitRecursively(section, chunks);
+            splitRecursively(section, chunks, MAX_CHUNK_SIZE, 0);
+        }
+
+        return chunks;
+    }
+
+    @Override
+    public List<String> chunkDocument(String markdown, ChunkingConfig config) {
+        int maxChars = tokenTextSizer.toMaxChars(config);
+        int overlapChars = tokenTextSizer.toOverlapChars(config);
+
+        List<String> chunks = new ArrayList<>();
+
+        for (String section : markdown.split("(?=## )")) {
+            section = section.trim();
+            if (section.isBlank()) {
+                continue;
+            }
+            splitRecursively(section, chunks, maxChars, overlapChars);
         }
 
         return chunks;
@@ -40,10 +71,12 @@ public class RecursiveChunkingService implements IChunkingService {
 
     private void splitRecursively(
             String text,
-            List<String> chunks
+            List<String> chunks,
+            int maxChars,
+            int overlapChars
     ) {
 
-        if (text.length() <= MAX_CHUNK_SIZE) {
+        if (text.length() <= maxChars) {
 
             chunks.add(text);
             return;
@@ -61,14 +94,19 @@ public class RecursiveChunkingService implements IChunkingService {
 
                 if (current.length()
                         + paragraph.length()
-                        > MAX_CHUNK_SIZE) {
+                        > maxChars) {
 
                     splitRecursively(
                             current.toString(),
-                            chunks
+                            chunks,
+                            maxChars,
+                            overlapChars
                     );
 
-                    current = new StringBuilder();
+                    current = new StringBuilder(textChunker.overlapTail(current.toString(), overlapChars));
+                    if (!current.isEmpty()) {
+                        current.append("\n\n");
+                    }
                 }
 
                 current.append(paragraph)
@@ -79,19 +117,23 @@ public class RecursiveChunkingService implements IChunkingService {
 
                 splitRecursively(
                         current.toString(),
-                        chunks
+                        chunks,
+                        maxChars,
+                        overlapChars
                 );
             }
 
             return;
         }
 
-        splitByLines(text, chunks);
+        splitByLines(text, chunks, maxChars, overlapChars);
     }
 
     private void splitByLines(
             String text,
-            List<String> chunks
+            List<String> chunks,
+            int maxChars,
+            int overlapChars
     ) {
 
         String[] lines =
@@ -104,11 +146,14 @@ public class RecursiveChunkingService implements IChunkingService {
 
             if (current.length()
                     + line.length()
-                    > MAX_CHUNK_SIZE) {
+                    > maxChars) {
 
                 chunks.add(current.toString());
 
-                current = new StringBuilder();
+                current = new StringBuilder(textChunker.overlapTail(current.toString(), overlapChars));
+                if (!current.isEmpty()) {
+                    current.append("\n");
+                }
             }
 
             current.append(line)
