@@ -6,6 +6,7 @@ import com.talan.finrag.enums.DocumentType;
 import com.talan.finrag.model.Chunk;
 import com.talan.finrag.service.IChunkStorageService;
 import com.talan.finrag.service.IDocumentService;
+import com.talan.finrag.service.IIngestionHistoryService;
 import com.talan.finrag.util.TokenChunkingAdjuster;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -13,7 +14,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @Slf4j
 @Service
@@ -25,35 +28,38 @@ public class DocumentService implements IDocumentService {
     private final IChunkStorageService chunkStorageService;
     private final DynamicChunkingFactory dynamicChunkingFactory;
     private final TokenChunkingAdjuster tokenChunkingAdjuster;
+    private final IIngestionHistoryService ingestionHistoryService;
 
     @Override
-    public DocumentUploadResponseDto ingestReport(MultipartFile file, String strategy, Integer maxTokens, Integer overlapTokens) throws Exception {
-        return ingest(file, strategy, DocumentType.REPORT, maxTokens, overlapTokens);
+    public DocumentUploadResponseDto ingestReport(MultipartFile file, String strategy, Integer maxTokens, Integer overlapTokens, String benchmarkRunId) throws Exception {
+        return ingest(file, strategy, DocumentType.REPORT, maxTokens, overlapTokens, benchmarkRunId);
     }
 
     @Override
-    public DocumentUploadResponseDto ingestRegulation(MultipartFile file, String strategy, Integer maxTokens, Integer overlapTokens) throws Exception {
-        return ingest(file, strategy, DocumentType.REGULATION, maxTokens, overlapTokens);
+    public DocumentUploadResponseDto ingestRegulation(MultipartFile file, String strategy, Integer maxTokens, Integer overlapTokens, String benchmarkRunId) throws Exception {
+        return ingest(file, strategy, DocumentType.REGULATION, maxTokens, overlapTokens, benchmarkRunId);
     }
 
     @Override
-    public DocumentUploadResponseDto ingestReportDynamic(MultipartFile file, String chunkingStrategy, Integer maxTokens, Integer overlapTokens) throws Exception {
-        return ingestDynamic(file, chunkingStrategy, DocumentType.REPORT, maxTokens, overlapTokens);
+    public DocumentUploadResponseDto ingestReportDynamic(MultipartFile file, String chunkingStrategy, Integer maxTokens, Integer overlapTokens, String benchmarkRunId) throws Exception {
+        return ingestDynamic(file, chunkingStrategy, DocumentType.REPORT, maxTokens, overlapTokens, benchmarkRunId);
     }
 
     @Override
-    public DocumentUploadResponseDto ingestRegulationDynamic(MultipartFile file, String chunkingStrategy, Integer maxTokens, Integer overlapTokens) throws Exception {
-        return ingestDynamic(file, chunkingStrategy, DocumentType.REGULATION, maxTokens, overlapTokens);
+    public DocumentUploadResponseDto ingestRegulationDynamic(MultipartFile file, String chunkingStrategy, Integer maxTokens, Integer overlapTokens, String benchmarkRunId) throws Exception {
+        return ingestDynamic(file, chunkingStrategy, DocumentType.REGULATION, maxTokens, overlapTokens, benchmarkRunId);
     }
 
-    private DocumentUploadResponseDto ingest(MultipartFile file, String strategy, DocumentType documentType, Integer maxTokens, Integer overlapTokens) throws Exception {
+    private DocumentUploadResponseDto ingest(MultipartFile file, String strategy, DocumentType documentType, Integer maxTokens, Integer overlapTokens, String benchmarkRunId) throws Exception {
         String document = resolveDocumentName(file);
         log.info("Ingestion {} -> vector store {}", document, documentType.getValue());
 
         String markdown = parsingService.extractText(file);
         List<String> sections = chunkingStrategyFactory.getStrategy(strategy).chunkDocument(markdown);
         List<Chunk> chunks = tokenChunkingAdjuster.applyClassic(buildChunks(sections), maxTokens, overlapTokens);
-        List<Chunk> stored = chunkStorageService.store(chunks, document, documentType);
+        List<Chunk> stored = chunkStorageService.store(chunks, document, documentType,
+                buildStorageMetadata("classic", strategy, maxTokens, overlapTokens, benchmarkRunId));
+        ingestionHistoryService.record(document, documentType, stored.size(), strategy, maxTokens, overlapTokens, false);
 
         log.info("Document {} ingested into {} ({} chunks)", document, documentType.getValue(), stored.size());
         return new DocumentUploadResponseDto(
@@ -64,14 +70,16 @@ public class DocumentService implements IDocumentService {
         );
     }
 
-    private DocumentUploadResponseDto ingestDynamic(MultipartFile file, String chunkingStrategy, DocumentType documentType, Integer maxTokens, Integer overlapTokens) throws Exception {
+    private DocumentUploadResponseDto ingestDynamic(MultipartFile file, String chunkingStrategy, DocumentType documentType, Integer maxTokens, Integer overlapTokens, String benchmarkRunId) throws Exception {
         String document = resolveDocumentName(file);
         log.info("Dynamic ingestion {} -> vector store {} using {}", document, documentType.getValue(), chunkingStrategy);
 
         String markdown = parsingService.extractText(file);
         List<DocumentChunkDto> chunkDtos = dynamicChunkingFactory.chunk(markdown, document, chunkingStrategy, maxTokens, overlapTokens);
         List<Chunk> chunks = buildChunksFromDynamic(chunkDtos);
-        List<Chunk> stored = chunkStorageService.store(chunks, document, documentType);
+        List<Chunk> stored = chunkStorageService.store(chunks, document, documentType,
+                buildStorageMetadata("dynamic", chunkingStrategy, maxTokens, overlapTokens, benchmarkRunId));
+        ingestionHistoryService.record(document, documentType, stored.size(), chunkingStrategy, maxTokens, overlapTokens, true);
 
         log.info("Document {} dynamically ingested into {} ({} chunks)", document, documentType.getValue(), stored.size());
         return new DocumentUploadResponseDto(
@@ -116,5 +124,31 @@ public class DocumentService implements IDocumentService {
     private String resolveDocumentName(MultipartFile file) {
         String filename = file.getOriginalFilename();
         return filename != null && !filename.isBlank() ? filename : "unknown.pdf";
+    }
+
+    private Map<String, Object> buildStorageMetadata(
+            String mode,
+            String method,
+            Integer maxTokens,
+            Integer overlapTokens,
+            String benchmarkRunId
+    ) {
+        Map<String, Object> metadata = new LinkedHashMap<>();
+        metadata.put("mode", mode);
+        metadata.put("method", method);
+
+        if (maxTokens != null) {
+            metadata.put("maxTokens", maxTokens);
+        }
+
+        if (overlapTokens != null) {
+            metadata.put("overlapTokens", overlapTokens);
+        }
+
+        if (benchmarkRunId != null && !benchmarkRunId.isBlank()) {
+            metadata.put("benchmarkRunId", benchmarkRunId);
+        }
+
+        return metadata;
     }
 }
