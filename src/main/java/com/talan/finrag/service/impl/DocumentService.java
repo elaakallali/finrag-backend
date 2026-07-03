@@ -6,6 +6,7 @@ import com.talan.finrag.enums.DocumentType;
 import com.talan.finrag.model.Chunk;
 import com.talan.finrag.service.IChunkStorageService;
 import com.talan.finrag.service.IDocumentService;
+import com.talan.finrag.service.IIngestionHistoryService;
 import com.talan.finrag.util.TokenChunkingAdjuster;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -13,7 +14,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @Slf4j
 @Service
@@ -25,6 +28,7 @@ public class DocumentService implements IDocumentService {
     private final IChunkStorageService chunkStorageService;
     private final DynamicChunkingFactory dynamicChunkingFactory;
     private final TokenChunkingAdjuster tokenChunkingAdjuster;
+    private final IIngestionHistoryService ingestionHistoryService;
 
     @Override
     public DocumentUploadResponseDto ingestReport(MultipartFile file, String strategy, Integer maxTokens, Integer overlapTokens) throws Exception {
@@ -53,7 +57,21 @@ public class DocumentService implements IDocumentService {
         String markdown = parsingService.extractText(file);
         List<String> sections = chunkingStrategyFactory.getStrategy(strategy).chunkDocument(markdown);
         List<Chunk> chunks = tokenChunkingAdjuster.applyClassic(buildChunks(sections), maxTokens, overlapTokens);
-        List<Chunk> stored = chunkStorageService.store(chunks, document, documentType);
+        List<Chunk> stored = chunkStorageService.store(
+                chunks,
+                document,
+                documentType,
+                buildStorageMetadata("classic", strategy, maxTokens, overlapTokens)
+        );
+        ingestionHistoryService.record(
+                document,
+                documentType,
+                stored.size(),
+                strategy,
+                maxTokens,
+                overlapTokens,
+                false
+        );
 
         log.info("Document {} ingested into {} ({} chunks)", document, documentType.getValue(), stored.size());
         return new DocumentUploadResponseDto(
@@ -71,7 +89,21 @@ public class DocumentService implements IDocumentService {
         String markdown = parsingService.extractText(file);
         List<DocumentChunkDto> chunkDtos = dynamicChunkingFactory.chunk(markdown, document, chunkingStrategy, maxTokens, overlapTokens);
         List<Chunk> chunks = buildChunksFromDynamic(chunkDtos);
-        List<Chunk> stored = chunkStorageService.store(chunks, document, documentType);
+        List<Chunk> stored = chunkStorageService.store(
+                chunks,
+                document,
+                documentType,
+                buildStorageMetadata("dynamic", chunkingStrategy, maxTokens, overlapTokens)
+        );
+        ingestionHistoryService.record(
+                document,
+                documentType,
+                stored.size(),
+                chunkingStrategy,
+                maxTokens,
+                overlapTokens,
+                true
+        );
 
         log.info("Document {} dynamically ingested into {} ({} chunks)", document, documentType.getValue(), stored.size());
         return new DocumentUploadResponseDto(
@@ -116,5 +148,26 @@ public class DocumentService implements IDocumentService {
     private String resolveDocumentName(MultipartFile file) {
         String filename = file.getOriginalFilename();
         return filename != null && !filename.isBlank() ? filename : "unknown.pdf";
+    }
+
+    private Map<String, Object> buildStorageMetadata(
+            String mode,
+            String strategy,
+            Integer maxTokens,
+            Integer overlapTokens
+    ) {
+        Map<String, Object> metadata = new LinkedHashMap<>();
+        metadata.put("mode", mode);
+        metadata.put("strategy", strategy);
+
+        if (maxTokens != null) {
+            metadata.put("maxTokens", maxTokens);
+        }
+
+        if (overlapTokens != null) {
+            metadata.put("overlapTokens", overlapTokens);
+        }
+
+        return metadata;
     }
 }

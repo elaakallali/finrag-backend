@@ -19,13 +19,18 @@ public class SimilaritySearchService implements ISimilaritySearchService {
     private final VectorStoreRouter vectorStoreRouter;
 
     @Override
-    public List<SearchResultDto> search(String query, int topK, DocumentType documentType) {
+    public List<SearchResultDto> search(String query, int topK, DocumentType documentType, String benchmarkRunId) {
         log.info("Recherche dans {} : '{}' (topK={})", documentType.getValue(), query, topK);
 
-        SearchRequest request = SearchRequest.builder()
+        SearchRequest.Builder requestBuilder = SearchRequest.builder()
                 .query(query)
-                .topK(topK)
-                .build();
+                .topK(topK);
+
+        if (benchmarkRunId != null && !benchmarkRunId.isBlank()) {
+            requestBuilder.filterExpression("benchmarkRunId == '" + benchmarkRunId.replace("'", "\\'") + "'");
+        }
+
+        SearchRequest request = requestBuilder.build();
 
         List<Document> results = vectorStoreRouter.get(documentType).similaritySearch(request);
 
