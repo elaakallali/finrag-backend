@@ -76,10 +76,7 @@ public class BenchmarkService implements IBenchmarkService {
         double overlapRatio = request.overlapRatio() != null ? request.overlapRatio() : properties.defaultOverlapRatio();
         int topK = request.topK() != null ? request.topK() : properties.defaultTopK();
 
-        List<FinancialTestCase> testCases;
-        try (var questionsStream = questionsFile.getInputStream()) {
-            testCases = questionSetLoader.load(questionsStream);
-        }
+        List<FinancialTestCase> testCases = questionSetLoader.load(questionsFile);
         List<BenchmarkCombinationResult> results = new ArrayList<>();
 
         for (String strategyName : strategyNames) {

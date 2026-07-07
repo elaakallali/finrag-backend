@@ -4,7 +4,9 @@ import com.talan.finrag.dto.BenchmarkReport;
 import com.talan.finrag.dto.BenchmarkRunRequest;
 import com.talan.finrag.service.IBenchmarkService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -31,5 +33,10 @@ public class BenchmarkController {
     ) throws Exception {
         BenchmarkRunRequest request = new BenchmarkRunRequest(strategies, chunkSizesTokens, overlapRatio, topK);
         return ResponseEntity.ok(benchmarkService.run(file, questionsFile, request));
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<String> handleInvalidRequest(IllegalArgumentException e) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
     }
 }

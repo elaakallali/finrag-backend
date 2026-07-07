@@ -1,5 +1,6 @@
 package com.talan.finrag.service.impl;
 
+import com.talan.finrag.config.VectorStoreProperties;
 import com.talan.finrag.enums.DocumentType;
 import com.talan.finrag.model.Chunk;
 import com.talan.finrag.service.IChunkStorageService;
@@ -7,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.vectorstore.VectorStore;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -20,6 +22,8 @@ import java.util.Map;
 public class ChunkStorageService implements IChunkStorageService {
 
     private final VectorStoreRouter vectorStoreRouter;
+    private final JdbcTemplate jdbcTemplate;
+    private final VectorStoreProperties vectorStoreProperties;
 
     @Override
     public List<Chunk> store(List<Chunk> chunks, String document, DocumentType documentType) {
@@ -34,6 +38,17 @@ public class ChunkStorageService implements IChunkStorageService {
         List<Document> documents = toDocuments(chunks, document, extraMetadata);
         targetStore.add(documents);
         return chunks;
+    }
+
+    @Override
+    public int deleteByDocument(String document, DocumentType documentType) {
+        String table = documentType == DocumentType.REPORT
+                ? vectorStoreProperties.reportTable()
+                : vectorStoreProperties.regulationTable();
+        String sql = "DELETE FROM " + vectorStoreProperties.schema() + "." + table + " WHERE metadata->>'source' = ?";
+        int deleted = jdbcTemplate.update(sql, document);
+        log.info("{} chunks supprimés pour {} dans {}", deleted, document, table);
+        return deleted;
     }
 
     private List<Document> toDocuments(List<Chunk> chunks, String document, Map<String, Object> extraMetadata) {
