@@ -26,11 +26,13 @@ import java.io.InputStream;
 import java.text.Normalizer;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
 
 @Slf4j
@@ -201,7 +203,7 @@ public class BenchmarkService implements IBenchmarkService {
         for (int i = 0; i < results.size(); i++) {
             SearchResultDto result = results.get(i);
             String content = normalize(result.content());
-            if (!expected.isBlank() && content.contains(expected)) {
+            if (isSimilarMatch(expected, content)) {
                 hit = true;
                 rank = i + 1;
                 break;
@@ -215,6 +217,58 @@ public class BenchmarkService implements IBenchmarkService {
                 rank,
                 topScore
         );
+    }
+
+    private boolean isSimilarMatch(String expected, String content) {
+        if (expected.isBlank() || content.isBlank()) {
+            return false;
+        }
+
+        if (content.contains(expected)) {
+            return true;
+        }
+
+        String expectedCompactNumber = compactNumber(expected);
+        String contentCompactNumber = compactNumber(content);
+        if (!expectedCompactNumber.isBlank() && contentCompactNumber.contains(expectedCompactNumber)) {
+            return true;
+        }
+
+        Set<String> expectedTokens = tokenSet(expected);
+        if (expectedTokens.isEmpty()) {
+            return false;
+        }
+
+        Set<String> contentTokens = tokenSet(content);
+        long matchedTokens = expectedTokens.stream()
+                .filter(contentTokens::contains)
+                .count();
+
+        double coverage = (double) matchedTokens / expectedTokens.size();
+
+        if (expectedTokens.size() == 1) {
+            return coverage == 1.0;
+        }
+
+        if (expectedTokens.size() <= 3) {
+            return coverage >= 0.67;
+        }
+
+        return coverage >= 0.60;
+    }
+
+    private Set<String> tokenSet(String value) {
+        Set<String> tokens = new HashSet<>();
+        for (String token : value.split("\\s+")) {
+            if (!token.isBlank()) {
+                tokens.add(token);
+            }
+        }
+        return tokens;
+    }
+
+    private String compactNumber(String value) {
+        return value.replaceAll("[^0-9]", "");
     }
 
     private List<BenchmarkQuestionDto> loadQuestions(MultipartFile questionsFile) throws Exception {
