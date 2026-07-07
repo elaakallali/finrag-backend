@@ -31,6 +31,17 @@ public class VectorStoreConfig {
         return buildPgVectorStore(jdbcTemplate, embeddingModel, properties, properties.regulationTable());
     }
 
+    @Bean
+    @Qualifier("benchmarkVectorStore")
+    public VectorStore benchmarkVectorStore(
+            JdbcTemplate jdbcTemplate,
+            EmbeddingModel embeddingModel,
+            VectorStoreProperties properties,
+            BenchmarkProperties benchmarkProperties
+    ) {
+        return buildPgVectorStore(jdbcTemplate, embeddingModel, properties, benchmarkProperties.vectorStoreTable());
+    }
+
     private VectorStore buildPgVectorStore(
             JdbcTemplate jdbcTemplate,
             EmbeddingModel embeddingModel,

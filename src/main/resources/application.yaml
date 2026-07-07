@@ -50,3 +50,10 @@ finrag:
     regulation-table: fin_regulation
   chunking:
     default-strategy: MARKDOWN
+  benchmark:
+    default-strategies: [HEADING, RECURSIVE, TABLE_AWARE, SEMANTIC, TABLE_AWARE_V2, MIXED]
+    default-chunk-sizes-tokens: [300, 500, 800]
+    default-overlap-ratio: 0.15
+    default-top-k: 5
+    export-directory: ./benchmark-results
+    vector-store-table: fin_benchmark

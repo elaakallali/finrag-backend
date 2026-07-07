@@ -26,7 +26,13 @@ public class ParsingService implements IParsingService {
 
         log.info("PDF recu : {}", tempPdf);
 
-        runPythonProcess(SPLIT_SCRIPT, tempPdf.toAbsolutePath().toString());
+        return extractText(tempPdf);
+    }
+
+    public String extractText(Path pdfPath) throws Exception {
+        log.info("PDF a parser : {}", pdfPath);
+
+        runPythonProcess(SPLIT_SCRIPT, pdfPath.toAbsolutePath().toString());
         log.info("Decoupage termine");
 
         runPythonProcess(PARSE_SCRIPT, MARKDOWN_OUTPUT.toAbsolutePath().toString());

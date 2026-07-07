@@ -30,7 +30,7 @@ public class TextChunker {
             }
 
             parts.add(current.toString().trim());
-            current = new StringBuilder(buildOverlapTail(current.toString(), overlap));
+            current = new StringBuilder(overlapTail(current.toString(), overlap));
             if (current.length() > 0) {
                 current.append(System.lineSeparator()).append(System.lineSeparator());
             }
@@ -44,7 +44,7 @@ public class TextChunker {
         return parts;
     }
 
-    private String buildOverlapTail(String content, int overlap) {
+    public String overlapTail(String content, int overlap) {
         String trimmed = content == null ? "" : content.trim();
         if (trimmed.length() <= overlap) {
             return trimmed;

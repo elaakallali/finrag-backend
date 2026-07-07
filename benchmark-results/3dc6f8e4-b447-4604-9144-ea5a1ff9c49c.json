@@ -1,0 +1,813 @@
+{
+  "runId" : "3dc6f8e4-b447-4604-9144-ea5a1ff9c49c",
+  "documentName" : "LUCULLUS-Comptes-sociaux-2025.pdf",
+  "startedAt" : "2026-06-30T11:55:20.521303400Z",
+  "finishedAt" : "2026-06-30T12:10:39.843500400Z",
+  "results" : [ {
+    "strategy" : "HEADING",
+    "chunkSizeTokens" : 300,
+    "overlapRatio" : 0.15,
+    "chunkCount" : 90,
+    "chunkingDurationMs" : 6,
+    "indexingDurationMs" : 28463,
+    "scoredQuestionsCount" : 24,
+    "hits" : 6,
+    "hitRate" : 0.25,
+    "hitRateByCategory" : {
+      "Données chiffrées" : 0.375,
+      "Analyse financière" : 0.25,
+      "Risques & annexes" : 0.16666666666666666,
+      "Croisement réglementaire" : 0.0
+    },
+    "questionResults" : [ {
+      "questionId" : 1,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7343361675739288
+    }, {
+      "questionId" : 2,
+      "category" : "Données chiffrées",
+      "hit" : true,
+      "rank" : 3,
+      "topScore" : 0.7876884192228317
+    }, {
+      "questionId" : 3,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6833246648311615
+    }, {
+      "questionId" : 4,
+      "category" : "Données chiffrées",
+      "hit" : true,
+      "rank" : 5,
+      "topScore" : 0.7151398658752441
+    }, {
+      "questionId" : 5,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7226468324661255
+    }, {
+      "questionId" : 6,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7188555002212524
+    }, {
+      "questionId" : 7,
+      "category" : "Données chiffrées",
+      "hit" : true,
+      "rank" : 2,
+      "topScore" : 0.792262077331543
+    }, {
+      "questionId" : 8,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6629233062267303
+    }, {
+      "questionId" : 9,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7049384117126465
+    }, {
+      "questionId" : 10,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7171381115913391
+    }, {
+      "questionId" : 11,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6948618590831757
+    }, {
+      "questionId" : 12,
+      "category" : "Analyse financière",
+      "hit" : true,
+      "rank" : 4,
+      "topScore" : 0.6765960454940796
+    }, {
+      "questionId" : 13,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6903247833251953
+    }, {
+      "questionId" : 14,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6795299649238586
+    }, {
+      "questionId" : 15,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7325782775878906
+    }, {
+      "questionId" : 16,
+      "category" : "Analyse financière",
+      "hit" : true,
+      "rank" : 4,
+      "topScore" : 0.7630803734064102
+    }, {
+      "questionId" : 17,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7244803607463837
+    }, {
+      "questionId" : 18,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.711387425661087
+    }, {
+      "questionId" : 19,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7361319959163666
+    }, {
+      "questionId" : 20,
+      "category" : "Risques & annexes",
+      "hit" : true,
+      "rank" : 1,
+      "topScore" : 0.7362606823444366
+    }, {
+      "questionId" : 21,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7178226113319397
+    }, {
+      "questionId" : 22,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6918483972549438
+    }, {
+      "questionId" : 26,
+      "category" : "Croisement réglementaire",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7463603615760803
+    }, {
+      "questionId" : 27,
+      "category" : "Croisement réglementaire",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7732857465744019
+    } ]
+  }, {
+    "strategy" : "HEADING",
+    "chunkSizeTokens" : 500,
+    "overlapRatio" : 0.15,
+    "chunkCount" : 65,
+    "chunkingDurationMs" : 2,
+    "indexingDurationMs" : 25260,
+    "scoredQuestionsCount" : 24,
+    "hits" : 7,
+    "hitRate" : 0.2916666666666667,
+    "hitRateByCategory" : {
+      "Données chiffrées" : 0.5,
+      "Analyse financière" : 0.25,
+      "Risques & annexes" : 0.16666666666666666,
+      "Croisement réglementaire" : 0.0
+    },
+    "questionResults" : [ {
+      "questionId" : 1,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7343361675739288
+    }, {
+      "questionId" : 2,
+      "category" : "Données chiffrées",
+      "hit" : true,
+      "rank" : 3,
+      "topScore" : 0.7876884192228317
+    }, {
+      "questionId" : 3,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6833246648311615
+    }, {
+      "questionId" : 4,
+      "category" : "Données chiffrées",
+      "hit" : true,
+      "rank" : 3,
+      "topScore" : 0.7047444581985474
+    }, {
+      "questionId" : 5,
+      "category" : "Données chiffrées",
+      "hit" : true,
+      "rank" : 5,
+      "topScore" : 0.726902037858963
+    }, {
+      "questionId" : 6,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7188555002212524
+    }, {
+      "questionId" : 7,
+      "category" : "Données chiffrées",
+      "hit" : true,
+      "rank" : 2,
+      "topScore" : 0.792262077331543
+    }, {
+      "questionId" : 8,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6646225154399872
+    }, {
+      "questionId" : 9,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7049384117126465
+    }, {
+      "questionId" : 10,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7171381115913391
+    }, {
+      "questionId" : 11,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6964198052883148
+    }, {
+      "questionId" : 12,
+      "category" : "Analyse financière",
+      "hit" : true,
+      "rank" : 1,
+      "topScore" : 0.6673454940319061
+    }, {
+      "questionId" : 13,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6903247833251953
+    }, {
+      "questionId" : 14,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6703635156154633
+    }, {
+      "questionId" : 15,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7325782775878906
+    }, {
+      "questionId" : 16,
+      "category" : "Analyse financière",
+      "hit" : true,
+      "rank" : 3,
+      "topScore" : 0.7814243733882904
+    }, {
+      "questionId" : 17,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7244803607463837
+    }, {
+      "questionId" : 18,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.711387425661087
+    }, {
+      "questionId" : 19,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.691738486289978
+    }, {
+      "questionId" : 20,
+      "category" : "Risques & annexes",
+      "hit" : true,
+      "rank" : 1,
+      "topScore" : 0.7367129921913147
+    }, {
+      "questionId" : 21,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7127267122268677
+    }, {
+      "questionId" : 22,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6918483972549438
+    }, {
+      "questionId" : 26,
+      "category" : "Croisement réglementaire",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7548793107271194
+    }, {
+      "questionId" : 27,
+      "category" : "Croisement réglementaire",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7667663097381592
+    } ]
+  }, {
+    "strategy" : "RECURSIVE",
+    "chunkSizeTokens" : 300,
+    "overlapRatio" : 0.15,
+    "chunkCount" : 90,
+    "chunkingDurationMs" : 2,
+    "indexingDurationMs" : 27133,
+    "scoredQuestionsCount" : 24,
+    "hits" : 6,
+    "hitRate" : 0.25,
+    "hitRateByCategory" : {
+      "Données chiffrées" : 0.375,
+      "Analyse financière" : 0.25,
+      "Risques & annexes" : 0.16666666666666666,
+      "Croisement réglementaire" : 0.0
+    },
+    "questionResults" : [ {
+      "questionId" : 1,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7343361675739288
+    }, {
+      "questionId" : 2,
+      "category" : "Données chiffrées",
+      "hit" : true,
+      "rank" : 3,
+      "topScore" : 0.7876884192228317
+    }, {
+      "questionId" : 3,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6833246648311615
+    }, {
+      "questionId" : 4,
+      "category" : "Données chiffrées",
+      "hit" : true,
+      "rank" : 5,
+      "topScore" : 0.7151398658752441
+    }, {
+      "questionId" : 5,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7226468324661255
+    }, {
+      "questionId" : 6,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7188555002212524
+    }, {
+      "questionId" : 7,
+      "category" : "Données chiffrées",
+      "hit" : true,
+      "rank" : 2,
+      "topScore" : 0.792262077331543
+    }, {
+      "questionId" : 8,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6629233062267303
+    }, {
+      "questionId" : 9,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7049384117126465
+    }, {
+      "questionId" : 10,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7171381115913391
+    }, {
+      "questionId" : 11,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6948618590831757
+    }, {
+      "questionId" : 12,
+      "category" : "Analyse financière",
+      "hit" : true,
+      "rank" : 4,
+      "topScore" : 0.6765960454940796
+    }, {
+      "questionId" : 13,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6903247833251953
+    }, {
+      "questionId" : 14,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6795299649238586
+    }, {
+      "questionId" : 15,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7325782775878906
+    }, {
+      "questionId" : 16,
+      "category" : "Analyse financière",
+      "hit" : true,
+      "rank" : 4,
+      "topScore" : 0.7667742967605591
+    }, {
+      "questionId" : 17,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7244803607463837
+    }, {
+      "questionId" : 18,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.711387425661087
+    }, {
+      "questionId" : 19,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7361319959163666
+    }, {
+      "questionId" : 20,
+      "category" : "Risques & annexes",
+      "hit" : true,
+      "rank" : 1,
+      "topScore" : 0.7362606823444366
+    }, {
+      "questionId" : 21,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7178226113319397
+    }, {
+      "questionId" : 22,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6918483972549438
+    }, {
+      "questionId" : 26,
+      "category" : "Croisement réglementaire",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7463603615760803
+    }, {
+      "questionId" : 27,
+      "category" : "Croisement réglementaire",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7732857465744019
+    } ]
+  }, {
+    "strategy" : "RECURSIVE",
+    "chunkSizeTokens" : 500,
+    "overlapRatio" : 0.15,
+    "chunkCount" : 65,
+    "chunkingDurationMs" : 2,
+    "indexingDurationMs" : 25775,
+    "scoredQuestionsCount" : 24,
+    "hits" : 6,
+    "hitRate" : 0.25,
+    "hitRateByCategory" : {
+      "Données chiffrées" : 0.375,
+      "Analyse financière" : 0.25,
+      "Risques & annexes" : 0.16666666666666666,
+      "Croisement réglementaire" : 0.0
+    },
+    "questionResults" : [ {
+      "questionId" : 1,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7343361675739288
+    }, {
+      "questionId" : 2,
+      "category" : "Données chiffrées",
+      "hit" : true,
+      "rank" : 3,
+      "topScore" : 0.7876884192228317
+    }, {
+      "questionId" : 3,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6833246648311615
+    }, {
+      "questionId" : 4,
+      "category" : "Données chiffrées",
+      "hit" : true,
+      "rank" : 3,
+      "topScore" : 0.7047444581985474
+    }, {
+      "questionId" : 5,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.726902037858963
+    }, {
+      "questionId" : 6,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7188555002212524
+    }, {
+      "questionId" : 7,
+      "category" : "Données chiffrées",
+      "hit" : true,
+      "rank" : 2,
+      "topScore" : 0.792262077331543
+    }, {
+      "questionId" : 8,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6646225154399872
+    }, {
+      "questionId" : 9,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7049384117126465
+    }, {
+      "questionId" : 10,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7171381115913391
+    }, {
+      "questionId" : 11,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6964198052883148
+    }, {
+      "questionId" : 12,
+      "category" : "Analyse financière",
+      "hit" : true,
+      "rank" : 1,
+      "topScore" : 0.6648024022579193
+    }, {
+      "questionId" : 13,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6903247833251953
+    }, {
+      "questionId" : 14,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6703635156154633
+    }, {
+      "questionId" : 15,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7325782775878906
+    }, {
+      "questionId" : 16,
+      "category" : "Analyse financière",
+      "hit" : true,
+      "rank" : 3,
+      "topScore" : 0.7814243733882904
+    }, {
+      "questionId" : 17,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7244803607463837
+    }, {
+      "questionId" : 18,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.711387425661087
+    }, {
+      "questionId" : 19,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.691738486289978
+    }, {
+      "questionId" : 20,
+      "category" : "Risques & annexes",
+      "hit" : true,
+      "rank" : 1,
+      "topScore" : 0.7367129921913147
+    }, {
+      "questionId" : 21,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7127267122268677
+    }, {
+      "questionId" : 22,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6918483972549438
+    }, {
+      "questionId" : 26,
+      "category" : "Croisement réglementaire",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7548793107271194
+    }, {
+      "questionId" : 27,
+      "category" : "Croisement réglementaire",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7667663097381592
+    } ]
+  } ],
+  "best" : {
+    "strategy" : "HEADING",
+    "chunkSizeTokens" : 500,
+    "overlapRatio" : 0.15,
+    "chunkCount" : 65,
+    "chunkingDurationMs" : 2,
+    "indexingDurationMs" : 25260,
+    "scoredQuestionsCount" : 24,
+    "hits" : 7,
+    "hitRate" : 0.2916666666666667,
+    "hitRateByCategory" : {
+      "Données chiffrées" : 0.5,
+      "Analyse financière" : 0.25,
+      "Risques & annexes" : 0.16666666666666666,
+      "Croisement réglementaire" : 0.0
+    },
+    "questionResults" : [ {
+      "questionId" : 1,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7343361675739288
+    }, {
+      "questionId" : 2,
+      "category" : "Données chiffrées",
+      "hit" : true,
+      "rank" : 3,
+      "topScore" : 0.7876884192228317
+    }, {
+      "questionId" : 3,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6833246648311615
+    }, {
+      "questionId" : 4,
+      "category" : "Données chiffrées",
+      "hit" : true,
+      "rank" : 3,
+      "topScore" : 0.7047444581985474
+    }, {
+      "questionId" : 5,
+      "category" : "Données chiffrées",
+      "hit" : true,
+      "rank" : 5,
+      "topScore" : 0.726902037858963
+    }, {
+      "questionId" : 6,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7188555002212524
+    }, {
+      "questionId" : 7,
+      "category" : "Données chiffrées",
+      "hit" : true,
+      "rank" : 2,
+      "topScore" : 0.792262077331543
+    }, {
+      "questionId" : 8,
+      "category" : "Données chiffrées",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6646225154399872
+    }, {
+      "questionId" : 9,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7049384117126465
+    }, {
+      "questionId" : 10,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7171381115913391
+    }, {
+      "questionId" : 11,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6964198052883148
+    }, {
+      "questionId" : 12,
+      "category" : "Analyse financière",
+      "hit" : true,
+      "rank" : 1,
+      "topScore" : 0.6673454940319061
+    }, {
+      "questionId" : 13,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6903247833251953
+    }, {
+      "questionId" : 14,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6703635156154633
+    }, {
+      "questionId" : 15,
+      "category" : "Analyse financière",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7325782775878906
+    }, {
+      "questionId" : 16,
+      "category" : "Analyse financière",
+      "hit" : true,
+      "rank" : 3,
+      "topScore" : 0.7814243733882904
+    }, {
+      "questionId" : 17,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7244803607463837
+    }, {
+      "questionId" : 18,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.711387425661087
+    }, {
+      "questionId" : 19,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.691738486289978
+    }, {
+      "questionId" : 20,
+      "category" : "Risques & annexes",
+      "hit" : true,
+      "rank" : 1,
+      "topScore" : 0.7367129921913147
+    }, {
+      "questionId" : 21,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7127267122268677
+    }, {
+      "questionId" : 22,
+      "category" : "Risques & annexes",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.6918483972549438
+    }, {
+      "questionId" : 26,
+      "category" : "Croisement réglementaire",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7548793107271194
+    }, {
+      "questionId" : 27,
+      "category" : "Croisement réglementaire",
+      "hit" : false,
+      "rank" : -1,
+      "topScore" : 0.7667663097381592
+    } ]
+  }
+}

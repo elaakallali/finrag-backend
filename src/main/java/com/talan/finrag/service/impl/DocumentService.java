@@ -2,16 +2,19 @@ package com.talan.finrag.service.impl;
 
 import com.talan.finrag.dto.DocumentUploadResponseDto;
 import com.talan.finrag.enums.DocumentType;
+import com.talan.finrag.enums.IngestionStep;
 import com.talan.finrag.model.Chunk;
 import com.talan.finrag.service.IChunkStorageService;
 import com.talan.finrag.service.IDocumentService;
+import com.talan.finrag.util.ChunkAssembler;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.util.ArrayList;
+import java.nio.file.Path;
 import java.util.List;
+import java.util.function.Consumer;
 
 @Slf4j
 @Service
@@ -21,24 +24,39 @@ public class DocumentService implements IDocumentService {
     private final ParsingService parsingService;
     private final ChunkingStrategyFactory chunkingStrategyFactory;
     private final IChunkStorageService chunkStorageService;
+    private final ChunkAssembler chunkAssembler;
 
     @Override
     public DocumentUploadResponseDto ingestReport(MultipartFile file, String strategy) throws Exception {
-        return ingest(file, strategy, DocumentType.REPORT);
+        String document = resolveDocumentName(file);
+        String markdown = parsingService.extractText(file);
+        return ingestFromMarkdown(document, DocumentType.REPORT, strategy, markdown);
     }
 
     @Override
-    public DocumentUploadResponseDto ingestRegulation(MultipartFile file, String strategy) throws Exception {
-        return ingest(file, strategy, DocumentType.REGULATION);
+    public DocumentUploadResponseDto ingestRegulationFromStoredFile(
+            Path pdfPath, String documentName, String strategy, Consumer<IngestionStep> onStep) throws Exception {
+        log.info("Ingestion {} → vector store {}", documentName, DocumentType.REGULATION.getValue());
+
+        onStep.accept(IngestionStep.PARSING);
+        String markdown = parsingService.extractText(pdfPath);
+
+        onStep.accept(IngestionStep.CHUNKING);
+        List<String> sections = chunkingStrategyFactory.getStrategy(strategy).chunkDocument(markdown);
+        List<Chunk> chunks = chunkAssembler.fromSections(sections);
+
+        onStep.accept(IngestionStep.EMBEDDING);
+        List<Chunk> stored = chunkStorageService.store(chunks, documentName, DocumentType.REGULATION);
+
+        log.info("Document {} ingéré dans {} ({} chunks)", documentName, DocumentType.REGULATION.getValue(), stored.size());
+        return new DocumentUploadResponseDto("OK", documentName, stored.size(), stored);
     }
 
-    private DocumentUploadResponseDto ingest(MultipartFile file, String strategy, DocumentType documentType) throws Exception {
-        String document = resolveDocumentName(file);
+    private DocumentUploadResponseDto ingestFromMarkdown(String document, DocumentType documentType, String strategy, String markdown) {
         log.info("Ingestion {} → vector store {}", document, documentType.getValue());
 
-        String markdown = parsingService.extractText(file);
         List<String> sections = chunkingStrategyFactory.getStrategy(strategy).chunkDocument(markdown);
-        List<Chunk> chunks = buildChunks(sections);
+        List<Chunk> chunks = chunkAssembler.fromSections(sections);
         List<Chunk> stored = chunkStorageService.store(chunks, document, documentType);
 
         log.info("Document {} ingéré dans {} ({} chunks)", document, documentType.getValue(), stored.size());
@@ -48,22 +66,6 @@ public class DocumentService implements IDocumentService {
                 stored.size(),
                 stored
         );
-    }
-
-    private List<Chunk> buildChunks(List<String> sections) {
-        List<Chunk> result = new ArrayList<>();
-
-        for (int i = 0; i < sections.size(); i++) {
-            String section = sections.get(i);
-            String title = section
-                    .split("\n")[0]
-                    .replace("##", "")
-                    .trim();
-
-            result.add(new Chunk(i, title, section));
-        }
-
-        return result;
     }
 
     private String resolveDocumentName(MultipartFile file) {
