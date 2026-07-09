@@ -35,6 +35,7 @@ build/
 ### Parser Python ###
 blocks/
 output_final002.md
+uploads/
 src/main/resources/python/venv/
 src/main/resources/python/work/
 src/main/resources/python/output/

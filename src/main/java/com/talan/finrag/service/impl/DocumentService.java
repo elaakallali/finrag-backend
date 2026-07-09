@@ -13,6 +13,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 
 @Slf4j
 @Service
@@ -28,9 +29,10 @@ public class DocumentService implements IDocumentService {
             MultipartFile file,
             String strategy,
             Integer chunkSize,
-            Integer overlap
+            Integer overlap,
+            UUID ingestionId
     ) throws Exception {
-        return ingest(file, strategy, chunkSize, overlap, DocumentType.REPORT);
+        return ingest(file, strategy, chunkSize, overlap, DocumentType.REPORT, ingestionId);
     }
 
     @Override
@@ -38,9 +40,10 @@ public class DocumentService implements IDocumentService {
             MultipartFile file,
             String strategy,
             Integer chunkSize,
-            Integer overlap
+            Integer overlap,
+            UUID ingestionId
     ) throws Exception {
-        return ingest(file, strategy, chunkSize, overlap, DocumentType.REGULATION);
+        return ingest(file, strategy, chunkSize, overlap, DocumentType.REGULATION, ingestionId);
     }
 
     private DocumentUploadResponseDto ingest(
@@ -48,7 +51,8 @@ public class DocumentService implements IDocumentService {
             String strategy,
             Integer chunkSize,
             Integer overlap,
-            DocumentType documentType
+            DocumentType documentType,
+            UUID ingestionId
     ) throws Exception {
         String document = resolveDocumentName(file);
         log.info("Ingestion {} → vector store {}", document, documentType.getValue());
@@ -60,7 +64,7 @@ public class DocumentService implements IDocumentService {
                 : chunkingStrategyFactory.getStrategy(strategy).chunkDocument(markdown);
         List<Chunk> chunks = buildChunks(sections);
         String chunkConfig = resolveChunkConfig(strategy, chunkSize, overlap);
-        List<Chunk> stored = chunkStorageService.store(chunks, document, documentType, chunkConfig);
+        List<Chunk> stored = chunkStorageService.store(chunks, document, documentType, chunkConfig, ingestionId);
 
         log.info("Document {} ingéré dans {} avec {} ({} chunks)",
                 document, documentType.getValue(), chunkConfig, stored.size());

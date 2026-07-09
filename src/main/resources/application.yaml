@@ -50,3 +50,5 @@ finrag:
     regulation-table: fin_regulation
   chunking:
     default-strategy: MARKDOWN
+  storage:
+    upload-dir: uploads

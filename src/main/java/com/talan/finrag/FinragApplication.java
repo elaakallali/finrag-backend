@@ -7,7 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 
 @SpringBootApplication(exclude = PgVectorStoreAutoConfiguration.class)
-@EnableConfigurationProperties(VectorStoreProperties.class)
+@EnableConfigurationProperties({VectorStoreProperties.class, com.talan.finrag.config.StorageProperties.class})
 public class FinragApplication {
 
 	public static void main(String[] args) {

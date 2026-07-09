@@ -18,4 +18,11 @@ public class ChunkingStrategyFactory {
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Unknown strategy : " + strategyName));
     }
+
+    public List<String> getAllStrategyNames() {
+        return strategies.stream()
+                .map(IChunkingService::getStrategyName)
+                .sorted()
+                .toList();
+    }
 }

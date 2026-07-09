@@ -4,8 +4,19 @@ import com.talan.finrag.enums.DocumentType;
 import com.talan.finrag.model.Chunk;
 
 import java.util.List;
+import java.util.UUID;
 
 public interface IChunkStorageService {
 
-    List<Chunk> store(List<Chunk> chunks, String document, DocumentType documentType, String chunkConfig);
+    List<Chunk> store(
+            List<Chunk> chunks,
+            String document,
+            DocumentType documentType,
+            String chunkConfig,
+            UUID ingestionId
+    );
+
+    int deleteByIngestionId(UUID ingestionId, DocumentType documentType);
+
+    void clearTable(DocumentType documentType);
 }
