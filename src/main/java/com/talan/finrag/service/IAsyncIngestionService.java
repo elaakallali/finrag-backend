@@ -9,6 +9,20 @@ import java.util.Optional;
 
 public interface IAsyncIngestionService {
 
+    IngestionJobStartResponseDto startReportIngestion(
+            MultipartFile file,
+            String strategy,
+            Integer maxTokens,
+            Integer overlapTokens
+    ) throws IOException;
+
+    IngestionJobStartResponseDto startReportDynamicIngestion(
+            MultipartFile file,
+            String chunkingStrategy,
+            Integer maxTokens,
+            Integer overlapTokens
+    ) throws IOException;
+
     IngestionJobStartResponseDto startRegulationIngestion(
             MultipartFile file,
             String strategy,
@@ -24,4 +38,6 @@ public interface IAsyncIngestionService {
     ) throws IOException;
 
     Optional<IngestionProgressResponseDto> getProgress(String jobId);
+
+    boolean cancelJob(String jobId);
 }

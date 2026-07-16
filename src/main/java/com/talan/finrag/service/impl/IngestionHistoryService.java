@@ -2,6 +2,7 @@ package com.talan.finrag.service.impl;
 
 import com.talan.finrag.dto.IngestionHistoryDto;
 import com.talan.finrag.enums.DocumentType;
+import com.talan.finrag.model.IngestionHistory;
 import com.talan.finrag.repository.IngestionHistoryRepository;
 import com.talan.finrag.service.IIngestionHistoryService;
 import lombok.RequiredArgsConstructor;
@@ -22,7 +23,10 @@ public class IngestionHistoryService implements IIngestionHistoryService {
                        String strategy,
                        Integer maxTokens,
                        Integer overlapTokens,
-                       boolean dynamicMode) {
+                       boolean dynamicMode,
+                       String ingestionKey,
+                       String storedFilePath,
+                       String storedContentType) {
         ingestionHistoryRepository.save(
                 documentName,
                 documentType,
@@ -30,7 +34,10 @@ public class IngestionHistoryService implements IIngestionHistoryService {
                 strategy,
                 maxTokens,
                 overlapTokens,
-                dynamicMode
+                dynamicMode,
+                ingestionKey,
+                storedFilePath,
+                storedContentType
         );
     }
 
@@ -46,8 +53,19 @@ public class IngestionHistoryService implements IIngestionHistoryService {
                         history.maxTokens(),
                         history.overlapTokens(),
                         history.dynamicMode(),
+                        history.storedFilePath() != null && !history.storedFilePath().isBlank(),
                         history.createdAt()
                 ))
                 .toList();
+    }
+
+    @Override
+    public IngestionHistory getHistoryEntry(Long id, DocumentType documentType) {
+        return ingestionHistoryRepository.findByIdAndDocumentType(id, documentType);
+    }
+
+    @Override
+    public void deleteHistoryEntry(Long id, DocumentType documentType) {
+        ingestionHistoryRepository.deleteByIdAndDocumentType(id, documentType);
     }
 }

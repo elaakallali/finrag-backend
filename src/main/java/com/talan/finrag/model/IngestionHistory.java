@@ -11,5 +11,8 @@ public record IngestionHistory(
         Integer maxTokens,
         Integer overlapTokens,
         Boolean dynamicMode,
+        String ingestionKey,
+        String storedFilePath,
+        String storedContentType,
         LocalDateTime createdAt
 ) {}

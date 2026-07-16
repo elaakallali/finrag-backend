@@ -11,5 +11,6 @@ public record IngestionHistoryDto(
         Integer maxTokens,
         Integer overlapTokens,
         Boolean dynamicMode,
+        Boolean fileAvailable,
         LocalDateTime createdAt
 ) {}
