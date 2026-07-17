@@ -7,6 +7,8 @@ import com.talan.finrag.enums.DocumentType;
 import com.talan.finrag.service.IReportQaService;
 import com.talan.finrag.service.ISimilaritySearchService;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.stereotype.Service;
 
 import java.text.Normalizer;
@@ -17,6 +19,12 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
@@ -25,9 +33,11 @@ import java.util.stream.Collectors;
 public class ReportQaService implements IReportQaService {
 
     private static final int EXCERPT_LIMIT = 160;
+    private static final int PROMPT_CONTENT_LIMIT = 1200;
     private static final int MAX_QA_SOURCES = 3;
     private static final int MIN_RETRIEVAL_TOP_K = 8;
     private static final int RETRIEVAL_MULTIPLIER = 2;
+    private static final int LLM_TIMEOUT_SECONDS = 20;
     private static final Pattern NON_ALPHANUMERIC = Pattern.compile("[^\\p{IsAlphabetic}\\p{IsDigit}]+");
     private static final Pattern DIGIT_PATTERN = Pattern.compile("\\d");
     private static final Set<String> STOP_WORDS = Set.of(
@@ -43,9 +53,12 @@ public class ReportQaService implements IReportQaService {
     );
 
     private final ISimilaritySearchService similaritySearchService;
+    private final ChatClient chatClient;
+    private final ExecutorService llmExecutor = Executors.newSingleThreadExecutor();
 
-    public ReportQaService(ISimilaritySearchService similaritySearchService) {
+    public ReportQaService(ISimilaritySearchService similaritySearchService, ChatModel chatModel) {
         this.similaritySearchService = similaritySearchService;
+        this.chatClient = ChatClient.create(chatModel);
     }
 
     @Override
@@ -71,30 +84,102 @@ public class ReportQaService implements IReportQaService {
             );
         }
 
+        String prompt = buildPrompt(query, sources);
+        long generationStartedAt = System.currentTimeMillis();
+        String answer = generateAnswerWithFallback(query, prompt, sources);
+        long generationDurationMs = System.currentTimeMillis() - generationStartedAt;
+
         log.info(
-                "Report QA completed in {} ms (retrieval={} ms, sources={})",
+                "Report QA completed in {} ms (retrieval={} ms, generation={} ms, sources={})",
                 System.currentTimeMillis() - startedAt,
                 retrievalDurationMs,
+                generationDurationMs,
                 sources.size()
         );
 
         return new ReportAnswerResponseDto(
-                buildTopPassageAnswer(sources),
+                sanitizeAnswer(answer),
                 sources.stream()
                         .map(this::toSourceDto)
                         .toList()
         );
     }
 
-    private String buildTopPassageAnswer(List<SearchResultDto> sources) {
+    private String generateAnswerWithFallback(String query, String prompt, List<SearchResultDto> sources) {
+        try {
+            CompletableFuture<String> future = CompletableFuture.supplyAsync(() -> chatClient.prompt()
+                    .user(prompt)
+                    .call()
+                    .content(), llmExecutor);
+
+            String answer = future.get(LLM_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+
+            if (answer != null && !answer.isBlank()) {
+                return answer;
+            }
+
+            log.warn("LLM returned an empty answer for query '{}', using fallback", query);
+        }
+        catch (TimeoutException exception) {
+            log.warn("LLM generation timed out after {} seconds for query '{}', using fallback",
+                    LLM_TIMEOUT_SECONDS, query);
+        }
+        catch (InterruptedException exception) {
+            Thread.currentThread().interrupt();
+            log.warn("LLM generation was interrupted for query '{}', using fallback", query, exception);
+        }
+        catch (ExecutionException exception) {
+            log.warn("LLM generation failed for query '{}', using fallback", query, exception.getCause());
+        }
+        catch (Exception exception) {
+            log.warn("LLM generation failed for query '{}', using fallback", query, exception);
+        }
+
+        return buildFallbackAnswer(query, sources);
+    }
+
+    private String buildFallbackAnswer(String query, List<SearchResultDto> sources) {
         SearchResultDto topSource = sources.get(0);
         String fullPassage = normalizeWhitespace(topSource.content());
 
         if (fullPassage.isBlank()) {
-            return "A relevant report chunk was found, but its passage is empty.";
+            return "A relevant report chunk was found, but no concise answer could be generated.";
         }
 
-        return fullPassage;
+        return "I could not generate a precise answer for the question \"" + query + "\". "
+                + "The most relevant retrieved passage is: " + fullPassage;
+    }
+
+    private String buildPrompt(String query, List<SearchResultDto> sources) {
+        StringBuilder context = new StringBuilder();
+
+        for (int i = 0; i < sources.size(); i++) {
+            SearchResultDto source = sources.get(i);
+            Map<String, Object> metadata = source.metadata();
+            context.append("Source ").append(i + 1).append('\n')
+                    .append("File: ").append(readSourceName(metadata)).append('\n')
+                    .append("Page start: ").append(readInteger(metadata, "pageStart")).append('\n')
+                    .append("Page end: ").append(readInteger(metadata, "pageEnd")).append('\n')
+                    .append("Score: ").append(source.score()).append('\n')
+                    .append("Content:\n").append(shortenForPrompt(source.content())).append("\n\n");
+        }
+
+        return """
+                You are a financial RAG assistant.
+                Answer the user's question only from the provided context.
+                If the context is not enough, say that the answer is not available in the indexed report.
+                Keep the answer concise, factual, and under 3 short sentences.
+                Answer in the same language as the user's question.
+                Do not quote irrelevant passages.
+                If the question asks for an amount, return the amount when present.
+                If the context states that something is not recognized or not booked, say that clearly.
+
+                User question:
+                %s
+
+                Context:
+                %s
+                """.formatted(query, context);
     }
 
     private List<SearchResultDto> selectQaSources(List<SearchResultDto> rawSources, int topK, String query) {
@@ -248,6 +333,10 @@ public class ReportQaService implements IReportQaService {
         return shorten(content, EXCERPT_LIMIT);
     }
 
+    private String shortenForPrompt(String content) {
+        return shorten(content, PROMPT_CONTENT_LIMIT);
+    }
+
     private String shorten(String content, int limit) {
         if (content == null) {
             return "";
@@ -267,6 +356,13 @@ public class ReportQaService implements IReportQaService {
         return content.replace("\r", " ")
                 .replace("\n", " ")
                 .trim();
+    }
+
+    private String sanitizeAnswer(String answer) {
+        if (answer == null || answer.isBlank()) {
+            return "No answer was generated.";
+        }
+        return answer.trim();
     }
 
     private String readString(Map<String, Object> metadata, String key) {
