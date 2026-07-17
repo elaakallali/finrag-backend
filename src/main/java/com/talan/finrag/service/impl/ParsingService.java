@@ -25,13 +25,15 @@ public class ParsingService implements IParsingService {
         Path tempPdf = Files.createTempFile("upload-", ".pdf");
         file.transferTo(tempPdf.toFile());
 
-        log.info("PDF recu : {}", tempPdf);
+        log.info("[PARSING] PDF temporaire : {}", tempPdf.getFileName());
 
+        log.info("[PARSING] Decoupage du PDF en blocs...");
         runPythonProcess(SPLIT_SCRIPT, tempPdf.toAbsolutePath().toString());
-        log.info("Decoupage termine");
+        log.info("[PARSING] Decoupage termine");
 
+        log.info("[PARSING] Conversion des blocs en markdown...");
         runPythonProcess(PARSE_SCRIPT, MARKDOWN_OUTPUT.toAbsolutePath().toString());
-        log.info("Parsing termine");
+        log.info("[PARSING] Markdown genere : {}", MARKDOWN_OUTPUT.getFileName());
 
         return Files.readString(MARKDOWN_OUTPUT);
     }

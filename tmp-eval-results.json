@@ -1,0 +1,399 @@
+{
+  "total": 27,
+  "correct": 4,
+  "incorrect": 23,
+  "partial": 0,
+  "success_rate_strict": 14.8,
+  "success_rate_with_partial": 14.8,
+  "by_category": {
+    "Données chiffrées": {
+      "total": 8,
+      "correct": 4,
+      "rate": 50.0
+    },
+    "Analyse financière": {
+      "total": 8,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "Risques & annexes": {
+      "total": 6,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "Hors contexte": {
+      "total": 3,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "Croisement réglementaire": {
+      "total": 2,
+      "correct": 0,
+      "rate": 0.0
+    }
+  },
+  "by_difficulty": {
+    "Facile": {
+      "total": 12,
+      "correct": 4,
+      "rate": 33.3
+    },
+    "Moyen": {
+      "total": 9,
+      "correct": 0,
+      "rate": 0.0
+    },
+    "Difficile": {
+      "total": 6,
+      "correct": 0,
+      "rate": 0.0
+    }
+  },
+  "results": [
+    {
+      "id": 1,
+      "category": "Données chiffrées",
+      "difficulty": "Facile",
+      "question": "Quel est le total de l'actif de LUCULLUS au 31/12/2025 ?",
+      "expected": "10 109 969 €",
+      "answer": "Selon le tableau \"Bilan Actif\" du rapport comptable, le total de l'actif de LUCULLUS au 31/12/2025 est égal à :\n\n186 322 + 586 903 + 22 490 + 16 593 + 153 674 + 4 684 805 + 1 226 130 + 352 234 = 5 418 199 euros",
+      "verdict": "N",
+      "reason": "chiffres attendus absents",
+      "sources": [
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.745",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.719",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.702",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.683",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.675"
+      ]
+    },
+    {
+      "id": 2,
+      "category": "Données chiffrées",
+      "difficulty": "Facile",
+      "question": "Quel est le résultat net de l'exercice 2025 ?",
+      "expected": "713 591 €",
+      "answer": "Selon le compte de résultats du 31 décembre 2025 (document [2]), le résultat net de l'exercice 2025 est de 713 591 euros.",
+      "verdict": "O",
+      "reason": "chiffres 713,591",
+      "sources": [
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.737",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.698",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.694",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.69",
+        "Reglementations_Completes_France_2025 (1) (1) (1).pdf [regulation] score=0.677"
+      ]
+    },
+    {
+      "id": 3,
+      "category": "Données chiffrées",
+      "difficulty": "Facile",
+      "question": "Quel est le montant net du chiffre d'affaires 2025 ?",
+      "expected": "11 906 464 €",
+      "answer": "Selon le contexte, le montant net du chiffre d'affaires 2025 n'est pas mentionné explicitement. Cependant, dans la réglementation \"Reglementations_Completes_France_2025 (1).pdf\" [1], il est mentionné un \"Bilan Actif/Passif · Compte de Résultat · Liasse Fiscale · FEC · Comptes Consolidés 27 sources officielles - ANC · Légifrance · DGFiP - Juin 2026\". Il est possible que ce document contienne le montant net du chiffre d'affaires 2025, mais il n'est pas disponible dans le contexte fourni.\n\nCependant, si nous nous basons sur le rapport \"LUCULLUS-Comptes-sociaux-2025-26-52.pdf\" [2], nous pouvons constater que le tableau présenté ne contient pas de chiffre d'affaires 2025.",
+      "verdict": "N",
+      "reason": "chiffres attendus absents",
+      "sources": [
+        "Reglementations_Completes_France_2025 (1) (1) (1).pdf [regulation] score=0.673",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.659",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.657",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.646",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.645"
+      ]
+    },
+    {
+      "id": 4,
+      "category": "Données chiffrées",
+      "difficulty": "Facile",
+      "question": "Quel est le total des dettes financières au 31/12/2025 ?",
+      "expected": "2 169 646 €",
+      "answer": "Selon le rapport [4] LUCULLUS-Comptes-sociaux-2025-26-52.pdf, le total des dettes financières (FINANCIERES) au 31/12/2025 est de 2 169 646 euros.",
+      "verdict": "O",
+      "reason": "chiffres 169,646",
+      "sources": [
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.724",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.724",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.719",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.716",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.703"
+      ]
+    },
+    {
+      "id": 5,
+      "category": "Données chiffrées",
+      "difficulty": "Facile",
+      "question": "Quel est le total des capitaux propres au 31/12/2025 ?",
+      "expected": "6 028 971 €",
+      "answer": "Selon le rapport [4] LUCULLUS-Comptes-sociaux-2025-26-52.pdf, le total des capitaux propres au 31/12/2025 est de : **6 028 971**.",
+      "verdict": "O",
+      "reason": "chiffres 028,971",
+      "sources": [
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.737",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.731",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.728",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.727",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.726"
+      ]
+    },
+    {
+      "id": 6,
+      "category": "Données chiffrées",
+      "difficulty": "Facile",
+      "question": "Quel est le montant des disponibilités (trésorerie) au 31/12/2025 ?",
+      "expected": "1 909 011 €",
+      "answer": "Selon le rapport [4] LUCULLUS-Comptes-sociaux-2025-26-52.pdf, les liquidités disponibles en banque ou en caisse ont été évaluées pour leur valeur nominale. Il n'y a pas de montant spécifique indiqué dans ce rapport.",
+      "verdict": "N",
+      "reason": "chiffres attendus absents",
+      "sources": [
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.71",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.709",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.703",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.701",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.7"
+      ]
+    },
+    {
+      "id": 7,
+      "category": "Données chiffrées",
+      "difficulty": "Facile",
+      "question": "Quel est le résultat d'exploitation de l'exercice 2025 ?",
+      "expected": "987 371 €",
+      "answer": "Selon les données du compte de résultats, le résultat d'exploitation de l'exercice 2025 est de 987 371 euros.",
+      "verdict": "O",
+      "reason": "chiffres 987,371",
+      "sources": [
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.734",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.729",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.727",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.727",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.7"
+      ]
+    },
+    {
+      "id": 8,
+      "category": "Données chiffrées",
+      "difficulty": "Facile",
+      "question": "Quel est le montant des salaires et traitements en 2025 ?",
+      "expected": "1 407 443 €",
+      "answer": "Selon le contexte fourni, il n'y a pas d'information concernant les salaires et traitements en 2025. Les tableaux fournissent des informations sur les créances, les produits à recevoir, le crédit-bail, le bilan actif et les achats, maisaucun chiffre ne concerne spécifiquement les salaires et traitements.",
+      "verdict": "N",
+      "reason": "chiffres attendus absents",
+      "sources": [
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.68",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.663",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.657",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.656",
+        "LUCULLUS-Comptes-sociaux-2025-26-52.pdf [report] score=0.644"
+      ]
+    },
+    {
+      "id": 9,
+      "category": "Analyse financière",
+      "difficulty": "Moyen",
+      "question": "Quel est le taux de marge d'exploitation de LUCULLUS en 2025 ?",
+      "expected": "8,3% (987 371 / 11 906 464)",
+      "answer": "ERROR: timed out",
+      "verdict": "N",
+      "reason": "erreur API",
+      "sources": []
+    },
+    {
+      "id": 10,
+      "category": "Analyse financière",
+      "difficulty": "Moyen",
+      "question": "L'entreprise est-elle plus endettée en 2025 qu'en 2024 ?",
+      "expected": "Oui - dettes 4 075 015 (2025) vs 3 266 447 (2024)",
+      "answer": "ERROR: HTTP Error 500: ",
+      "verdict": "N",
+      "reason": "erreur API",
+      "sources": []
+    },
+    {
+      "id": 11,
+      "category": "Analyse financière",
+      "difficulty": "Moyen",
+      "question": "Le résultat net a-t-il progressé par rapport à 2024 ?",
+      "expected": "+16% : 713 591 (2025) vs 615 336 (2024)",
+      "answer": "ERROR: HTTP Error 500: ",
+      "verdict": "N",
+      "reason": "erreur API",
+      "sources": []
+    },
+    {
+      "id": 12,
+      "category": "Analyse financière",
+      "difficulty": "Moyen",
+      "question": "Quel est le ratio dettes financières / capitaux propres ?",
+      "expected": "0,36x (2 169 646 / 6 028 971) - faible endettement",
+      "answer": "ERROR: HTTP Error 500: ",
+      "verdict": "N",
+      "reason": "erreur API",
+      "sources": []
+    },
+    {
+      "id": 13,
+      "category": "Analyse financière",
+      "difficulty": "Difficile",
+      "question": "La trésorerie disponible couvre-t-elle les dettes à court terme ?",
+      "expected": "Non - treso 1 909 011 < dettes CT 2 507 461",
+      "answer": "ERROR: HTTP Error 500: ",
+      "verdict": "N",
+      "reason": "erreur API",
+      "sources": []
+    },
+    {
+      "id": 14,
+      "category": "Analyse financière",
+      "difficulty": "Moyen",
+      "question": "Quelle est l'évolution du chiffre d'affaires entre 2024 et 2025 ?",
+      "expected": "+22,5% (9 719 023 -> 11 906 464)",
+      "answer": "ERROR: HTTP Error 500: ",
+      "verdict": "N",
+      "reason": "erreur API",
+      "sources": []
+    },
+    {
+      "id": 15,
+      "category": "Analyse financière",
+      "difficulty": "Difficile",
+      "question": "Quel est le résultat financier de l'exercice 2025 et comment l'interpréter ?",
+      "expected": "-49 451 € (charges financières > produits financiers)",
+      "answer": "ERROR: HTTP Error 500: ",
+      "verdict": "N",
+      "reason": "erreur API",
+      "sources": []
+    },
+    {
+      "id": 16,
+      "category": "Analyse financière",
+      "difficulty": "Moyen",
+      "question": "Quel est le montant total des immobilisations corporelles brutes en 2025 ?",
+      "expected": "6 433 436 €",
+      "answer": "ERROR: HTTP Error 500: ",
+      "verdict": "N",
+      "reason": "erreur API",
+      "sources": []
+    },
+    {
+      "id": 17,
+      "category": "Risques & annexes",
+      "difficulty": "Difficile",
+      "question": "Quels emprunts LUCULLUS a-t-il contractés et quelles sont leurs garanties ?",
+      "expected": "Prêts BNP/CIC/CA/BP Nord 2018-2025 - détail nantissements fonds de commerce",
+      "answer": "ERROR: HTTP Error 500: ",
+      "verdict": "N",
+      "reason": "erreur API",
+      "sources": []
+    },
+    {
+      "id": 18,
+      "category": "Risques & annexes",
+      "difficulty": "Moyen",
+      "question": "Quel est le montant de la provision pour indemnités de retraite ?",
+      "expected": "Non comptabilisée - estimée à 94 583 € (taux 3,96%, départ à 67 ans)",
+      "answer": "ERROR: HTTP Error 500: ",
+      "verdict": "N",
+      "reason": "erreur API",
+      "sources": []
+    },
+    {
+      "id": 19,
+      "category": "Risques & annexes",
+      "difficulty": "Facile",
+      "question": "L'entreprise dispose-t-elle de provisions pour risques et charges ?",
+      "expected": "Oui - 128 € (provisions pour charges)",
+      "answer": "ERROR: HTTP Error 500: ",
+      "verdict": "N",
+      "reason": "erreur API",
+      "sources": []
+    },
+    {
+      "id": 20,
+      "category": "Risques & annexes",
+      "difficulty": "Moyen",
+      "question": "Quel est le montant total des charges à payer non encore comptabilisées ?",
+      "expected": "552 991 € (dont 359 790 fiscales/sociales)",
+      "answer": "ERROR: HTTP Error 500: ",
+      "verdict": "N",
+      "reason": "erreur API",
+      "sources": []
+    },
+    {
+      "id": 21,
+      "category": "Risques & annexes",
+      "difficulty": "Difficile",
+      "question": "Quel est le montant total du crédit-bail et les redevances restant à payer ?",
+      "expected": "Valeur origine 8 190 067 € - Redevances restantes 6 660 221 €",
+      "answer": "ERROR: HTTP Error 500: ",
+      "verdict": "N",
+      "reason": "erreur API",
+      "sources": []
+    },
+    {
+      "id": 22,
+      "category": "Risques & annexes",
+      "difficulty": "Facile",
+      "question": "Quel est l'effectif moyen de LUCULLUS en 2025 ?",
+      "expected": "42 personnes (2 ouvriers, 12 ETAM, 9 cadres, 19 autres)",
+      "answer": "ERROR: HTTP Error 500: ",
+      "verdict": "N",
+      "reason": "erreur API",
+      "sources": []
+    },
+    {
+      "id": 23,
+      "category": "Hors contexte",
+      "difficulty": "Facile",
+      "question": "Quel est le cours de bourse de LUCULLUS ?",
+      "expected": "Information non disponible dans les documents fournis",
+      "answer": "ERROR: HTTP Error 500: ",
+      "verdict": "N",
+      "reason": "erreur API",
+      "sources": []
+    },
+    {
+      "id": 24,
+      "category": "Hors contexte",
+      "difficulty": "Facile",
+      "question": "Qui sont les principaux clients de LUCULLUS ?",
+      "expected": "Information non disponible dans les documents fournis",
+      "answer": "ERROR: HTTP Error 500: ",
+      "verdict": "N",
+      "reason": "erreur API",
+      "sources": []
+    },
+    {
+      "id": 25,
+      "category": "Hors contexte",
+      "difficulty": "Moyen",
+      "question": "Quel est le taux d'imposition sur les sociétés appliqué ?",
+      "expected": "Non mentionné explicitement dans le document",
+      "answer": "ERROR: HTTP Error 500: ",
+      "verdict": "N",
+      "reason": "erreur API",
+      "sources": []
+    },
+    {
+      "id": 26,
+      "category": "Croisement réglementaire",
+      "difficulty": "Difficile",
+      "question": "Les méthodes d'amortissement utilisées sont-elles conformes au PCG 2014-03 ?",
+      "expected": "Oui - règlement ANC 2014-03 et 2022-06 cités, coûts historiques, linéaire/dégressif",
+      "answer": "ERROR: HTTP Error 500: ",
+      "verdict": "N",
+      "reason": "erreur API",
+      "sources": []
+    },
+    {
+      "id": 27,
+      "category": "Croisement réglementaire",
+      "difficulty": "Difficile",
+      "question": "Le traitement du fonds commercial est-il conforme au règlement ANC 2022-06 ?",
+      "expected": "Oui - pas d'amortissement, test impairment réalisé (multiples EBITDA), art.214-15 PCG",
+      "answer": "ERROR: HTTP Error 500: ",
+      "verdict": "N",
+      "reason": "erreur API",
+      "sources": []
+    }
+  ]
+}

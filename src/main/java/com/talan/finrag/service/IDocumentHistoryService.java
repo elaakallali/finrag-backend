@@ -1,8 +1,9 @@
 package com.talan.finrag.service;
 
 import com.talan.finrag.dto.DocumentPageDto;
-import com.talan.finrag.dto.DocumentSummaryDto;
+import com.talan.finrag.dto.IngestionProgressDto;
 import com.talan.finrag.dto.IngestionResponseDto;
+import com.talan.finrag.dto.IngestionStepDto;
 import com.talan.finrag.enums.DocumentType;
 import org.springframework.core.io.Resource;
 import org.springframework.web.multipart.MultipartFile;
@@ -14,6 +15,16 @@ public interface IDocumentHistoryService {
 
     DocumentPageDto listDocuments(String name, int page);
 
+    /** Étapes du pipeline d'ingestion affichées côté frontend. */
+    List<IngestionStepDto> getIngestionSteps();
+
+    /** Statut temps reel d'une ingestion (pour le polling). */
+    IngestionProgressDto getIngestionStatus(UUID id);
+
+    /**
+     * Demarre l'ingestion en arriere-plan et renvoie l'id tout de suite.
+     * Le frontend poll ensuite getIngestionStatus(id).
+     */
     IngestionResponseDto ingest(
             MultipartFile file,
             DocumentType documentType,

@@ -5,9 +5,11 @@ import org.springframework.ai.vectorstore.pgvector.autoconfigure.PgVectorStoreAu
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.scheduling.annotation.EnableAsync;
 
 @SpringBootApplication(exclude = PgVectorStoreAutoConfiguration.class)
 @EnableConfigurationProperties({VectorStoreProperties.class, com.talan.finrag.config.StorageProperties.class})
+@EnableAsync
 public class FinragApplication {
 
 	public static void main(String[] args) {

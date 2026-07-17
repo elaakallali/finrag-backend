@@ -18,5 +18,7 @@ public interface IChunkStorageService {
 
     int deleteByIngestionId(UUID ingestionId, DocumentType documentType);
 
+    int deleteByFilename(String filename, DocumentType documentType);
+
     void clearTable(DocumentType documentType);
 }

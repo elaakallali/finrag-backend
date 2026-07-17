@@ -41,6 +41,9 @@ public class DocumentIngestion {
     @Column(nullable = false)
     private IngestionStatus status;
 
+    /** Étape courante du pipeline (upload, parsing, chunking, storage, saving). */
+    private String currentStep;
+
     private Integer chunkCount;
 
     @Column(nullable = false)

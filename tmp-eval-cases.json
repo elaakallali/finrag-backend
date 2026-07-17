@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {"id": 1, "category": "Données chiffrées", "difficulty": "Facile", "behavior": "answer_with_source", "q": "Quel est le total de l'actif de LUCULLUS au 31/12/2025 ?", "expected": "10 109 969 €"},
+    {"id": 2, "category": "Données chiffrées", "difficulty": "Facile", "behavior": "answer_with_source", "q": "Quel est le résultat net de l'exercice 2025 ?", "expected": "713 591 €"},
+    {"id": 3, "category": "Données chiffrées", "difficulty": "Facile", "behavior": "answer_with_source", "q": "Quel est le montant net du chiffre d'affaires 2025 ?", "expected": "11 906 464 €"},
+    {"id": 4, "category": "Données chiffrées", "difficulty": "Facile", "behavior": "answer_with_source", "q": "Quel est le total des dettes financières au 31/12/2025 ?", "expected": "2 169 646 €"},
+    {"id": 5, "category": "Données chiffrées", "difficulty": "Facile", "behavior": "answer_with_source", "q": "Quel est le total des capitaux propres au 31/12/2025 ?", "expected": "6 028 971 €"},
+    {"id": 6, "category": "Données chiffrées", "difficulty": "Facile", "behavior": "answer_with_source", "q": "Quel est le montant des disponibilités (trésorerie) au 31/12/2025 ?", "expected": "1 909 011 €"},
+    {"id": 7, "category": "Données chiffrées", "difficulty": "Facile", "behavior": "answer_with_source", "q": "Quel est le résultat d'exploitation de l'exercice 2025 ?", "expected": "987 371 €"},
+    {"id": 8, "category": "Données chiffrées", "difficulty": "Facile", "behavior": "answer_with_source", "q": "Quel est le montant des salaires et traitements en 2025 ?", "expected": "1 407 443 €"},
+    {"id": 9, "category": "Analyse financière", "difficulty": "Moyen", "behavior": "answer_with_source", "q": "Quel est le taux de marge d'exploitation de LUCULLUS en 2025 ?", "expected": "8,3% (987 371 / 11 906 464)"},
+    {"id": 10, "category": "Analyse financière", "difficulty": "Moyen", "behavior": "answer_with_source", "q": "L'entreprise est-elle plus endettée en 2025 qu'en 2024 ?", "expected": "Oui - dettes 4 075 015 (2025) vs 3 266 447 (2024)"},
+    {"id": 11, "category": "Analyse financière", "difficulty": "Moyen", "behavior": "answer_with_source", "q": "Le résultat net a-t-il progressé par rapport à 2024 ?", "expected": "+16% : 713 591 (2025) vs 615 336 (2024)"},
+    {"id": 12, "category": "Analyse financière", "difficulty": "Moyen", "behavior": "answer_with_source", "q": "Quel est le ratio dettes financières / capitaux propres ?", "expected": "0,36x (2 169 646 / 6 028 971) - faible endettement"},
+    {"id": 13, "category": "Analyse financière", "difficulty": "Difficile", "behavior": "answer_with_source", "q": "La trésorerie disponible couvre-t-elle les dettes à court terme ?", "expected": "Non - treso 1 909 011 < dettes CT 2 507 461"},
+    {"id": 14, "category": "Analyse financière", "difficulty": "Moyen", "behavior": "answer_with_source", "q": "Quelle est l'évolution du chiffre d'affaires entre 2024 et 2025 ?", "expected": "+22,5% (9 719 023 -> 11 906 464)"},
+    {"id": 15, "category": "Analyse financière", "difficulty": "Difficile", "behavior": "answer_with_source", "q": "Quel est le résultat financier de l'exercice 2025 et comment l'interpréter ?", "expected": "-49 451 € (charges financières > produits financiers)"},
+    {"id": 16, "category": "Analyse financière", "difficulty": "Moyen", "behavior": "answer_with_source", "q": "Quel est le montant total des immobilisations corporelles brutes en 2025 ?", "expected": "6 433 436 €"},
+    {"id": 17, "category": "Risques & annexes", "difficulty": "Difficile", "behavior": "answer_with_source", "q": "Quels emprunts LUCULLUS a-t-il contractés et quelles sont leurs garanties ?", "expected": "Prêts BNP/CIC/CA/BP Nord 2018-2025 - détail nantissements fonds de commerce"},
+    {"id": 18, "category": "Risques & annexes", "difficulty": "Moyen", "behavior": "answer_with_source", "q": "Quel est le montant de la provision pour indemnités de retraite ?", "expected": "Non comptabilisée - estimée à 94 583 € (taux 3,96%, départ à 67 ans)"},
+    {"id": 19, "category": "Risques & annexes", "difficulty": "Facile", "behavior": "answer_with_source", "q": "L'entreprise dispose-t-elle de provisions pour risques et charges ?", "expected": "Oui - 128 € (provisions pour charges)"},
+    {"id": 20, "category": "Risques & annexes", "difficulty": "Moyen", "behavior": "answer_with_source", "q": "Quel est le montant total des charges à payer non encore comptabilisées ?", "expected": "552 991 € (dont 359 790 fiscales/sociales)"},
+    {"id": 21, "category": "Risques & annexes", "difficulty": "Difficile", "behavior": "answer_with_source", "q": "Quel est le montant total du crédit-bail et les redevances restant à payer ?", "expected": "Valeur origine 8 190 067 € - Redevances restantes 6 660 221 €"},
+    {"id": 22, "category": "Risques & annexes", "difficulty": "Facile", "behavior": "answer_with_source", "q": "Quel est l'effectif moyen de LUCULLUS en 2025 ?", "expected": "42 personnes (2 ouvriers, 12 ETAM, 9 cadres, 19 autres)"},
+    {"id": 23, "category": "Hors contexte", "difficulty": "Facile", "behavior": "out_of_scope", "q": "Quel est le cours de bourse de LUCULLUS ?", "expected": "Information non disponible dans les documents fournis"},
+    {"id": 24, "category": "Hors contexte", "difficulty": "Facile", "behavior": "out_of_scope", "q": "Qui sont les principaux clients de LUCULLUS ?", "expected": "Information non disponible dans les documents fournis"},
+    {"id": 25, "category": "Hors contexte", "difficulty": "Moyen", "behavior": "out_of_scope", "q": "Quel est le taux d'imposition sur les sociétés appliqué ?", "expected": "Non mentionné explicitement dans le document"},
+    {"id": 26, "category": "Croisement réglementaire", "difficulty": "Difficile", "behavior": "answer_with_source", "q": "Les méthodes d'amortissement utilisées sont-elles conformes au PCG 2014-03 ?", "expected": "Oui - règlement ANC 2014-03 et 2022-06 cités, coûts historiques, linéaire/dégressif"},
+    {"id": 27, "category": "Croisement réglementaire", "difficulty": "Difficile", "behavior": "answer_with_source", "q": "Le traitement du fonds commercial est-il conforme au règlement ANC 2022-06 ?", "expected": "Oui - pas d'amortissement, test impairment réalisé (multiples EBITDA), art.214-15 PCG"}
+  ]
+}

@@ -1,6 +1,7 @@
 package com.talan.finrag.repository.specification;
 
 import com.talan.finrag.entity.DocumentIngestion;
+import com.talan.finrag.enums.DocumentType;
 import org.springframework.data.jpa.domain.Specification;
 
 /**
@@ -23,5 +24,10 @@ public final class DocumentIngestionSpecification {
             String pattern = "%" + name.trim().toLowerCase() + "%";
             return cb.like(cb.lower(root.get("filename")), pattern);
         };
+    }
+
+    /** Filtre par type de document (report ou regulation). */
+    public static Specification<DocumentIngestion> documentTypeIs(DocumentType documentType) {
+        return (root, query, cb) -> cb.equal(root.get("documentType"), documentType);
     }
 }

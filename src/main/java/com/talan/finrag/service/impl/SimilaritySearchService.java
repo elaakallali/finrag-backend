@@ -39,7 +39,8 @@ public class SimilaritySearchService implements ISimilaritySearchService {
                 .map(document -> new SearchResultDto(
                         document.getText(),
                         document.getMetadata(),
-                        document.getScore()
+                        document.getScore(),
+                        documentType.getValue()
                 ))
                 .toList();
     }

@@ -2,8 +2,9 @@ package com.talan.finrag.service.impl;
 
 import com.talan.finrag.dto.DocumentPageDto;
 import com.talan.finrag.dto.DocumentSummaryDto;
-import com.talan.finrag.dto.DocumentUploadResponseDto;
+import com.talan.finrag.dto.IngestionProgressDto;
 import com.talan.finrag.dto.IngestionResponseDto;
+import com.talan.finrag.dto.IngestionStepDto;
 import com.talan.finrag.entity.DocumentIngestion;
 import com.talan.finrag.enums.DocumentType;
 import com.talan.finrag.enums.IngestionStatus;
@@ -11,16 +12,15 @@ import com.talan.finrag.repository.DocumentIngestionRepository;
 import com.talan.finrag.repository.specification.DocumentIngestionSpecification;
 import com.talan.finrag.service.IChunkStorageService;
 import com.talan.finrag.service.IDocumentHistoryService;
-import com.talan.finrag.service.IDocumentService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.core.io.ByteArrayResource;
-import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,13 +39,39 @@ public class DocumentHistoryService implements IDocumentHistoryService {
     private static final int PAGE_SIZE = 5;
 
     private final DocumentIngestionRepository ingestionRepository;
-    private final IDocumentService documentService;
     private final IChunkStorageService chunkStorageService;
+    private final IngestionJob ingestionJob;
+
+    @Override
+    public List<IngestionStepDto> getIngestionSteps() {
+        return List.of(
+                new IngestionStepDto("upload", "Envoi du fichier au serveur"),
+                new IngestionStepDto("parsing", "Parsing du PDF en cours"),
+                new IngestionStepDto("chunking", "Chunking en cours"),
+                new IngestionStepDto("storage", "Embedding et stockage dans le vector store"),
+                new IngestionStepDto("saving", "Enregistrement du PDF en base")
+        );
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public IngestionProgressDto getIngestionStatus(UUID id) {
+        DocumentIngestion ingestion = ingestionRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Ingestion introuvable : " + id));
+
+        return new IngestionProgressDto(
+                ingestion.getId(),
+                ingestion.getStatus(),
+                ingestion.getCurrentStep(),
+                ingestion.getErrorMessage()
+        );
+    }
 
     @Override
     @Transactional(readOnly = true)
     public DocumentPageDto listDocuments(String name, int page) {
-        Specification<DocumentIngestion> spec = DocumentIngestionSpecification.filenameContains(name);
+        Specification<DocumentIngestion> spec = DocumentIngestionSpecification.filenameContains(name)
+                .and(DocumentIngestionSpecification.documentTypeIs(DocumentType.REGULATION));
         Pageable pageable = PageRequest.of(page, PAGE_SIZE, Sort.by(Sort.Direction.DESC, "uploadedAt"));
         Page<DocumentIngestion> result = ingestionRepository.findAll(spec, pageable);
 
@@ -63,7 +89,6 @@ public class DocumentHistoryService implements IDocumentHistoryService {
     }
 
     @Override
-    @Transactional
     public IngestionResponseDto ingest(
             MultipartFile file,
             DocumentType documentType,
@@ -82,8 +107,8 @@ public class DocumentHistoryService implements IDocumentHistoryService {
             throw new IllegalArgumentException("Impossible de lire le fichier PDF", e);
         }
 
-        // Enregistre d'abord les metadonnees (sans le PDF) pour obtenir un ingestionId
-        DocumentIngestion ingestion = ingestionRepository.save(
+        // saveAndFlush : commit immediat pour que le job async (et le polling) voient la ligne
+        DocumentIngestion ingestion = ingestionRepository.saveAndFlush(
                 DocumentIngestion.builder()
                         .filename(filename)
                         .documentType(documentType)
@@ -91,39 +116,26 @@ public class DocumentHistoryService implements IDocumentHistoryService {
                         .chunkSize(chunkSize)
                         .overlap(overlap)
                         .status(IngestionStatus.PROCESSING)
+                        .currentStep("upload")
                         .uploadedAt(Instant.now())
                         .build()
         );
 
-        try {
-            // Etape 1 : parsing, chunking, embedding (si echec → pas de PDF en base)
-            DocumentUploadResponseDto result = documentType == DocumentType.REPORT
-                    ? documentService.ingestReport(file, strategy, chunkSize, overlap, ingestion.getId())
-                    : documentService.ingestRegulation(file, strategy, chunkSize, overlap, ingestion.getId());
+        log.info("[INGESTION] Demarree en async | id={} | fichier={}", ingestion.getId(), filename);
 
-            // Etape 2 : chunks OK → on enregistre le PDF
-            long durationMs = System.currentTimeMillis() - start;
-            ingestion.setFileData(fileData);
-            ingestion.setContentType(resolveContentType(file));
-            ingestion.setFileSize((long) fileData.length);
-            ingestion.setStatus(IngestionStatus.INDEXED);
-            ingestion.setChunkCount(result.totalChunks());
-            ingestion.setDurationMs(durationMs);
-            ingestionRepository.save(ingestion);
+        ingestionJob.run(
+                ingestion.getId(),
+                fileData,
+                filename,
+                resolveContentType(file),
+                documentType,
+                strategy,
+                chunkSize,
+                overlap,
+                start
+        );
 
-            return IngestionResponseDto.ok(
-                    durationMs,
-                    ingestion.getId(),
-                    result.document(),
-                    result.totalChunks(),
-                    documentType.getValue()
-            );
-        } catch (Exception e) {
-            long durationMs = System.currentTimeMillis() - start;
-            cleanupFailedIngestion(ingestion.getId(), documentType);
-            log.warn("Ingestion echouee pour {} : {}", filename, e.getMessage());
-            return IngestionResponseDto.fail(durationMs, e.getMessage());
-        }
+        return IngestionResponseDto.started(ingestion.getId());
     }
 
     @Override
@@ -165,15 +177,6 @@ public class DocumentHistoryService implements IDocumentHistoryService {
                 id, deletedChunks, ingestion.getDocumentType().getValue());
     }
 
-    private void cleanupFailedIngestion(UUID ingestionId, DocumentType documentType) {
-        try {
-            chunkStorageService.deleteByIngestionId(ingestionId, documentType);
-        } catch (Exception e) {
-            log.warn("Impossible de supprimer les chunks pour {} : {}", ingestionId, e.getMessage());
-        }
-        ingestionRepository.deleteById(ingestionId);
-    }
-
     private DocumentIngestion findIngestion(UUID id) {
         return ingestionRepository.findWithFileDataById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Document introuvable : " + id));
@@ -194,7 +197,6 @@ public class DocumentHistoryService implements IDocumentHistoryService {
         );
     }
 
-    // Verification simple : extension, content-type et signature %PDF
     private void validatePdf(MultipartFile file) {
         if (file == null || file.isEmpty()) {
             throw new IllegalArgumentException("Le fichier est vide");

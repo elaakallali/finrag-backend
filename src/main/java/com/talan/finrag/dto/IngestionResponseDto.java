@@ -24,4 +24,9 @@ public record IngestionResponseDto(
     public static IngestionResponseDto fail(long durationMs, String error) {
         return new IngestionResponseDto(false, durationMs, error, null, null, null, null);
     }
+
+    /** Ingestion demarree en arriere-plan (le frontend pollera le statut). */
+    public static IngestionResponseDto started(UUID id) {
+        return new IngestionResponseDto(true, 0, null, id, null, null, null);
+    }
 }

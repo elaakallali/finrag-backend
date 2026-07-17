@@ -23,6 +23,7 @@ public class DocumentService implements IDocumentService {
     private final ParsingService parsingService;
     private final ChunkingStrategyFactory chunkingStrategyFactory;
     private final IChunkStorageService chunkStorageService;
+    private final IngestionProgressService progressService;
 
     @Override
     public DocumentUploadResponseDto ingestReport(
@@ -55,19 +56,31 @@ public class DocumentService implements IDocumentService {
             UUID ingestionId
     ) throws Exception {
         String document = resolveDocumentName(file);
-        log.info("Ingestion {} → vector store {}", document, documentType.getValue());
+        log.info("[INGESTION] Debut | fichier={} | store={} | strategy={}",
+                document, documentType.getValue(), strategy);
 
+        progressService.setStep(ingestionId, "parsing");
+        log.info("[INGESTION] Etape 1/3 — Parsing du PDF en cours...");
         String markdown = parsingService.extractText(file);
+        log.info("[INGESTION] Parsing termine ({} caracteres)", markdown.length());
+
         validateChunkConfig(chunkSize, overlap);
+        progressService.setStep(ingestionId, "chunking");
+        log.info("[INGESTION] Etape 2/3 — Chunking en cours (strategy={})...", strategy);
         List<String> sections = hasChunkConfig(chunkSize, overlap)
                 ? chunkByTokenBudget(markdown, chunkSize, overlap)
                 : chunkingStrategyFactory.getStrategy(strategy).chunkDocument(markdown);
         List<Chunk> chunks = buildChunks(sections);
         String chunkConfig = resolveChunkConfig(strategy, chunkSize, overlap);
+        log.info("[INGESTION] Chunking termine ({} chunks, config={})", chunks.size(), chunkConfig);
+
+        progressService.setStep(ingestionId, "storage");
+        log.info("[INGESTION] Etape 3/3 — Embedding + stockage dans le vector store ({})...",
+                documentType.getValue());
         List<Chunk> stored = chunkStorageService.store(chunks, document, documentType, chunkConfig, ingestionId);
 
-        log.info("Document {} ingéré dans {} avec {} ({} chunks)",
-                document, documentType.getValue(), chunkConfig, stored.size());
+        log.info("[INGESTION] Termine avec succes | fichier={} | store={} | chunks={}",
+                document, documentType.getValue(), stored.size());
         return new DocumentUploadResponseDto(
                 "OK",
                 document,

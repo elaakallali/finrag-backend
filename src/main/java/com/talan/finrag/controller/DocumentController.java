@@ -1,19 +1,12 @@
 package com.talan.finrag.controller;
 
-import com.talan.finrag.dto.DocumentChunkDto;
 import com.talan.finrag.dto.DocumentPageDto;
-import com.talan.finrag.dto.DocumentSummaryDto;
+import com.talan.finrag.dto.IngestionProgressDto;
 import com.talan.finrag.dto.IngestionResponseDto;
+import com.talan.finrag.dto.IngestionStepDto;
 import com.talan.finrag.enums.DocumentType;
-import com.talan.finrag.model.Chunk;
-import com.talan.finrag.service.IChunkingService;
 import com.talan.finrag.service.IDocumentHistoryService;
-import com.talan.finrag.service.IDynamicChunkingService;
-import com.talan.finrag.service.IParsingService;
-import com.talan.finrag.service.impl.ChunkingStrategyFactory;
-import com.talan.finrag.service.impl.ParsingService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -27,21 +20,21 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * API documents utilisee par Angular (admin + affichage PDF).
+ */
 @RestController
 @RequestMapping("/api")
 @RequiredArgsConstructor
 public class DocumentController {
 
-    private final ParsingService parsingService;
-    private final ChunkingStrategyFactory chunkingStrategyFactory;
-    private final IParsingService parsingServiceV2;
-    private final IDynamicChunkingService dynamicChunkingService;
+    // Service qui gere historique, upload BLOB et pipeline d'ingestion
     private final IDocumentHistoryService documentHistoryService;
 
+    // Liste paginee des reglementations (avec recherche optionnelle par nom)
     @GetMapping("/documents")
     public ResponseEntity<DocumentPageDto> listDocuments(
             @RequestParam(required = false) String name,
@@ -50,13 +43,26 @@ public class DocumentController {
         return ResponseEntity.ok(documentHistoryService.listDocuments(name, page));
     }
 
+    // Étapes du pipeline d'ingestion (affichées pendant le spinner côté Angular)
+    @GetMapping("/documents/ingestion-steps")
+    public ResponseEntity<List<IngestionStepDto>> getIngestionSteps() {
+        return ResponseEntity.ok(documentHistoryService.getIngestionSteps());
+    }
+
+    // Statut temps reel d'une ingestion (polling Angular)
+    @GetMapping("/documents/{id}/status")
+    public ResponseEntity<IngestionProgressDto> getIngestionStatus(@PathVariable UUID id) {
+        return ResponseEntity.ok(documentHistoryService.getIngestionStatus(id));
+    }
+
+    // Suppression d'un document + de ses chunks vectoriels
     @DeleteMapping("/documents/{id}")
     public ResponseEntity<Void> deleteDocument(@PathVariable UUID id) {
         documentHistoryService.deleteDocument(id);
         return ResponseEntity.noContent().build();
     }
 
-    // Affichage du PDF dans le navigateur (utilise par Angular)
+    // Affiche le PDF dans le navigateur (Content-Disposition: inline)
     @GetMapping(value = "/documents/{id}/view", produces = MediaType.APPLICATION_PDF_VALUE)
     public ResponseEntity<byte[]> viewDocument(@PathVariable UUID id) {
         byte[] fileData = documentHistoryService.getDocumentBytes(id);
@@ -68,7 +74,7 @@ public class DocumentController {
                 .body(fileData);
     }
 
-    // Telechargement du PDF
+    // Telecharge le PDF (Content-Disposition: attachment)
     @GetMapping(value = "/documents/{id}/download", produces = MediaType.APPLICATION_PDF_VALUE)
     public ResponseEntity<byte[]> downloadDocument(@PathVariable UUID id) {
         byte[] fileData = documentHistoryService.getDocumentBytes(id);
@@ -80,48 +86,11 @@ public class DocumentController {
                 .body(fileData);
     }
 
-    // Ancien endpoint conserve pour compatibilite Angular
-    @GetMapping("/documents/{id}/file")
-    public ResponseEntity<Resource> getDocumentFile(
-            @PathVariable UUID id,
-            @RequestParam(defaultValue = "false") boolean download
-    ) {
-        Resource file = documentHistoryService.getDocumentFile(id);
-        String filename = documentHistoryService.getDocumentFilename(id);
-        String disposition = download ? "attachment" : "inline";
-
-        return ResponseEntity.ok()
-                .contentType(MediaType.APPLICATION_PDF)
-                .header(HttpHeaders.CONTENT_DISPOSITION, disposition + "; filename=\"" + filename + "\"")
-                .body(file);
-    }
-
-    @PostMapping("/upload")
-    public ResponseEntity<List<Chunk>> uploadDocument(
-            @RequestParam("file") MultipartFile file,
-            @RequestParam(defaultValue = "MIXED") String strategy
-    ) throws Exception {
-        String markdown = parsingService.extractText(file);
-        IChunkingService chunkingService = chunkingStrategyFactory.getStrategy(strategy);
-        List<String> sections = chunkingService.chunkDocument(markdown);
-        return ResponseEntity.ok(buildChunks(sections));
-    }
-
-    @PostMapping("/upload/chunks")
-    public ResponseEntity<List<Chunk>> uploadDocumentChunks(
-            @RequestParam("file") MultipartFile file,
-            @RequestParam(defaultValue = "MIXED") String strategy
-    ) throws Exception {
-        String markdown = parsingService.extractText(file);
-        IChunkingService chunkingService = chunkingStrategyFactory.getStrategy(strategy);
-        List<String> sections = chunkingService.chunkDocument(markdown);
-        return ResponseEntity.ok(buildChunks(sections));
-    }
-
+    // Upload d'un rapport financier → store fin_report
     @PostMapping("/report/ingest")
     public ResponseEntity<IngestionResponseDto> ingestReport(
             @RequestParam("file") MultipartFile file,
-            @RequestParam(defaultValue = "MIXED") String strategy,
+            @RequestParam(defaultValue = "TABLE_AWARE") String strategy,
             @RequestParam(required = false) Integer chunkSize,
             @RequestParam(required = false) Integer overlap
     ) {
@@ -135,10 +104,11 @@ public class DocumentController {
         return toIngestionResponse(response);
     }
 
+    // Upload d'une reglementation → store fin_regulation (page Admin)
     @PostMapping("/regulation/ingest")
     public ResponseEntity<IngestionResponseDto> ingestRegulation(
             @RequestParam("file") MultipartFile file,
-            @RequestParam(defaultValue = "MIXED") String strategy,
+            @RequestParam(defaultValue = "TABLE_AWARE") String strategy,
             @RequestParam(required = false) Integer chunkSize,
             @RequestParam(required = false) Integer overlap
     ) {
@@ -149,53 +119,14 @@ public class DocumentController {
                 chunkSize,
                 overlap
         );
-        return toIngestionResponse(response);
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(response);
     }
 
-    @PostMapping(
-            value = "/upload/raw",
-            consumes = MediaType.MULTIPART_FORM_DATA_VALUE,
-            produces = "text/plain;charset=UTF-8"
-    )
-    public ResponseEntity<String> uploadDocumentRaw(@RequestParam("file") MultipartFile file) throws Exception {
-        return ResponseEntity.ok()
-                .contentType(MediaType.TEXT_PLAIN)
-                .body(parsingServiceV2.extractText(file));
-    }
-
-    @PostMapping(
-            value = "/upload/dynamic-chunks",
-            consumes = MediaType.MULTIPART_FORM_DATA_VALUE,
-            produces = MediaType.APPLICATION_JSON_VALUE + ";charset=UTF-8"
-    )
-    public ResponseEntity<List<DocumentChunkDto>> uploadDocumentDynamicChunks(
-            @RequestParam("file") MultipartFile file,
-            @RequestParam(defaultValue = "markdown") String chunkingStrategy
-    ) throws Exception {
-        String markdown = parsingServiceV2.extractText(file);
-        return ResponseEntity.ok(dynamicChunkingService.chunk(markdown, file.getOriginalFilename(), chunkingStrategy));
-    }
-
+    // 201 si succes, 500 si echec d'ingestion
     private ResponseEntity<IngestionResponseDto> toIngestionResponse(IngestionResponseDto response) {
         if (response.success()) {
-            return ResponseEntity.status(HttpStatus.CREATED).body(response);
+            return ResponseEntity.status(HttpStatus.ACCEPTED).body(response);
         }
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
-    }
-
-    private List<Chunk> buildChunks(List<String> sections) {
-        List<Chunk> result = new ArrayList<>();
-
-        for (int i = 0; i < sections.size(); i++) {
-            String section = sections.get(i);
-            String title = section
-                    .split("\n")[0]
-                    .replace("##", "")
-                    .trim();
-
-            result.add(new Chunk(i, title, section));
-        }
-
-        return result;
     }
 }

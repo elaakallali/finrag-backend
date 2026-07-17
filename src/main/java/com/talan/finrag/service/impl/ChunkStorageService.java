@@ -34,7 +34,11 @@ public class ChunkStorageService implements IChunkStorageService {
             String chunkConfig,
             UUID ingestionId
     ) {
-        log.info("Stockage de {} chunks pour {} dans {}", chunks.size(), document, documentType.getValue());
+        log.info("[VECTOR STORE] Preparation de {} chunks pour '{}' → table {}",
+                chunks.size(), document, documentType.getValue());
+
+        // Un meme fichier ne doit pas etre indexe plusieurs fois : on remplace les anciens chunks
+        deleteByFilename(document, documentType);
 
         List<Document> documents = new ArrayList<>();
         int total = chunks.size();
@@ -56,18 +60,16 @@ public class ChunkStorageService implements IChunkStorageService {
             documents.add(new Document(chunk.content(), metadata));
         }
 
+        log.info("[VECTOR STORE] Embedding + insertion en cours...");
         vectorStoreRouter.get(documentType).add(documents);
 
-        log.info("{} chunks stockés dans {}", chunks.size(), documentType.getValue());
+        log.info("[VECTOR STORE] {} chunks indexes dans {}", chunks.size(), documentType.getValue());
         return chunks;
     }
 
     @Override
     public int deleteByIngestionId(UUID ingestionId, DocumentType documentType) {
-        String tableName = documentType == DocumentType.REPORT
-                ? vectorStoreProperties.reportTable()
-                : vectorStoreProperties.regulationTable();
-
+        String tableName = tableName(documentType);
         log.info("Suppression des chunks pour ingestionId={} dans {}", ingestionId, tableName);
         return jdbcTemplate.update(
                 "DELETE FROM " + tableName + " WHERE metadata->>'ingestionId' = ?",
@@ -76,12 +78,26 @@ public class ChunkStorageService implements IChunkStorageService {
     }
 
     @Override
-    public void clearTable(DocumentType documentType) {
-        String tableName = documentType == DocumentType.REPORT
-                ? vectorStoreProperties.reportTable()
-                : vectorStoreProperties.regulationTable();
+    public int deleteByFilename(String filename, DocumentType documentType) {
+        String tableName = tableName(documentType);
+        log.info("Suppression des anciens chunks de '{}' dans {}", filename, tableName);
+        return jdbcTemplate.update(
+                "DELETE FROM " + tableName + " WHERE metadata->>'filename' = ? OR metadata->>'source' = ?",
+                filename,
+                filename
+        );
+    }
 
+    @Override
+    public void clearTable(DocumentType documentType) {
+        String tableName = tableName(documentType);
         log.info("Vidage de la table {}", tableName);
         jdbcTemplate.execute("TRUNCATE TABLE " + tableName);
+    }
+
+    private String tableName(DocumentType documentType) {
+        return documentType == DocumentType.REPORT
+                ? vectorStoreProperties.reportTable()
+                : vectorStoreProperties.regulationTable();
     }
 }
