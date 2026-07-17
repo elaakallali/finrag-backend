@@ -29,16 +29,37 @@ public class ParsingService implements IParsingService {
         return extractText(tempPdf);
     }
 
+    private static final int MAX_PARSE_ATTEMPTS = 3;
+
     public String extractText(Path pdfPath) throws Exception {
         log.info("PDF a parser : {}", pdfPath);
 
         runPythonProcess(SPLIT_SCRIPT, pdfPath.toAbsolutePath().toString());
         log.info("Decoupage termine");
 
-        runPythonProcess(PARSE_SCRIPT, MARKDOWN_OUTPUT.toAbsolutePath().toString());
+        runParseWithRetry();
         log.info("Parsing termine");
 
         return Files.readString(MARKDOWN_OUTPUT);
+    }
+
+    // Le moteur natif de Docling (RapidOCR/torch) crashe parfois (std::bad_alloc / violation
+    // d'acces memoire) sur certaines pages, de facon non deterministe : le meme PDF peut passer
+    // au 2e essai sans qu'aucun code n'ait change. On relance donc le script tel quel plutot que
+    // de remonter une erreur au premier crash.
+    private void runParseWithRetry() throws Exception {
+        for (int attempt = 1; attempt <= MAX_PARSE_ATTEMPTS; attempt++) {
+            try {
+                runPythonProcess(PARSE_SCRIPT, MARKDOWN_OUTPUT.toAbsolutePath().toString());
+                return;
+            } catch (IllegalStateException e) {
+                if (attempt == MAX_PARSE_ATTEMPTS) {
+                    throw e;
+                }
+                log.warn("parse_blocks.py a echoue (tentative {}/{}), nouvel essai : {}",
+                        attempt, MAX_PARSE_ATTEMPTS, e.getMessage());
+            }
+        }
     }
 
     private void runPythonProcess(Path script, String... args) throws Exception {

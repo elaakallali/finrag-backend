@@ -87,11 +87,13 @@ public class DocumentController {
     @PostMapping("/report/ingest")
     public ResponseEntity<IngestionResponseDto> ingestReport(
             @RequestParam("file") MultipartFile file,
-            @RequestParam(defaultValue = "MIXED") String strategy
+            @RequestParam(defaultValue = "MIXED") String strategy,
+            @RequestParam(required = false) Integer maxTokens,
+            @RequestParam(required = false) Double overlapRatio
     ) {
         long start = System.currentTimeMillis();
         try {
-            DocumentUploadResponseDto result = documentService.ingestReport(file, strategy);
+            DocumentUploadResponseDto result = documentService.ingestReport(file, strategy, maxTokens, overlapRatio);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body(IngestionResponseDto.ok(System.currentTimeMillis() - start, result.totalChunks()));
         } catch (Exception e) {

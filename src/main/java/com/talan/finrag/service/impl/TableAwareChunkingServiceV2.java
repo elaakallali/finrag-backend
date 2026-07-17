@@ -3,6 +3,7 @@ package com.talan.finrag.service.impl;
 import com.talan.finrag.dto.ChunkingConfig;
 import com.talan.finrag.service.IChunkingService;
 import com.talan.finrag.util.TokenTextSizer;
+import com.talan.finrag.util.TableChunker;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -12,6 +13,8 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class TableAwareChunkingServiceV2 implements IChunkingService {
+
+    private final TableChunker tableChunker;
 
     private static final String[] FINANCIAL_KEYWORDS = {
             "IMMOBILISATIONS",
@@ -59,7 +62,7 @@ public class TableAwareChunkingServiceV2 implements IChunkingService {
 
     @Override
     public List<String> chunkDocument(String markdown, ChunkingConfig config) {
-        int maxLines = tokenTextSizer.toMaxTableLines(config);
+        int maxLines = tokenTextSizer.toMaxTableLines(config, markdown);
 
         List<String> chunks = new ArrayList<>();
         for (String section : markdown.split("(?=## )")) {
@@ -128,37 +131,45 @@ public class TableAwareChunkingServiceV2 implements IChunkingService {
             List<String> chunks
     ) {
 
-        StringBuilder current =
-                new StringBuilder();
+        // La légende de colonnes (ex. "Brut | Amort. | Net") doit être répétée dans chaque
+        // sous-chunk au même titre que le titre de section, sinon un chunk isolé sur une ligne de
+        // total ne permet plus de savoir quelle colonne représente quelle valeur.
+        List<String> headerBlock = tableChunker.extractHeaderBlock(tableLines);
+        int dataStart = Math.min(headerBlock.size(), tableLines.size());
+        List<String> dataRows = tableLines.subList(dataStart, tableLines.size());
 
-        current.append(title)
-                .append("\n\n");
+        StringBuilder current = new StringBuilder();
+        appendHeader(current, title, headerBlock);
+        boolean hasData = false;
 
-        for (String line : tableLines) {
+        for (String line : dataRows) {
 
-            if (isFinancialBoundary(line)
-                    && current.length() > title.length() + 5) {
+            if (isFinancialBoundary(line) && hasData) {
 
                 chunks.add(
                         current.toString()
                 );
 
-                current =
-                        new StringBuilder();
-
-                current.append(title)
-                        .append("\n\n");
+                current = new StringBuilder();
+                appendHeader(current, title, headerBlock);
+                hasData = false;
             }
 
             current.append(line)
                     .append("\n");
+
+            hasData = true;
         }
 
-        if (!current.isEmpty()) {
+        chunks.add(
+                current.toString()
+        );
+    }
 
-            chunks.add(
-                    current.toString()
-            );
+    private void appendHeader(StringBuilder sb, String title, List<String> headerBlock) {
+        sb.append(title).append("\n\n");
+        for (String line : headerBlock) {
+            sb.append(line).append("\n");
         }
     }
 
@@ -207,18 +218,21 @@ public class TableAwareChunkingServiceV2 implements IChunkingService {
             int maxLinesPerChunk
     ) {
 
-        StringBuilder current =
-                new StringBuilder();
+        // Même correction que le splitTable() sans taille personnalisée : répéter la légende de
+        // colonnes (headerBlock), pas seulement le titre de section, dans chaque sous-chunk.
+        List<String> headerBlock = tableChunker.extractHeaderBlock(tableLines);
+        int dataStart = Math.min(headerBlock.size(), tableLines.size());
+        List<String> dataRows = tableLines.subList(dataStart, tableLines.size());
 
-        current.append(title)
-                .append("\n\n");
-
+        StringBuilder current = new StringBuilder();
+        appendHeader(current, title, headerBlock);
         int count = 0;
+        boolean hasData = false;
 
-        for (String line : tableLines) {
+        for (String line : dataRows) {
 
             boolean shouldBreak =
-                    (isFinancialBoundary(line) && current.length() > title.length() + 5)
+                    (isFinancialBoundary(line) && hasData)
                             || count >= maxLinesPerChunk;
 
             if (shouldBreak) {
@@ -227,26 +241,21 @@ public class TableAwareChunkingServiceV2 implements IChunkingService {
                         current.toString()
                 );
 
-                current =
-                        new StringBuilder();
-
-                current.append(title)
-                        .append("\n\n");
-
+                current = new StringBuilder();
+                appendHeader(current, title, headerBlock);
                 count = 0;
+                hasData = false;
             }
 
             current.append(line)
                     .append("\n");
 
             count++;
+            hasData = true;
         }
 
-        if (!current.isEmpty()) {
-
-            chunks.add(
-                    current.toString()
-            );
-        }
+        chunks.add(
+                current.toString()
+        );
     }
 }

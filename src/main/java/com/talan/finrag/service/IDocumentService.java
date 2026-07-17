@@ -9,7 +9,8 @@ import java.util.function.Consumer;
 
 public interface IDocumentService {
 
-    DocumentUploadResponseDto ingestReport(MultipartFile file, String strategy) throws Exception;
+    DocumentUploadResponseDto ingestReport(
+            MultipartFile file, String strategy, Integer maxTokens, Double overlapRatio) throws Exception;
 
     DocumentUploadResponseDto ingestRegulationFromStoredFile(
             Path pdfPath, String documentName, String strategy, Consumer<IngestionStep> onStep) throws Exception;

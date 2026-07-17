@@ -26,9 +26,30 @@ public class ChunkStorageService implements IChunkStorageService {
     private final VectorStoreProperties vectorStoreProperties;
 
     @Override
-    public List<Chunk> store(List<Chunk> chunks, String document, DocumentType documentType) {
+    public List<Chunk> store(List<Chunk> chunks, List<Integer> pages, String document, DocumentType documentType) {
         log.info("Stockage de {} chunks pour {} dans {}", chunks.size(), document, documentType.getValue());
-        store(chunks, vectorStoreRouter.get(documentType), document, Map.of("documentType", documentType.getValue()));
+
+        List<Document> documents = new ArrayList<>();
+        int total = chunks.size();
+
+        for (int i = 0; i < chunks.size(); i++) {
+            Chunk chunk = chunks.get(i);
+            Integer page = pages != null && i < pages.size() ? pages.get(i) : null;
+
+            Map<String, Object> metadata = new HashMap<>();
+            metadata.put("chunk", chunk.id());
+            metadata.put("total", total);
+            metadata.put("source", document);
+            metadata.put("filename", document);
+            metadata.put("documentType", documentType.getValue());
+            if (page != null) {
+                metadata.put("page", page);
+            }
+
+            documents.add(new Document(chunk.content(), metadata));
+        }
+
+        vectorStoreRouter.get(documentType).add(documents);
         log.info("{} chunks stockés dans {}", chunks.size(), documentType.getValue());
         return chunks;
     }

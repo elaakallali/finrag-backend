@@ -1,19 +1,27 @@
 package com.talan.finrag.service.impl;
 
+import com.talan.finrag.dto.ChunkingConfig;
 import com.talan.finrag.dto.DocumentUploadResponseDto;
 import com.talan.finrag.enums.DocumentType;
 import com.talan.finrag.enums.IngestionStep;
 import com.talan.finrag.model.Chunk;
 import com.talan.finrag.service.IChunkStorageService;
+import com.talan.finrag.service.IChunkingService;
 import com.talan.finrag.service.IDocumentService;
 import com.talan.finrag.util.ChunkAssembler;
+import com.talan.finrag.util.PageMetadataResolver;
+import com.talan.finrag.util.PageRange;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 
 @Slf4j
@@ -25,12 +33,14 @@ public class DocumentService implements IDocumentService {
     private final ChunkingStrategyFactory chunkingStrategyFactory;
     private final IChunkStorageService chunkStorageService;
     private final ChunkAssembler chunkAssembler;
+    private final PageMetadataResolver pageMetadataResolver;
 
     @Override
-    public DocumentUploadResponseDto ingestReport(MultipartFile file, String strategy) throws Exception {
+    public DocumentUploadResponseDto ingestReport(
+            MultipartFile file, String strategy, Integer maxTokens, Double overlapRatio) throws Exception {
         String document = resolveDocumentName(file);
         String markdown = parsingService.extractText(file);
-        return ingestFromMarkdown(document, DocumentType.REPORT, strategy, markdown);
+        return ingestFromMarkdown(document, DocumentType.REPORT, strategy, markdown, maxTokens, overlapRatio);
     }
 
     @Override
@@ -46,18 +56,45 @@ public class DocumentService implements IDocumentService {
         List<Chunk> chunks = chunkAssembler.fromSections(sections);
 
         onStep.accept(IngestionStep.EMBEDDING);
-        List<Chunk> stored = chunkStorageService.store(chunks, documentName, DocumentType.REGULATION);
+        List<Chunk> stored = chunkStorageService.store(chunks, null, documentName, DocumentType.REGULATION);
 
         log.info("Document {} ingéré dans {} ({} chunks)", documentName, DocumentType.REGULATION.getValue(), stored.size());
         return new DocumentUploadResponseDto("OK", documentName, stored.size(), stored);
     }
 
-    private DocumentUploadResponseDto ingestFromMarkdown(String document, DocumentType documentType, String strategy, String markdown) {
+    private DocumentUploadResponseDto ingestFromMarkdown(
+            String document, DocumentType documentType, String strategy, String markdown,
+            Integer maxTokens, Double overlapRatio) {
         log.info("Ingestion {} → vector store {}", document, documentType.getValue());
 
-        List<String> sections = chunkingStrategyFactory.getStrategy(strategy).chunkDocument(markdown);
-        List<Chunk> chunks = chunkAssembler.fromSections(sections);
-        List<Chunk> stored = chunkStorageService.store(chunks, document, documentType);
+        IChunkingService chunkingService = chunkingStrategyFactory.getStrategy(strategy);
+        List<String> sections = maxTokens != null
+                ? chunkingService.chunkDocument(markdown, new ChunkingConfig(
+                        maxTokens, overlapRatio != null ? overlapRatio : ChunkingConfig.DEFAULT_OVERLAP_RATIO))
+                : chunkingService.chunkDocument(markdown);
+
+        // Les blocs PDF découpés par ParsingService (dossier blocks/) sont encore sur disque à ce stade :
+        // on les réutilise pour associer un numéro de page à chaque section, avant qu'un prochain upload ne les remplace.
+        Map<String, List<PageRange>> pageRangesByTitle = pageMetadataResolver.loadSectionPageRangesFromPages();
+        Map<String, AtomicInteger> titleOccurrences = new HashMap<>();
+
+        List<Chunk> chunks = new ArrayList<>();
+        List<Integer> pages = new ArrayList<>();
+
+        for (int i = 0; i < sections.size(); i++) {
+            String section = sections.get(i);
+            String title = section
+                    .split("\n")[0]
+                    .replace("##", "")
+                    .trim();
+
+            chunks.add(new Chunk(i, title, section));
+
+            PageRange pageRange = pageMetadataResolver.consumePageRange(title, pageRangesByTitle, titleOccurrences);
+            pages.add(pageRange != null ? pageRange.start() : null);
+        }
+
+        List<Chunk> stored = chunkStorageService.store(chunks, pages, document, documentType);
 
         log.info("Document {} ingéré dans {} ({} chunks)", document, documentType.getValue(), stored.size());
         return new DocumentUploadResponseDto(

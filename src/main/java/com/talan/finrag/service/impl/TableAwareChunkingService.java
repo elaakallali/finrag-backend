@@ -3,6 +3,7 @@ package com.talan.finrag.service.impl;
 import com.talan.finrag.dto.ChunkingConfig;
 import com.talan.finrag.service.IChunkingService;
 import com.talan.finrag.util.TokenTextSizer;
+import com.talan.finrag.util.TableChunker;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +17,7 @@ public class TableAwareChunkingService implements IChunkingService {
     private static final int MAX_LINES_PER_CHUNK = 20;
 
     private final TokenTextSizer tokenTextSizer;
+    private final TableChunker tableChunker;
 
     @Override
     public String getStrategyName() {
@@ -51,8 +53,8 @@ public class TableAwareChunkingService implements IChunkingService {
 
     @Override
     public List<String> chunkDocument(String markdown, ChunkingConfig config) {
-        int maxLines = tokenTextSizer.toMaxTableLines(config);
-        int overlapLines = tokenTextSizer.toOverlapTableLines(config);
+        int maxLines = tokenTextSizer.toMaxTableLines(config, markdown);
+        int overlapLines = tokenTextSizer.toOverlapTableLines(config, markdown);
 
         List<String> chunks = new ArrayList<>();
 
@@ -109,42 +111,12 @@ public class TableAwareChunkingService implements IChunkingService {
             List<String> chunks
     ) {
 
-        StringBuilder current =
-                new StringBuilder();
+        // Délègue à TableChunker pour que la légende de colonnes (ex. "Brut | Amort. | Net")
+        // soit répétée dans chaque sous-chunk, pas seulement le titre de section.
+        List<String> tableChunks = tableChunker.splitMarkdownTable(tableLines, MAX_LINES_PER_CHUNK);
 
-        current.append(title)
-                .append("\n\n");
-
-        int count = 0;
-
-        for (String line : tableLines) {
-
-            current.append(line)
-                    .append("\n");
-
-            count++;
-
-            if (count >= MAX_LINES_PER_CHUNK) {
-
-                chunks.add(
-                        current.toString()
-                );
-
-                current =
-                        new StringBuilder();
-
-                current.append(title)
-                        .append("\n\n");
-
-                count = 0;
-            }
-        }
-
-        if (!current.isEmpty()) {
-
-            chunks.add(
-                    current.toString()
-            );
+        for (String tableChunk : tableChunks) {
+            chunks.add(title + "\n\n" + tableChunk);
         }
     }
 
@@ -196,21 +168,35 @@ public class TableAwareChunkingService implements IChunkingService {
             int overlapLines
     ) {
 
+        // Même correction que le splitTable() sans overlap : répéter la légende de colonnes
+        // (headerBlock), pas seulement le titre de section, dans chaque sous-chunk.
+        List<String> headerBlock = tableChunker.extractHeaderBlock(tableLines);
+        int dataStart = Math.min(headerBlock.size(), tableLines.size());
+        List<String> dataRows = tableLines.subList(dataStart, tableLines.size());
+
+        if (dataRows.isEmpty()) {
+            chunks.add(title + "\n\n" + String.join("\n", headerBlock));
+            return;
+        }
+
         int index = 0;
 
-        while (index < tableLines.size()) {
+        while (index < dataRows.size()) {
 
             StringBuilder current = new StringBuilder();
             current.append(title).append("\n\n");
+            for (String headerLine : headerBlock) {
+                current.append(headerLine).append("\n");
+            }
 
-            int end = Math.min(index + maxLinesPerChunk, tableLines.size());
+            int end = Math.min(index + maxLinesPerChunk, dataRows.size());
             for (int i = index; i < end; i++) {
-                current.append(tableLines.get(i)).append("\n");
+                current.append(dataRows.get(i)).append("\n");
             }
 
             chunks.add(current.toString());
 
-            if (end >= tableLines.size()) {
+            if (end >= dataRows.size()) {
                 break;
             }
 

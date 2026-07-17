@@ -9,7 +9,7 @@ import java.util.Map;
 
 public interface IChunkStorageService {
 
-    List<Chunk> store(List<Chunk> chunks, String document, DocumentType documentType);
+    List<Chunk> store(List<Chunk> chunks, List<Integer> pages, String document, DocumentType documentType);
 
     /**
      * Variante permettant de cibler un VectorStore arbitraire (ex. l'index dédié au benchmark)

@@ -36,8 +36,8 @@ public class ChunkingService implements IChunkingService {
 
     @Override
     public List<String> chunkDocument(String markdown, ChunkingConfig config) {
-        int maxChars = tokenTextSizer.toMaxChars(config);
-        int overlapChars = tokenTextSizer.toOverlapChars(config);
+        int maxChars = tokenTextSizer.toMaxChars(config, markdown);
+        int overlapChars = tokenTextSizer.toOverlapChars(config, markdown);
 
         List<String> chunks = new ArrayList<>();
         for (String section : markdownChunkerService.splitByHeading(markdown)) {
