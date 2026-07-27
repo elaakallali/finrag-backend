@@ -38,3 +38,12 @@ output_final002.md
 src/main/resources/python/venv/
 src/main/resources/python/work/
 src/main/resources/python/output/
+parser-service/venv/
+parser-service/work/
+parser-service/blocks/
+
+### Local runtime artifacts ###
+*.log
+tmp_*.txt
+tmp_*.json
+docs/rag_bilan_render/

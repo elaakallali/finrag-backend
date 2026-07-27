@@ -9,4 +9,6 @@ import java.util.Map;
 public interface IChunkStorageService {
 
     List<Chunk> store(List<Chunk> chunks, String document, DocumentType documentType, Map<String, Object> metadata);
+
+    void deleteByIngestionKey(DocumentType documentType, String ingestionKey);
 }
