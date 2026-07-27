@@ -19,11 +19,20 @@ spring:
       max-request-size: 100MB
 
   ai:
+    model:
+      chat: ${FINRAG_CHAT_PROVIDER:ollama}
+      embedding: ${FINRAG_EMBEDDING_PROVIDER:ollama}
+    openai:
+      api-key: ${OPENAI_API_KEY:${MOONSHOT_API_KEY:disabled}}
+      base-url: ${SPRING_AI_OPENAI_BASE_URL:https://api.openai.com}
+      chat:
+        options:
+          model: ${FINRAG_CHAT_MODEL:gpt-4o-mini}
     ollama:
       base-url: http://localhost:11434
       chat:
         options:
-          model: llama3.2
+          model: ${FINRAG_OLLAMA_CHAT_MODEL:llama3.2}
       embedding:
         options:
           model: nomic-embed-text

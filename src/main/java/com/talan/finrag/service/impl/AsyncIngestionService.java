@@ -9,6 +9,7 @@ import com.talan.finrag.service.IAsyncIngestionService;
 import com.talan.finrag.service.IChunkStorageService;
 import com.talan.finrag.service.IDynamicChunkingFactory;
 import com.talan.finrag.service.IIngestionHistoryService;
+import com.talan.finrag.service.IngestionProgressSocketService;
 import com.talan.finrag.service.IStoredDocumentService;
 import com.talan.finrag.util.PageMetadataResolver;
 import com.talan.finrag.util.PageRange;
@@ -49,6 +50,7 @@ public class AsyncIngestionService implements IAsyncIngestionService {
     private final IChunkStorageService chunkStorageService;
     private final IIngestionHistoryService ingestionHistoryService;
     private final IStoredDocumentService storedDocumentService;
+    private final IngestionProgressSocketService ingestionProgressSocketService;
     private final SectionSplitter sectionSplitter;
     private final PageMetadataResolver pageMetadataResolver;
 
@@ -68,6 +70,7 @@ public class AsyncIngestionService implements IAsyncIngestionService {
         String documentName = resolveDocumentName(file);
 
         jobs.put(jobId, JobState.queued(jobId, documentName));
+        publishCurrentState(jobId);
         Future<?> future = executorService.submit(() -> runClassicJob(jobId, snapshot, strategy, maxTokens, overlapTokens, DocumentType.REPORT));
         jobFutures.put(jobId, future);
 
@@ -86,6 +89,7 @@ public class AsyncIngestionService implements IAsyncIngestionService {
         String documentName = resolveDocumentName(file);
 
         jobs.put(jobId, JobState.queued(jobId, documentName));
+        publishCurrentState(jobId);
         Future<?> future = executorService.submit(() -> runDynamicJob(jobId, snapshot, chunkingStrategy, maxTokens, overlapTokens, DocumentType.REPORT));
         jobFutures.put(jobId, future);
 
@@ -104,6 +108,7 @@ public class AsyncIngestionService implements IAsyncIngestionService {
         String documentName = resolveDocumentName(file);
 
         jobs.put(jobId, JobState.queued(jobId, documentName));
+        publishCurrentState(jobId);
         Future<?> future = executorService.submit(() -> runClassicJob(jobId, snapshot, strategy, maxTokens, overlapTokens, DocumentType.REGULATION));
         jobFutures.put(jobId, future);
 
@@ -122,6 +127,7 @@ public class AsyncIngestionService implements IAsyncIngestionService {
         String documentName = resolveDocumentName(file);
 
         jobs.put(jobId, JobState.queued(jobId, documentName));
+        publishCurrentState(jobId);
         Future<?> future = executorService.submit(() -> runDynamicJob(jobId, snapshot, chunkingStrategy, maxTokens, overlapTokens, DocumentType.REGULATION));
         jobFutures.put(jobId, future);
 
@@ -302,6 +308,7 @@ public class AsyncIngestionService implements IAsyncIngestionService {
             String error
     ) {
         jobs.computeIfPresent(jobId, (ignored, state) -> state.update(status, stage, chunkCount, timestamp, error));
+        publishCurrentState(jobId);
     }
 
     private void finish(
@@ -313,6 +320,14 @@ public class AsyncIngestionService implements IAsyncIngestionService {
             String error
     ) {
         jobs.computeIfPresent(jobId, (ignored, state) -> state.finish(success, status, chunkCount, timestamp, error));
+        publishCurrentState(jobId);
+    }
+
+    private void publishCurrentState(String jobId) {
+        JobState state = jobs.get(jobId);
+        if (state != null) {
+            ingestionProgressSocketService.publish(jobId, state.toDto());
+        }
     }
 
     private List<Chunk> buildClassicChunks(List<String> sections, String markdown, String sourceName) {
