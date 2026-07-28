@@ -18,12 +18,12 @@ public interface IDocumentHistoryService {
     /** Étapes du pipeline d'ingestion affichées côté frontend. */
     List<IngestionStepDto> getIngestionSteps();
 
-    /** Statut temps reel d'une ingestion (pour le polling). */
+    /** Statut courant d'une ingestion (utilise pour le snapshot WebSocket a l'abonnement). */
     IngestionProgressDto getIngestionStatus(UUID id);
 
     /**
      * Demarre l'ingestion en arriere-plan et renvoie l'id tout de suite.
-     * Le frontend poll ensuite getIngestionStatus(id).
+     * Le frontend s'abonne ensuite a /topic/ingestion/{id}.
      */
     IngestionResponseDto ingest(
             MultipartFile file,

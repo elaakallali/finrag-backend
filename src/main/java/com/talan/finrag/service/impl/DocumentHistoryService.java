@@ -41,6 +41,7 @@ public class DocumentHistoryService implements IDocumentHistoryService {
     private final DocumentIngestionRepository ingestionRepository;
     private final IChunkStorageService chunkStorageService;
     private final IngestionJob ingestionJob;
+    private final IngestionWsNotifier ingestionWsNotifier;
 
     @Override
     public List<IngestionStepDto> getIngestionSteps() {
@@ -107,7 +108,7 @@ public class DocumentHistoryService implements IDocumentHistoryService {
             throw new IllegalArgumentException("Impossible de lire le fichier PDF", e);
         }
 
-        // saveAndFlush : commit immediat pour que le job async (et le polling) voient la ligne
+        // saveAndFlush : commit immediat pour que le job async (et le WebSocket) voient la ligne
         DocumentIngestion ingestion = ingestionRepository.saveAndFlush(
                 DocumentIngestion.builder()
                         .filename(filename)
@@ -122,6 +123,7 @@ public class DocumentHistoryService implements IDocumentHistoryService {
         );
 
         log.info("[INGESTION] Demarree en async | id={} | fichier={}", ingestion.getId(), filename);
+        ingestionWsNotifier.publish(ingestion);
 
         ingestionJob.run(
                 ingestion.getId(),

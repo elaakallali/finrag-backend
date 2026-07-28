@@ -1,7 +1,6 @@
 package com.talan.finrag.controller;
 
 import com.talan.finrag.dto.DocumentPageDto;
-import com.talan.finrag.dto.IngestionProgressDto;
 import com.talan.finrag.dto.IngestionResponseDto;
 import com.talan.finrag.dto.IngestionStepDto;
 import com.talan.finrag.enums.DocumentType;
@@ -47,12 +46,6 @@ public class DocumentController {
     @GetMapping("/documents/ingestion-steps")
     public ResponseEntity<List<IngestionStepDto>> getIngestionSteps() {
         return ResponseEntity.ok(documentHistoryService.getIngestionSteps());
-    }
-
-    // Statut temps reel d'une ingestion (polling Angular)
-    @GetMapping("/documents/{id}/status")
-    public ResponseEntity<IngestionProgressDto> getIngestionStatus(@PathVariable UUID id) {
-        return ResponseEntity.ok(documentHistoryService.getIngestionStatus(id));
     }
 
     // Suppression d'un document + de ses chunks vectoriels

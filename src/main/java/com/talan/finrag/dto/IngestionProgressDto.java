@@ -4,7 +4,7 @@ import com.talan.finrag.enums.IngestionStatus;
 
 import java.util.UUID;
 
-/** Statut d'une ingestion en cours (lu par le polling Angular). */
+/** Statut d'une ingestion en cours (pousse via WebSocket /topic/ingestion/{id}). */
 public record IngestionProgressDto(
         UUID id,
         IngestionStatus status,

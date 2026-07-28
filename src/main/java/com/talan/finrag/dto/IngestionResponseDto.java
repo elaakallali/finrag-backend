@@ -25,7 +25,7 @@ public record IngestionResponseDto(
         return new IngestionResponseDto(false, durationMs, error, null, null, null, null);
     }
 
-    /** Ingestion demarree en arriere-plan (le frontend pollera le statut). */
+    /** Ingestion demarree en arriere-plan (le frontend s'abonne au WebSocket). */
     public static IngestionResponseDto started(UUID id) {
         return new IngestionResponseDto(true, 0, null, id, null, null, null);
     }
