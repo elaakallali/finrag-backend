@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 @Slf4j
 @Service
@@ -26,7 +27,7 @@ public class ChunkStorageService implements IChunkStorageService {
     private final VectorStoreProperties vectorStoreProperties;
 
     @Override
-    public List<Chunk> store(List<Chunk> chunks, List<Integer> pages, String document, DocumentType documentType) {
+    public List<Chunk> store(List<Chunk> chunks, List<Integer> pages, String document, DocumentType documentType, UUID conversationId) {
         log.info("Stockage de {} chunks pour {} dans {}", chunks.size(), document, documentType.getValue());
 
         List<Document> documents = new ArrayList<>();
@@ -44,6 +45,9 @@ public class ChunkStorageService implements IChunkStorageService {
             metadata.put("documentType", documentType.getValue());
             if (page != null) {
                 metadata.put("page", page);
+            }
+            if (conversationId != null) {
+                metadata.put("conversationId", conversationId.toSt&ring());
             }
 
             documents.add(new Document(chunk.content(), metadata));

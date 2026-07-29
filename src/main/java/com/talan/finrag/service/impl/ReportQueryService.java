@@ -1,5 +1,6 @@
 package com.talan.finrag.service.impl;
 
+import com.talan.finrag.dto.MultiStoreSearchResult;
 import com.talan.finrag.dto.QueryResponseDto;
 import com.talan.finrag.dto.SearchResultDto;
 import com.talan.finrag.dto.SourceDto;
@@ -36,28 +37,28 @@ public class ReportQueryService implements IReportQueryService {
     public QueryResponseDto ask(String question, Integer topK) {
         int effectiveTopK = topK != null && topK > 0 ? topK : DEFAULT_TOP_K;
 
-        List<SearchResultDto> results = similaritySearchService.searchAll(question, effectiveTopK);
+        MultiStoreSearchResult results = similaritySearchService.searchAll(question, effectiveTopK);
         String answer = generateAnswer(question, results);
-        List<SourceDto> sources = results.stream().map(this::toSource).toList();
+        List<SourceDto> sources = results.allResults().stream().map(this::toSource).toList();
 
         return new QueryResponseDto(answer, sources);
     }
 
-    private String generateAnswer(String question, List<SearchResultDto> results) {
-        if (results.isEmpty()) {
+    private String generateAnswer(String question, MultiStoreSearchResult results) {
+        if (results.allResults().isEmpty()) {
             return NO_RESULTS_MESSAGE;
         }
 
-        Prompt prompt = promptBuilderService.buildPrompt(question, results);
+        Prompt prompt = promptBuilderService.buildPrompt(question, results.reportResults(), results.regulationResults());
         log.debug("Prompt LLM assemblé :\n{}", prompt.getContents());
 
         try {
             ChatResponse response = chatModel.call(prompt);
             String generated = response.getResult().getOutput().getText();
-            return generated != null && !generated.isBlank() ? generated.trim() : buildExtractiveAnswer(results);
+            return generated != null && !generated.isBlank() ? generated.trim() : buildExtractiveAnswer(results.allResults());
         } catch (Exception e) {
             log.warn("Échec de l'appel au LLM, retour à la réponse extractive : {}", e.getMessage());
-            return buildExtractiveAnswer(results);
+            return buildExtractiveAnswer(results.allResults());
         }
     }
 

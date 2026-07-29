@@ -1,5 +1,6 @@
 package com.talan.finrag.service.impl;
 
+import com.talan.finrag.dto.MultiStoreSearchResult;
 import com.talan.finrag.dto.QueryResponseDto;
 import com.talan.finrag.dto.SearchResultDto;
 import com.talan.finrag.enums.DocumentType;
@@ -50,11 +51,12 @@ class ReportQueryServiceTest {
                 0.91,
                 DocumentType.REPORT
         );
+        MultiStoreSearchResult searchResult = new MultiStoreSearchResult(List.of(result), List.of());
         Prompt prompt = new Prompt("prompt rendu");
 
         when(similaritySearchService.searchAll("Quel est le résultat net de l'exercice 2025 ?", 10))
-                .thenReturn(List.of(result));
-        when(promptBuilderService.buildPrompt(any(), any())).thenReturn(prompt);
+                .thenReturn(searchResult);
+        when(promptBuilderService.buildPrompt(any(), any(), any())).thenReturn(prompt);
         when(chatModel.call(prompt)).thenReturn(new ChatResponse(
                 List.of(new Generation(new AssistantMessage("Le résultat net de l'exercice 2025 est de 10 109 969 €.")))
         ));
@@ -74,10 +76,11 @@ class ReportQueryServiceTest {
                 0.91,
                 DocumentType.REPORT
         );
+        MultiStoreSearchResult searchResult = new MultiStoreSearchResult(List.of(result), List.of());
         Prompt prompt = new Prompt("prompt rendu");
 
-        when(similaritySearchService.searchAll(any(), anyInt())).thenReturn(List.of(result));
-        when(promptBuilderService.buildPrompt(any(), any())).thenReturn(prompt);
+        when(similaritySearchService.searchAll(any(), anyInt())).thenReturn(searchResult);
+        when(promptBuilderService.buildPrompt(any(), any(), any())).thenReturn(prompt);
         when(chatModel.call(prompt)).thenThrow(new RuntimeException("Ollama indisponible"));
 
         QueryResponseDto response = reportQueryService.ask("question", null);
@@ -87,7 +90,7 @@ class ReportQueryServiceTest {
 
     @Test
     void ask_returnsNoResultsMessage_withoutCallingChatModel_whenNoSearchResults() {
-        when(similaritySearchService.searchAll(any(), anyInt())).thenReturn(List.of());
+        when(similaritySearchService.searchAll(any(), anyInt())).thenReturn(new MultiStoreSearchResult(List.of(), List.of()));
 
         QueryResponseDto response = reportQueryService.ask("question sans résultat", null);
 
