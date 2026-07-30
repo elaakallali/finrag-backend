@@ -1,5 +1,6 @@
 package com.talan.finrag.service.impl;
 
+import com.talan.finrag.dto.MultiStoreSearchResult;
 import com.talan.finrag.dto.SearchResultDto;
 import com.talan.finrag.enums.DocumentType;
 import com.talan.finrag.service.ISimilaritySearchService;
@@ -15,6 +16,10 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class SimilaritySearchService implements ISimilaritySearchService {
+
+    // fin_report et fin_regulation sont deux listes séparées (pas de fusion/tri commun) : chaque
+    // store a son propre topK indépendant, ils ne se font pas concurrence pour le classement.
+    private static final int REGULATION_TOP_K = 5;
 
     private final VectorStoreRouter vectorStoreRouter;
 
@@ -33,8 +38,22 @@ public class SimilaritySearchService implements ISimilaritySearchService {
                 .map(document -> new SearchResultDto(
                         document.getText(),
                         document.getMetadata(),
-                        document.getScore()
+                        document.getScore(),
+                        documentType
                 ))
                 .toList();
+    }
+
+    @Override
+    public MultiStoreSearchResult searchAll(String query, int topK) {
+        List<SearchResultDto> reportResults = search(query, topK, DocumentType.REPORT);
+        List<SearchResultDto> regulationResults = search(query, REGULATION_TOP_K, DocumentType.REGULATION);
+
+        log.info(
+                "Recherche multi-store : '{}' -> {} extraits de rapport, {} extraits réglementaires",
+                query, reportResults.size(), regulationResults.size()
+        );
+
+        return new MultiStoreSearchResult(reportResults, regulationResults);
     }
 }

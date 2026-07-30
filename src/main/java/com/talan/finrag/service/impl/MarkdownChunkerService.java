@@ -15,6 +15,10 @@ public class MarkdownChunkerService implements IMarkdownChunkerService {
     private static final int MAX_TEXT_CHUNK_SIZE = 1200;
     private static final int MAX_TABLE_CHUNK_SIZE = 1500;
     private static final int OVERLAP = 120;
+    // Cf. TableChunker : la légende réelle des colonnes (ex. "Brut | Amort. | Net") est souvent
+    // une ligne de données markdown, pas l'en-tête strict ; on l'inclut dans l'en-tête répété via
+    // une heuristique générique (ligne de tête sans aucun chiffre = légende, pas donnée).
+    private static final int MAX_EXTRA_HEADER_ROWS = 8;
 
     private static final Pattern HEADER_PATTERN = Pattern.compile("^(#{1,6})\\s+(.+)$");
 
@@ -189,6 +193,11 @@ public class MarkdownChunkerService implements IMarkdownChunkerService {
             headerEnd = 2;
         }
 
+        int labelRowLimit = Math.min(headerEnd + MAX_EXTRA_HEADER_ROWS, lines.size());
+        while (headerEnd < labelRowLimit && !containsDigit(lines.get(headerEnd))) {
+            headerEnd++;
+        }
+
         List<String> header = List.copyOf(lines.subList(0, Math.min(headerEnd, lines.size())));
         List<String> dataRows = headerEnd < lines.size()
                 ? lines.subList(headerEnd, lines.size())
@@ -217,6 +226,10 @@ public class MarkdownChunkerService implements IMarkdownChunkerService {
         }
 
         return chunks;
+    }
+
+    private boolean containsDigit(String line) {
+        return line.chars().anyMatch(Character::isDigit);
     }
 
     private boolean isTableSeparator(String line) {
