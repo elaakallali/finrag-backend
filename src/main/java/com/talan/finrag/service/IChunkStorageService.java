@@ -13,7 +13,8 @@ public interface IChunkStorageService {
             String document,
             DocumentType documentType,
             String chunkConfig,
-            UUID ingestionId
+            UUID ingestionId,
+            UUID conversationId
     );
 
     int deleteByIngestionId(UUID ingestionId, DocumentType documentType);

@@ -25,7 +25,7 @@ public class SearchController {
             @RequestParam(defaultValue = "5") int topK,
             @RequestParam(required = false) String chunkConfig
     ) {
-        return ResponseEntity.ok(similaritySearchService.search(query, topK, DocumentType.REPORT, chunkConfig));
+        return ResponseEntity.ok(similaritySearchService.search(query, topK, DocumentType.REPORT, chunkConfig, null));
     }
 
     @PostMapping("/regulation/search")
@@ -34,6 +34,6 @@ public class SearchController {
             @RequestParam(defaultValue = "5") int topK,
             @RequestParam(required = false) String chunkConfig
     ) {
-        return ResponseEntity.ok(similaritySearchService.search(query, topK, DocumentType.REGULATION, chunkConfig));
+        return ResponseEntity.ok(similaritySearchService.search(query, topK, DocumentType.REGULATION, chunkConfig, null));
     }
 }

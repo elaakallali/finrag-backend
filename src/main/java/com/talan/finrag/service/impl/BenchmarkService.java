@@ -117,7 +117,7 @@ public class BenchmarkService implements IBenchmarkService {
 
         List<Chunk> chunks = buildChunks(sections);
         long indexingStart = System.currentTimeMillis();
-        chunkStorageService.store(chunks, documentName, DocumentType.REPORT, chunkConfig, null);
+        chunkStorageService.store(chunks, documentName, DocumentType.REPORT, chunkConfig, null, null);
         long indexingDurationMs = System.currentTimeMillis() - indexingStart;
 
         List<BenchmarkQuestionResultDto> questionResults = new ArrayList<>();
@@ -130,7 +130,8 @@ public class BenchmarkService implements IBenchmarkService {
                     testCase.question(),
                     SEARCH_TOP_K,
                     DocumentType.REPORT,
-                    chunkConfig
+                    chunkConfig,
+                    null
             );
 
             Evaluation evaluation = evaluateQuestion(testCase, searchResults);

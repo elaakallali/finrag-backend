@@ -92,7 +92,8 @@ public class DocumentController {
                 DocumentType.REPORT,
                 strategy,
                 chunkSize,
-                overlap
+                overlap,
+                null
         );
         return toIngestionResponse(response);
     }
@@ -110,7 +111,8 @@ public class DocumentController {
                 DocumentType.REGULATION,
                 strategy,
                 chunkSize,
-                overlap
+                overlap,
+                null
         );
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(response);
     }

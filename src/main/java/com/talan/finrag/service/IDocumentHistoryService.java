@@ -24,13 +24,16 @@ public interface IDocumentHistoryService {
     /**
      * Demarre l'ingestion en arriere-plan et renvoie l'id tout de suite.
      * Le frontend s'abonne ensuite a /topic/ingestion/{id}.
+     *
+     * @param conversationId discussion liee (rapports user), null pour reglementations admin
      */
     IngestionResponseDto ingest(
             MultipartFile file,
             DocumentType documentType,
             String strategy,
             Integer chunkSize,
-            Integer overlap
+            Integer overlap,
+            UUID conversationId
     );
 
     Resource getDocumentFile(UUID id);

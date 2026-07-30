@@ -32,7 +32,8 @@ public class ChunkStorageService implements IChunkStorageService {
             String document,
             DocumentType documentType,
             String chunkConfig,
-            UUID ingestionId
+            UUID ingestionId,
+            UUID conversationId
     ) {
         log.info("[VECTOR STORE] Preparation de {} chunks pour '{}' → table {}",
                 chunks.size(), document, documentType.getValue());
@@ -55,6 +56,9 @@ public class ChunkStorageService implements IChunkStorageService {
             metadata.put("uploadedAt", uploadedAt);
             if (ingestionId != null) {
                 metadata.put("ingestionId", ingestionId.toString());
+            }
+            if (conversationId != null) {
+                metadata.put("conversationId", conversationId.toString());
             }
 
             documents.add(new Document(chunk.content(), metadata));

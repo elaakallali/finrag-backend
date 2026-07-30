@@ -12,7 +12,8 @@ public interface IDocumentService {
             String strategy,
             Integer chunkSize,
             Integer overlap,
-            UUID ingestionId
+            UUID ingestionId,
+            UUID conversationId
     ) throws Exception;
 
     DocumentUploadResponseDto ingestRegulation(
@@ -20,6 +21,7 @@ public interface IDocumentService {
             String strategy,
             Integer chunkSize,
             Integer overlap,
-            UUID ingestionId
+            UUID ingestionId,
+            UUID conversationId
     ) throws Exception;
 }

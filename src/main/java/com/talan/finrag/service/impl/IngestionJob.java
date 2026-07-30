@@ -36,20 +36,21 @@ public class IngestionJob {
             String strategy,
             Integer chunkSize,
             Integer overlap,
+            UUID conversationId,
             long startMs
     ) {
         MultipartFile file = new ByteArrayMultipartFile(filename, fileData);
 
         try {
             DocumentUploadResponseDto result = documentType == DocumentType.REPORT
-                    ? documentService.ingestReport(file, strategy, chunkSize, overlap, ingestionId)
-                    : documentService.ingestRegulation(file, strategy, chunkSize, overlap, ingestionId);
+                    ? documentService.ingestReport(file, strategy, chunkSize, overlap, ingestionId, conversationId)
+                    : documentService.ingestRegulation(file, strategy, chunkSize, overlap, ingestionId, conversationId);
 
             progressService.setStep(ingestionId, "saving");
             progressService.markIndexed(ingestionId, fileData, contentType, result.totalChunks(), startMs);
 
-            log.info("[INGESTION] Succes | id={} | duree={} ms | chunks={}",
-                    ingestionId, System.currentTimeMillis() - startMs, result.totalChunks());
+            log.info("[INGESTION] Succes | id={} | duree={} ms | chunks={} | conversationId={}",
+                    ingestionId, System.currentTimeMillis() - startMs, result.totalChunks(), conversationId);
         } catch (Exception e) {
             log.warn("[INGESTION] Echec | id={} | erreur={}", ingestionId, e.getMessage());
             cleanupChunks(ingestionId, documentType);

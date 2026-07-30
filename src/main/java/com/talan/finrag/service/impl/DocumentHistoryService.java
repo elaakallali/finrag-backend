@@ -95,7 +95,8 @@ public class DocumentHistoryService implements IDocumentHistoryService {
             DocumentType documentType,
             String strategy,
             Integer chunkSize,
-            Integer overlap
+            Integer overlap,
+            UUID conversationId
     ) {
         long start = System.currentTimeMillis();
         validatePdf(file);
@@ -119,10 +120,12 @@ public class DocumentHistoryService implements IDocumentHistoryService {
                         .status(IngestionStatus.PROCESSING)
                         .currentStep("upload")
                         .uploadedAt(Instant.now())
+                        .conversationId(conversationId)
                         .build()
         );
 
-        log.info("[INGESTION] Demarree en async | id={} | fichier={}", ingestion.getId(), filename);
+        log.info("[INGESTION] Demarree en async | id={} | fichier={} | conversationId={}",
+                ingestion.getId(), filename, conversationId);
         ingestionWsNotifier.publish(ingestion);
 
         ingestionJob.run(
@@ -134,6 +137,7 @@ public class DocumentHistoryService implements IDocumentHistoryService {
                 strategy,
                 chunkSize,
                 overlap,
+                conversationId,
                 start
         );
 

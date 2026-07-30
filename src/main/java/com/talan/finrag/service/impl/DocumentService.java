@@ -31,9 +31,10 @@ public class DocumentService implements IDocumentService {
             String strategy,
             Integer chunkSize,
             Integer overlap,
-            UUID ingestionId
+            UUID ingestionId,
+            UUID conversationId
     ) throws Exception {
-        return ingest(file, strategy, chunkSize, overlap, DocumentType.REPORT, ingestionId);
+        return ingest(file, strategy, chunkSize, overlap, DocumentType.REPORT, ingestionId, conversationId);
     }
 
     @Override
@@ -42,9 +43,10 @@ public class DocumentService implements IDocumentService {
             String strategy,
             Integer chunkSize,
             Integer overlap,
-            UUID ingestionId
+            UUID ingestionId,
+            UUID conversationId
     ) throws Exception {
-        return ingest(file, strategy, chunkSize, overlap, DocumentType.REGULATION, ingestionId);
+        return ingest(file, strategy, chunkSize, overlap, DocumentType.REGULATION, ingestionId, conversationId);
     }
 
     private DocumentUploadResponseDto ingest(
@@ -53,11 +55,12 @@ public class DocumentService implements IDocumentService {
             Integer chunkSize,
             Integer overlap,
             DocumentType documentType,
-            UUID ingestionId
+            UUID ingestionId,
+            UUID conversationId
     ) throws Exception {
         String document = resolveDocumentName(file);
-        log.info("[INGESTION] Debut | fichier={} | store={} | strategy={}",
-                document, documentType.getValue(), strategy);
+        log.info("[INGESTION] Debut | fichier={} | store={} | strategy={} | conversationId={}",
+                document, documentType.getValue(), strategy, conversationId);
 
         progressService.setStep(ingestionId, "parsing");
         log.info("[INGESTION] Etape 1/3 — Parsing du PDF en cours...");
@@ -77,7 +80,9 @@ public class DocumentService implements IDocumentService {
         progressService.setStep(ingestionId, "storage");
         log.info("[INGESTION] Etape 3/3 — Embedding + stockage dans le vector store ({})...",
                 documentType.getValue());
-        List<Chunk> stored = chunkStorageService.store(chunks, document, documentType, chunkConfig, ingestionId);
+        List<Chunk> stored = chunkStorageService.store(
+                chunks, document, documentType, chunkConfig, ingestionId, conversationId
+        );
 
         log.info("[INGESTION] Termine avec succes | fichier={} | store={} | chunks={}",
                 document, documentType.getValue(), stored.size());

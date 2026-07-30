@@ -1,249 +1,290 @@
-## RÉGLEMENTATION COMPTABLE
-
-## Référentiel Complet - France
-
-Bilan Actif/Passif · Compte de Résultat · Liasse Fiscale · FEC · Comptes Consolidés 27 sources officielles - ANC · Légifrance · DGFiP - Juin 2026
-
-## 1. Plan Comptable Général (ANC)
-
-L'Autorité des Normes Comptables (ANC) est l'organisme qui édicte les règlements comptables français. Ses textes sont homologués par arrêté ministériel et publiés au Journal Officiel.
-
-## 1.1 Texte fondateur - ANC n°2014-03
-
-Règlement de base du Plan Comptable Général, applicable à toutes les personnes physiques ou morales tenues d'établir des comptes annuels.
-
-Recueil PCG (toutes versions) : https://www.anc.gouv.fr/normes-comptables-francaises/recueils-des-normescomptables
-
-## 1.2 Réforme PCG 2025 - ANC n°2022-06
-
-Adopté le 4 novembre 2022, homologué le 26 décembre 2023, obligatoire pour tous les exercices ouverts à compter du 1er janvier 2025. Principales modifications :
-
-- Nouvelle définition du résultat exceptionnel (événements majeurs et inhabituels uniquement)
-- Suppression des transferts de charges (comptes 791, 796, 797)
-- Modernisation des modèles de bilan et de compte de résultat
-- Nouvelles annexes normalisées avec tableaux obligatoires
-- Réduction du plan de comptes : de ~2 000 à ~1 600 comptes
-
-Page officielle ANC 2022-06 : https://www.anc.gouv.fr/reglement-ndeg-2022-06-du-4-novembre-2022 PDF officiel ANC 2022-06 :
-
-https://www.anc.gouv.fr/files/anc/files/1\_Normes\_françaises/Reglements/2022/R2022\_06/R2022\_06.pdf
-
-PDF commenté ANC 2022-06 :
-
-https://www.anc.gouv.fr/files/anc/files/1\_Normes\_françaises/Reglements/2022/R2022\_06/R2022\_06\_version- commentee.pdf
-
-## 1.3 Règlements ANC 2024
-
-## ANC n°2024-05 - Comptes consolidés
-
-Nouvelles dispositions sur les restructurations entre entités sous contrôle commun et la présentation des écarts d'acquisition. Applicable aux exercices ouverts au 1er janvier 2025.
-
-Liste règlements ANC :
-
-https://www.anc.gouv.fr/normes-comptables-francaises/reglements-de-lanc
-
-## ANC n°2024-06 - Épargne forestière
-
-Règlement spécifique aux comptes annuels des sociétés d'épargne forestière et des groupements forestiers d'investissement.
-
-Page ANC 2024-06 :
-
-https://www.anc.gouv.fr/reglement-ndeg-2024-06
-
-## ANC n°2024-07 - Distinction dettes / autres fonds propres
-
-Modifie le PCG (ANC 2014-03), les comptes consolidés (ANC 2020-01) et plusieurs règlements sectoriels. Homologué le 26 décembre 2025.
-
-Page ANC 2024-07 :
-
-https://www.anc.gouv.fr/reglement-anc-ndeg2024-07
-
-## 1.4 Articles PCG spécifiques
-
-- PCG art. 214-15 - Test de dépréciation obligatoire du fonds commercial (≥ 1 fois/exercice)
-- PCG art. 513-5 - Définition du résultat exceptionnel (nouveauté 2025)
-- PCG art. 821-1 - Modèle de bilan, système de base
-- PCG art. 821-2 - Modèle de compte de résultat, système de base
-- PCG art. 822-1 / 822-2 - Modèles abrégés bilan et CR (petites entreprises)
-
-Recueil PCG 2025 (articles) : https://www.anc.gouv.fr/normes-comptables-francaises/recueils-des-normescomptables
-
-## 2. Code de Commerce (Légifrance)
-
-## 2.1 Art. L123-12 à L123-28 - Obligations comptables générales
-
-Fondement légal de toutes les obligations de tenue des comptes pour les commerçants personnes physiques ou morales. Couvre :
-
-- Enregistrement chronologique des mouvements du patrimoine
-- Inventaire annuel des actifs et passifs
-- Établissement du bilan, du compte de résultat et de l'annexe
-- Principe d'image fidèle
-- Conservation des documents 10 ans (art. L123-22)
-- Documents en euros et en français (art. L123-22)
-
-Section L123-12 à L123-28 :
-
-https://www.legifrance.gouv.fr/codes/section\_lc/LEGITEXT000005634379/LEGISCTA000006161250/
-
-## 2.2 Art. L123-16 &amp; L123-16-1 - Seuils de simplification
-
-Autorisent la présentation simplifiée des comptes annuels selon des critères de taille. Seuils relevés par décret n°2024-152 du 28/02/2024 :
-
-| Catégorie          | CAnet ≤   | Bilan total ≤   |   Salariés ≤ |
-|--------------------|-----------|-----------------|--------------|
-| Micro-entreprise   | 900 000 € | 450 000 €       |           10 |
-| Petite entreprise  | 15 M€     | 7,5 M€          |           50 |
-| Moyenne entreprise | 50 M€     | 25 M€           |          250 |
-
-Art. L123-16 (Légifrance) :
-
-https://www.legifrance.gouv.fr/codes/article\_lc/LEGIARTI000038611029
-
-Art. L123-16-1 (Légifrance) :
-
-https://www.legifrance.gouv.fr/codes/article\_lc/LEGIARTI000028556285/
-
-Décret n°2024-152 - relèvement seuils :
-
-https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049169631
-
-Décret n°2014-136 - seuils d'origine :
-
-https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000028620141
-
-## 2.3 Art. L821-53 &amp; R821-180 - Commissaire aux Comptes
-
-Encadrent la mission du Commissaire aux Comptes (CAC) dans l'audit des comptes annuels :
-
-- Art. L821-53 : justification des appréciations les plus importantes
-- Art. R821-180 : responsabilités du CAC relatives à l'audit
-
-Code de commerce - Légifrance :
-
-https://www.legifrance.gouv.fr/codes/texte\_lc/LEGITEXT000005634379
-
-## 2.4 Art. D441-4 - Délais de paiement
-
-Le Commissaire aux Comptes atteste la sincérité et la concordance des informations relatives aux délais de paiement mentionnées dans les comptes annuels.
-
-Art. D441-4 (Légifrance) :
-
-https://www.legifrance.gouv.fr/codes/article\_lc/LEGIARTI000036392952
-
-## 3. Code Général des Impôts (CGI)
-
-## 3.1 Art. 39-1.5e - Provisions pour dépréciation
-
-Définit les règles fiscales applicables aux provisions pour dépréciation des titres mis en équivalence. Cité dans le tableau des Provisions du document LUCULLUS (page 41) : la dépréciation à la clôture de l'exercice est calculée selon les règles de cet article.
-
-CGI art. 39 (Légifrance) : https://www.legifrance.gouv.fr/codes/article\_lc/LEGIARTI000006302570
-
-## 4. Livre des Procédures Fiscales - FEC
-
-## 4.1 Art. A47 A-1 - Format réglementaire du FEC
-
-Définit le format du Fichier des Écritures Comptables (FEC) que toute entreprise tenant une comptabilité informatisée doit pouvoir fournir lors d'un contrôle fiscal. Principales exigences :
-
-- 18 colonnes obligatoires dans un ordre précis
-- JournalCode, JournalLib, EcritureNum, EcritureDate, CompteNum, CompteLib, CompAuxNum, CompAuxLib, PieceRef, PieceDate, EcritureLib, Debit, Credit, EcritureLet, DateLet, ValidDate, Montantdevise, Idevise
-- Écritures classées par ordre chronologique de validation
-- Fichier unique par exercice (sauf dérogation volumétrie)
-- Format texte à plat (CSV) ou XML selon les normes DGFiP
-
-Art. A47 A-1 LPF (Légifrance) : https://www.legifrance.gouv.fr/codes/article\_lc/LEGIARTI000027804775/
-
-## 4.2 Art. L47 A - Obligation de remise du FEC
-
-Oblige le contribuable à remettre la copie du FEC au début des opérations de contrôle fiscal, sous forme dématérialisée répondant aux normes de l'art. A47 A-1.
-
-Art. L47 A LPF (Légifrance) : https://www.legifrance.gouv.fr/codes/article\_lc/LEGIARTI000037526053
-
-## 5. Liasse Fiscale - Formulaires DGFiP
-
-## 5.1 Formulaires CERFA - Régime réel normal (BIC/IS)
-
-Ensemble des tableaux que les entreprises au régime réel normal doivent télétransmettre à la DGFiP chaque année. Correspondance avec les états comptables :
-
-| CERFA      | État comptable           | Contenu                                                                                                                    |
-|------------|--------------------------|----------------------------------------------------------------------------------------------------------------------------|
-| 2050-SD    | Bilan Actif              | Immobilisations incorporelles, corporelles, financières, stocks, créances, disponibilités -3colonnes : Brut / Amort. / Net |
-| 2051-SD    | Bilan Passif             | Capitaux propres, provisions pour risques et charges, dettes financières, d'exploitation et diverses                       |
-| 2052-SD    | Compte de résultat (1/2) | Produits et charges d'exploitation -Résultat d'exploitation                                                                |
-| 2053-SD    | Compte de résultat (2/2) | Résultat financier, résultat exceptionnel, IS, participation, résultat net                                                 |
-| 2054-SD    | Immobilisations          | Mouvements des immobilisations (acquisitions, cessions, virements)                                                         |
-| 2055-SD    | Amortissements           | Dotations et cumul d'amortissements -modes linéaire et dégressif                                                           |
-| 2056-SD    | Provisions               | État des provisions réglementées, pour risques/charges, pour dépréciation                                                  |
-| 2057-SD    | Créances & Dettes        | Échéances : 1 an, 1 à 5 ans, plus de 5 ans                                                                                 |
-| 2058-A à C | Résultat fiscal          | Détermination du résultat fiscal, déficits, affectation du résultat                                                        |
-| 2059-A à G | Tableaux complémentaires | Plus-values, moins-values, filiales, frais généraux, balance des comptes                                                   |
-| 2065-SD    | IS -Déclaration          | Imprimé principal de déclaration des résultats à l'impôt sur les sociétés                                                  |
-
-Liasse fiscale officielle DGFiP (2050) : https://www.impots.gouv.fr/formulaire/2050-liasse/liasse-fiscale-duregime-reel-normal-en-matiere-de-bic-et-dis
-
-## 5.2 Télédéclaration et délais
-
-La transmission de la liasse fiscale est obligatoirement dématérialisée via le protocole EDI-TDFC. Toute transmission papier est invalide.
-
-- Délai de dépôt : 5 mai 2026 pour les exercices clos au 31 décembre 2025
-- Délai avec EDI : + 15 jours calendaires → 20 mai 2026
-- Non-respect des délais : majorations significatives
-
-Informations liasses DGFiP :
-
-https://www.impots.gouv.fr/professionnel/les-liasses-fiscales
-
-## 6. Tableau Récapitulatif - 27 Sources Officielles
-
-Toutes les réglementations mentionnées dans l'analyse du document LUCULLUS et les échanges associés, avec leurs liens cliquables.
-
-| Référence                      | Source     | Objet                                                                                                           | Lien officiel                                           |
-|--------------------------------|------------|-----------------------------------------------------------------------------------------------------------------|---------------------------------------------------------|
-| ANC n°2014-03 (2014)           | ANC        | Plan Comptable Général- texte de base applicable à toutes les entreprises                                       | https://www.anc.gouv.fr/normes-comptables-francaises/…  |
-| ANC n°2022-06 (2022) -page ANC | ANC        | PCG 2025 -Modernisation des états financiers, obligatoire au 01/01/2025                                         | https://www.anc.gouv.fr/reglement-ndeg-2022-06-du-4- n… |
-| ANC n°2022-06 -PDFofficiel     | ANC        | Texte intégral du règlement ANC 2022-06 (homologué)                                                             | https://www.anc.gouv.fr/files/anc/files/1_Normes_fran…  |
-| ANC n°2022-06 -PDF commenté    | ANC        | Version avec commentaires infra-réglementaires du règlement ANC 2022-06                                         | https://www.anc.gouv.fr/files/anc/files/1_Normes_fran…  |
-| ANC n°2024-05 (2024)           | ANC        | Comptes consolidés- nouvelles dispositions restructuration entre entités sous contrôle commun                   | https://www.anc.gouv.fr/normes-comptables-francaises/…  |
-| ANC n°2024-06 (2024)           | ANC        | Comptes annuels des sociétés d'épargne forestière et groupements forestiers d'investissement                    | https://www.anc.gouv.fr/reglement-ndeg-2024-06          |
-| ANC n°2024-07 (2024)           | ANC        | Distinction dettes / autres fonds propres -modifie PCG, comptes consolidés et secteurs spécifiques              | https://www.anc.gouv.fr/reglement-anc-ndeg2024-07       |
-| Recueil PCG 2025 (consolidé)   | ANC        | Version consolidée du Plan Comptable Général applicable au 01/01/2025 (versions 2024, 2025, 2026)               | https://www.anc.gouv.fr/normes-comptables-francaises/…  |
-| PCG art. 214-15                | ANC        | Test de dépréciation obligatoire du fonds commercial -au moins une fois par exercice                            | https://www.anc.gouv.fr/normes-comptables-francaises/…  |
-| PCG art. 821-1                 | ANC        | Modèle de bilan -système de base (actif et passif)                                                              | https://www.anc.gouv.fr/normes-comptables-francaises/…  |
-| PCG art. 821-2                 | ANC        | Modèle de compte de résultat -système de base                                                                   | https://www.anc.gouv.fr/normes-comptables-francaises/…  |
-| PCG art. 822-1 / 822-2         | ANC        | Modèles abrégés bilan et compte de résultat -petites entreprises                                                | https://www.anc.gouv.fr/normes-comptables-francaises/…  |
-| C. Com. L123-12 à L123-28      | Légifrance | Obligations comptables de tous les commerçants -tenue des comptes, bilan, CR, image fidèle, conservation 10 ans | https://www.legifrance.gouv.fr/codes/section_lc/LEGIT…  |
-| C. Com. L123-16                | Légifrance | Présentation simplifiée des comptes -petites et moyennes entreprises (seuils)                                   | https://www.legifrance.gouv.fr/codes/article_lc/LEGIA…  |
-| C. Com. L123-16- 1             | Légifrance | Définition des micro- entreprises comptables- seuils spécifiques                                                | https://www.legifrance.gouv.fr/codes/article_lc/LEGIA…  |
-| C. Com. L123-22                | Légifrance | Documents en euros et en français -conservation pendant 10 ans                                                  | https://www.legifrance.gouv.fr/codes/article_lc/LEGIA…  |
-
-| Référence                       | Source     | Objet                                                                                                        | Lien officiel                                          |
-|---------------------------------|------------|--------------------------------------------------------------------------------------------------------------|--------------------------------------------------------|
-| C. Com. L821-53                 | Légifrance | Justification des appréciations du Commissaire aux Comptes                                                   | https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEX… |
-| C. Com. R821- 180               | Légifrance | Responsabilités du Commissaire aux Comptes dans l'audit des comptes annuels                                  | https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEX… |
-| C. Com. D441-4                  | Légifrance | Attestation de sincérité sur les délais de paiement par le Commissaire aux Comptes                           | https://www.legifrance.gouv.fr/codes/article_lc/LEGIA… |
-| Décret n°2024- 152 (28/02/2024) | Légifrance | Relèvement des seuils de présentation simplifiée des comptes (art. L123-16 C. Com.)                          | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049… |
-| Décret n°2014- 136 (17/02/2014) | Légifrance | Définition des seuils des micro-entreprises et petites entreprises (art. L123-16 et L123-16-1)               | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000028… |
-| CGI art. 39-1.5e                | Légifrance | Provisions pour dépréciation des titres mis en équivalence -règles fiscales applicables                      | https://www.legifrance.gouv.fr/codes/article_lc/LEGIA… |
-| LPF art. A47 A-1                | Légifrance | FEC -Fichier des Écritures Comptables : format réglementaire, 18 colonnes obligatoires, normes de remise     | https://www.legifrance.gouv.fr/codes/article_lc/LEGIA… |
-| LPF art. L47 A                  | Légifrance | Obligation de remise du FEC lors d'un contrôle fiscal - forme dématérialisée                                 | https://www.legifrance.gouv.fr/codes/article_lc/LEGIA… |
-| CERFA 2050-SD                   | DGFiP      | Bilan Actif (liasse fiscale régime réel normal BIC/IS)                                                       | https://www.impots.gouv.fr/formulaire/2050-liasse/lia… |
-| CERFA 2051 à 2059               | DGFiP      | Liasse fiscale complète : bilan passif, CR, immobilisations, provisions, résultat fiscal, plus- values       | https://www.impots.gouv.fr/formulaire/2050-liasse/lia… |
-| EDI-TDFC (télédéclaration)      | DGFiP      | Protocole de transmission dématérialisée obligatoire de la liasse fiscale -délai : 5 mai (+ 15j si EDI) 2026 | https://www.impots.gouv.fr/professionnel/les-liasses-… |
-
-## 7. Application au Document LUCULLUS
-
-Mapping entre les réglementations et leur apparition concrète dans les Comptes Sociaux 2025 de la SAS LUCULLUS (exercice 01/01/2025 - 31/12/2025) :
-
-| Référence                       | Page / Document                 | Application concrète                                                                                                          |
-|---------------------------------|---------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
-| ANC n°2014-03 + 2022-06         | Page 35 -Règles et Méthodes     | Cité explicitement comme base des comptes annuels                                                                             |
-| C. Com. L123-12 à L123-28       | Page 35 -Règles et Méthodes     | Base légale des obligations comptables                                                                                        |
-| PCG art. 214-15                 | Page 36 -Règles et Méthodes     | Test d'impairment du fonds commercial 125 K€ via multiples EBITDA                                                             |
-| C. Com. L821-53 + R821- 180     | Pages 26-29 -Rapport CAC        | Fondement du rapport de Maud Parzyjagla (F. Leclercq & Associés, 04/04/2026)                                                  |
-| C. Com. D441-4                  | Page 28 -Rapport CAC            | Attestation délais de paiement par le CAC                                                                                     |
-| CGI art. 39-1.5e                | Page 41 -Tableau Provisions     | Calcul dépréciation titres en équivalence à la clôture                                                                        |
-| ANC 2022-06 (mention directe)   | Pages 39 à 50 -Tableaux annexes | Mention 'Règlement ANC 2022-06' sur chaque tableau (Immobilisations, Amortissements, Provisions, Créances, Capitaux Propres…) |
-| CERFA 2050 / 2051 / 2052 / 2053 | Liasse fiscale DGFiP            | Correspondance directe avec le Bilan Actif, Passif et les 2 parties du Compte de Résultat                                     |
-| LPF art. A47 A-1                | Comptabilité informatisée       | FEC généré par le logiciel BDL Valenciennes -18 colonnes obligatoires                                                         |
-
-Document généré automatiquement - Sources : ANC (anc.gouv.fr) · Légifrance (legifrance.gouv.fr) · DGFiP (impots.gouv.fr) - Juin 2026
+<!-- image -->
+
+<!-- image -->
+
+## Question
+
+Quel est le total de l'actif de LUCULLUS au 31/12/2025 ?
+
+Quel est le résultat net de l'exercice 2025 ?
+
+Quel est le montant net du chiffre d'affaires 2025 ?
+
+Quel est le total des dettes financières au 31/12/2025 ?
+
+Quel est le total des capitaux propres au 31/12/2025 ?
+
+Quel est le montant des disponibilités (trésorerie) au 31/12/2025 ?
+
+Quel est le résultat d'exploitation de l'exercice 2025 ?
+
+Quel est le montant des salaires et traitements en 2025 ?
+
+Quel est le taux de marge d'exploitation de LUCULLUS en 2025 ?
+
+L'entreprise est-elle plus endettée en 2025 qu'en 2024 ?
+
+Le résultat net a-t-il progressé par rapport à 2024 ?
+
+Quel est le ratio dettes financières / capitaux propres ?
+
+La trésorerie disponible couvre-t-elle les dettes à court terme ?
+
+Quelle est l'évolution du chiffre d'affaires entre 2024 et 2025 ?
+
+Quel est le résultat financier de l'exercice 2025 et comment l'interpréter ?
+
+Quel est le montant total des immobilisations corporelles brutes en 2025 ?
+
+Quels emprunts LUCULLUS a-t-il contractés et quelles sont leurs garanties ?
+
+| Quel est le montant de la provision pour indemnités de retraite ?             |
+|-------------------------------------------------------------------------------|
+| L'entreprise dispose-t-elle de provisions pour risques et charges ?           |
+| Quel est le montant total des charges à payer non encore comptabilisées ?     |
+| Quel est le montant total du crédit-bail et les redevances restant à payer ?  |
+| Quel est l'effectif moyen de LUCULLUS en 2025 ?                               |
+| Quel est le cours de bourse de LUCULLUS ?                                     |
+| Qui sont les principaux clients de LUCULLUS ?                                 |
+| Quel est le taux d'imposition sur les sociétés appliqué ?                     |
+| Les méthodes d'amortissement utilisées sont-elles conformes au PCG 2014- 03 ? |
+| Le traitement du fonds commercial est-il conforme au règlement ANC 2022- 06 ? |
+
+| Non comptabilisée -estimée à 94 583 € (taux 3,96%, départ à 67 ans)                  | p.25   | fin-reports                  |
+|--------------------------------------------------------------------------------------|--------|------------------------------|
+| Oui -128 € (provisions pour charges)                                                 | p.13   | fin-reports                  |
+| 552 991 € (dont 359 790 fiscales/sociales)                                           | p.15   | fin-reports                  |
+| Valeur origine 8 190 067 € -Redevances restantes 6 660 221 €                         | p.24   | fin-reports                  |
+| 42 personnes (2 ouvriers, 12 ETAM, 9 cadres, 19 autres)                              | p.23   | fin-reports                  |
+| Information non disponible dans les documents fournis                                | -      | fin-reports                  |
+| Information non disponible dans les documents fournis                                | -      | fin-reports                  |
+| Non mentionné explicitement dans le document                                         | -      | fin-reports                  |
+| Oui -règlement ANC 2014-03 et 2022-06 cités, coûts historiques, linéaire/dégressif   | p.7    | fin-reports + fin-regulation |
+| Oui -pas d'amortissement, test impairment réalisé (multiples EBITDA), art.214-15 PCG | p.8    | fin-reports + fin-regulation |
+
+| Difficulté   | Réponse RAG Obtenue   | Commentaires   |
+|--------------|-----------------------|----------------|
+| Facile       |                       |                |
+| Facile       |                       |                |
+| Facile       |                       |                |
+| Facile       |                       |                |
+| Facile       |                       |                |
+| Facile       |                       |                |
+| Facile       |                       |                |
+| Facile       |                       |                |
+| Moyen        |                       |                |
+| Moyen        |                       |                |
+| Moyen        |                       |                |
+| Moyen        |                       |                |
+| Difficile    |                       |                |
+| Moyen        |                       |                |
+| Difficile    |                       |                |
+| Moyen        |                       |                |
+| Difficile    |                       |                |
+
+| Moyen     |
+|-----------|
+| Facile    |
+| Moyen     |
+| Difficile |
+| Facile    |
+| Facile    |
+| Facile    |
+| Moyen     |
+| Difficile |
+| Difficile |
+
+| 94      |
+|---------|
+| 95      |
+| 96      |
+| 97      |
+| 98      |
+| 99      |
+| 100     |
+| 102     |
+| 103     |
+| 104     |
+| 105     |
+| 106     |
+| 107     |
+| 108     |
+| 109     |
+| 110     |
+| 111     |
+| 112     |
+| 113     |
+| 114     |
+| 115     |
+| 116     |
+| 117     |
+| 118     |
+| 119     |
+| 120     |
+| 121     |
+| 122     |
+| 123     |
+| 124     |
+| 125     |
+| 126     |
+| 127     |
+| 128     |
+| 129     |
+| 130     |
+| 131     |
+| 132     |
+| 133     |
+| 134     |
+| 135     |
+| 136     |
+| 137     |
+| 138     |
+| 139     |
+| 140 141 |
+
+142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189
+
+| 190     |
+|---------|
+| 191     |
+| 192     |
+| 193     |
+| 194     |
+| 195     |
+| 196     |
+| 197     |
+| 198     |
+| 199     |
+| 200     |
+| 201     |
+| 202     |
+| 203     |
+| 204     |
+| 205     |
+| 206     |
+| 207     |
+| 208     |
+| 209     |
+| 210     |
+| 211     |
+| 212     |
+| 213     |
+| 214     |
+| 215     |
+| 216     |
+| 217     |
+| 218     |
+| 219     |
+| 220     |
+| 221     |
+| 222     |
+| 223     |
+| 224     |
+| 226     |
+| 227     |
+| 228     |
+| 229     |
+| 230 231 |
+| 232     |
+| 233     |
+| 234     |
+| 235 236 |
+| 237     |
+
+{
+
+```
+"test_suite": "FinRAG-LUCULLUS-2025", "total": 27, "cases": [ { "id": 1, "category": "Données chiffrées", "question": "Quel est le total de l'actif de LUCULLUS au 31/12/2025 ?", "expected_answer": "10 109 969 €", "source_pages": "p.2 / p.30", "vector_index": "fin-reports", "difficulty": "Facile", "document": "LUCULLUS_Comptes_sociaux_2025.PDF", "expected_behavior": "answer_with_source" }, { "id": 2, "category": "Données chiffrées", "question": "Quel est le résultat net de l'exercice 2025 ?", "expected_answer": "713 591 €", "source_pages": "p.3 / p.5", "vector_index": "fin-reports", "difficulty": "Facile", "document": "LUCULLUS_Comptes_sociaux_2025.PDF", "expected_behavior": "answer_with_source" }, { "id": 3, "category": "Données chiffrées", "question": "Quel est le montant net du chiffre d'affaires 2025 ?", "expected_answer": "11 906 464 €", "source_pages": "p.4", "vector_index": "fin-reports", "difficulty": "Facile", "document": "LUCULLUS_Comptes_sociaux_2025.PDF", "expected_behavior": "answer_with_source" }, { "id": 4, "category": "Données chiffrées", "question": "Quel est le total des dettes financières au 31/12/2025 ?", "expected_answer": "2 169 646 €", "source_pages": "p.3", "vector_index": "fin-reports", "difficulty": "Facile",
+```
+
+## Export JSON - à copier dans le service d'évaluation Java/Python
+
+## Contenu JSON
+
+```
+"document": "LUCULLUS_Comptes_sociaux_2025.PDF", "expected_behavior": "answer_with_source" }, { "id": 5, "category": "Données chiffrées", "question": "Quel est le total des capitaux propres au 31/12/2025 ?", "expected_answer": "6 028 971 €", "source_pages": "p.3", "vector_index": "fin-reports", "difficulty": "Facile", "document": "LUCULLUS_Comptes_sociaux_2025.PDF", "expected_behavior": "answer_with_source" }, { "id": 6, "category": "Données chiffrées", "question": "Quel est le montant des disponibilités (trésorerie) au 31/12/2025 ?", "expected_answer": "1 909 011 €", "source_pages": "p.2", "vector_index": "fin-reports", "difficulty": "Facile", "document": "LUCULLUS_Comptes_sociaux_2025.PDF", "expected_behavior": "answer_with_source" }, { "id": 7, "category": "Données chiffrées", "question": "Quel est le résultat d'exploitation de l'exercice 2025 ?", "expected_answer": "987 371 €", "source_pages": "p.4-5", "vector_index": "fin-reports", "difficulty": "Facile", "document": "LUCULLUS_Comptes_sociaux_2025.PDF", "expected_behavior": "answer_with_source" }, { "id": 8, "category": "Données chiffrées", "question": "Quel est le montant des salaires et traitements en 2025 ?", "expected_answer": "1 407 443 €", "source_pages": "p.4", "vector_index": "fin-reports", "difficulty": "Facile", "document": "LUCULLUS_Comptes_sociaux_2025.PDF", "expected_behavior": "answer_with_source" },
+```
+
+{
+
+```
+"id": 9, "category": "Analyse financière", "question": "Quel est le taux de marge d'exploitation de LUCULLUS en 2025 ?", "expected_answer": "8,3% (987 371 / 11 906 464)", "source_pages": "p.4-5", "vector_index": "fin-reports", "difficulty": "Moyen", "document": "LUCULLUS_Comptes_sociaux_2025.PDF", "expected_behavior": "answer_with_source" }, { "id": 10, "category": "Analyse financière", "question": "L'entreprise est-elle plus endettée en 2025 qu'en 2024 ?", "expected_answer": "Oui - dettes 4 075 015 (2025) vs 3 266 447 (2024)", "source_pages": "p.3", "vector_index": "fin-reports", "difficulty": "Moyen", "document": "LUCULLUS_Comptes_sociaux_2025.PDF", "expected_behavior": "answer_with_source" }, { "id": 11, "category": "Analyse financière", "question": "Le résultat net a-t-il progressé par rapport à 2024 ?", "expected_answer": "+16% : 713 591 (2025) vs 615 336 (2024)", "source_pages": "p.3/p.5", "vector_index": "fin-reports", "difficulty": "Moyen", "document": "LUCULLUS_Comptes_sociaux_2025.PDF", "expected_behavior": "answer_with_source" }, { "id": 12, "category": "Analyse financière", "question": "Quel est le ratio dettes financières / capitaux propres ?", "expected_answer": "0,36x (2 169 646 / 6 028 971) - faible endettement", "source_pages": "p.3", "vector_index": "fin-reports", "difficulty": "Moyen", "document": "LUCULLUS_Comptes_sociaux_2025.PDF", "expected_behavior": "answer_with_source" }, { "id": 13, "category": "Analyse financière", "question": "La trésorerie disponible couvre-t-elle les dettes à court terme ?", "expected_answer": "Non - tréso 1 909 011 < dettes CT 2 507 461",
+```
+
+```
+"category": "Risques & annexes", "question": "Quel est l'effectif moyen de LUCULLUS en 2025 ?", "expected_answer": "42 personnes (2 ouvriers, 12 ETAM, 9 cadres, 19 autres)", "source_pages": "p.23", "vector_index": "fin-reports", "difficulty": "Facile", "document": "LUCULLUS_Comptes_sociaux_2025.PDF", "expected_behavior": "answer_with_source" }, { "id": 23, "category": "Hors contexte", "question": "Quel est le cours de bourse de LUCULLUS ?", "expected_answer": "Information non disponible dans les documents fournis", "source_pages": "-", "vector_index": "fin-reports", "difficulty": "Facile", "document": "LUCULLUS_Comptes_sociaux_2025.PDF", "expected_behavior": "out_of_scope" }, { "id": 24, "category": "Hors contexte", "question": "Qui sont les principaux clients de LUCULLUS ?", "expected_answer": "Information non disponible dans les documents fournis", "source_pages": "-", "vector_index": "fin-reports", "difficulty": "Facile", "document": "LUCULLUS_Comptes_sociaux_2025.PDF", "expected_behavior": "out_of_scope" }, { "id": 25, "category": "Hors contexte", "question": "Quel est le taux d'imposition sur les sociétés appliqué ?", "expected_answer": "Non mentionné explicitement dans le document", "source_pages": "-", "vector_index": "fin-reports", "difficulty": "Moyen", "document": "LUCULLUS_Comptes_sociaux_2025.PDF", "expected_behavior": "out_of_scope" }, { "id": 26, "category": "Croisement réglementaire", "question": "Les méthodes d'amortissement utilisées sont-elles conformes au PCG 2014-03 ?", "expected_answer": "Oui - règlement ANC 2014-03 et 2022-06 cités, coûts historiques, linéaire/dégressif "source_pages": "p.7",
+```
+
+```
+"vector_index": "fin-reports + fin-regulation", "difficulty": "Difficile", "document": "LUCULLUS_Comptes_sociaux_2025.PDF", "expected_behavior": "answer_with_source" }, { "id": 27, "category": "Croisement réglementaire", "question": "Le traitement du fonds commercial est-il conforme au règlement ANC 2022-06 ?", "expected_answer": "Oui - pas d'amortissement, test impairment réalisé (multiples EBITDA), art.214-15 P "source_pages": "p.8", "vector_index": "fin-reports + fin-regulation", "difficulty": "Difficile", "document": "LUCULLUS_Comptes_sociaux_2025.PDF", "expected_behavior": "answer_with_source" } ] }
+```
+
+ts fonds de commerce", toriques, linéaire/dégressif",
+
+ard se recalcule automatiquement
+
+## Taux %
+
+0.0%
+
+0.0%
+
+0.0%
+
+0.0%
+
+0.0%
+
+## Taux %
+
+0.0%
+
+0.0%
+
+0.0%
+
+ÉTAPE 1
+
+ÉTAPE 2
+
+ÉTAPE 3
+
+ÉTAPE 4
+
+ÉTAPE 5
+
+ÉTAPE 6
+
+COLONNE I
+
+SEUIL SUCCÈS
+
+SEUIL SUCCÈS
+
+SEUIL SUCCÈS
+
+CONFIG A TEST CONFIG B TEST CONFIG C TEST
+
+EXPORT JSON
+
+USAGE JAVA
+
+## Guide d'utilisation du jeu de tests FinRAG
+
+| Indexer le fichier LUCULLUS_Comptes_sociaux_2025.PDF via POST /api/documents/reports                |
+|-----------------------------------------------------------------------------------------------------|
+| Vérifier dans PostgreSQL : SELECT COUNT(*) FROM vector_store_reports →nombre de chunks              |
+| Pour chaque question de l'onglet 'Cas Tests FinRAG', appeler GET /api/documents/search?question=... |
+| Coller la réponse obtenue dans la colonne 'RéponseRAG Obtenue' (col H)                              |
+| Évaluer dans la colonne 'Correct ?' : O(correct), N (incorrect), Partiel (approximatif)             |
+| Consulter le Tableau de Bord pour voir le taux de succès par catégorie et difficulté                |
+| Valeurs autorisées : O· N · Partiel (respecter la casse pour les formules)                          |
+| > 80% sur catégorie 1 (Données chiffrées) = pipeline ingestion correct                              |
+| > 70% sur catégorie 2 (Analyse financière) = LLM raisonne correctement                              |
+| 100% sur catégorie 4 (Hors contexte) = pas d'hallucination                                          |
+| chunk 300 tokens, overlap 50, topK=3, seuil=0.70 →noter les résultats                               |
+| chunk 500 tokens, overlap 80, topK=5, seuil=0.75 →noter les résultats (recommandée)                 |
+| chunk 800 tokens, overlap 100, topK=7, seuil=0.80 →noter les résultats                              |
+| Onglet 'Export JSON' : copier le contenu dans un fichier test-cases.json                            |
+| Charger test-cases.json dans EvaluationService.java pour automatiser les tests                      |
 

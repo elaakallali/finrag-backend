@@ -71,4 +71,11 @@ public class DocumentIngestion {
 
     // Ancien chemin disque (legacy) — plus utilise pour les nouveaux uploads
     private String storedPath;
+
+    /**
+     * Discussion a laquelle appartient ce document (rapports user).
+     * null = reglementation admin (globale) ou ancien document sans conversation.
+     * Une conversation peut avoir plusieurs documents.
+     */
+    private UUID conversationId;
 }

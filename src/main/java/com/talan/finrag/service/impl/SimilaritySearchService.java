@@ -10,7 +10,8 @@ import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-
+import java.util.ArrayList;
+import java.util.UUID;
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -19,17 +20,25 @@ public class SimilaritySearchService implements ISimilaritySearchService {
     private final VectorStoreRouter vectorStoreRouter;
 
     @Override
-    public List<SearchResultDto> search(String query, int topK, DocumentType documentType, String chunkConfig) {
-        log.info("Recherche dans {} : '{}' (topK={}, chunkConfig={})",
-                documentType.getValue(), query, topK, chunkConfig);
+    public List<SearchResultDto> search(String query, int topK, DocumentType documentType, String chunkConfig,            UUID conversationId
+) {
+        log.info("Recherche dans {} : '{}' (topK={}, chunkConfig={}, conversationId={})",
+                documentType.getValue(), query, topK, chunkConfig, conversationId);
 
         SearchRequest.Builder requestBuilder = SearchRequest.builder()
                 .query(query)
                 .topK(topK);
 
+        List<String> filters = new ArrayList<>();
         if (chunkConfig != null && !chunkConfig.isBlank()) {
-            requestBuilder.filterExpression("chunkConfig == '" + chunkConfig.replace("'", "\\'") + "'");
+            filters.add("chunkConfig == '" + escape(chunkConfig) + "'");
         }
+        if (conversationId != null) {
+            filters.add("conversationId == '" + conversationId + "'");
+        }
+        if (!filters.isEmpty()) {
+            requestBuilder.filterExpression(String.join(" && ", filters));
+        }        
 
         SearchRequest request = requestBuilder.build();
 
@@ -43,5 +52,8 @@ public class SimilaritySearchService implements ISimilaritySearchService {
                         documentType.getValue()
                 ))
                 .toList();
+    }
+        private String escape(String value) {
+        return value.replace("'", "\\'");
     }
 }
