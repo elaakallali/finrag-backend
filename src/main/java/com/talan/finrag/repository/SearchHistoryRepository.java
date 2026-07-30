@@ -29,14 +29,32 @@ public class SearchHistoryRepository {
     }
 
     public void save(String question, String answer, String sourcesJson, Integer topK) {
-        jdbcTemplate.update("""
+        saveAndReturn(question, answer, sourcesJson, topK);
+    }
+
+    public SearchHistory saveAndReturn(String question, String answer, String sourcesJson, Integer topK) {
+        return jdbcTemplate.queryForObject("""
                         INSERT INTO search_history (
                             question,
                             answer,
                             sources_json,
                             top_k
                         ) VALUES (?, ?, ?, ?)
+                        RETURNING id,
+                                  question,
+                                  answer,
+                                  sources_json,
+                                  top_k,
+                                  created_at
                         """,
+                (rs, rowNum) -> new SearchHistory(
+                        rs.getLong("id"),
+                        rs.getString("question"),
+                        rs.getString("answer"),
+                        rs.getString("sources_json"),
+                        (Integer) rs.getObject("top_k"),
+                        rs.getTimestamp("created_at").toLocalDateTime()
+                ),
                 question,
                 answer,
                 sourcesJson,
@@ -63,6 +81,30 @@ public class SearchHistoryRepository {
                         (Integer) rs.getObject("top_k"),
                         rs.getTimestamp("created_at").toLocalDateTime()
                 )
+        );
+    }
+
+    public List<SearchHistory> findRecent(int limit) {
+        return jdbcTemplate.query("""
+                        SELECT id,
+                               question,
+                               answer,
+                               sources_json,
+                               top_k,
+                               created_at
+                        FROM search_history
+                        ORDER BY created_at DESC, id DESC
+                        LIMIT ?
+                        """,
+                (rs, rowNum) -> new SearchHistory(
+                        rs.getLong("id"),
+                        rs.getString("question"),
+                        rs.getString("answer"),
+                        rs.getString("sources_json"),
+                        (Integer) rs.getObject("top_k"),
+                        rs.getTimestamp("created_at").toLocalDateTime()
+                ),
+                limit
         );
     }
 

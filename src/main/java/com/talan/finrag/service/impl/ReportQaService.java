@@ -3,6 +3,8 @@ package com.talan.finrag.service.impl;
 import com.talan.finrag.dto.ReportAnswerResponseDto;
 import com.talan.finrag.dto.ReportAnswerSourceDto;
 import com.talan.finrag.dto.MultiStoreSearchResultDto;
+import com.talan.finrag.dto.SearchAnswerStreamEventDto;
+import com.talan.finrag.dto.SearchHistoryItemDto;
 import com.talan.finrag.service.IReportQaService;
 import com.talan.finrag.service.IMultiStoreSearchService;
 import lombok.extern.slf4j.Slf4j;
@@ -11,11 +13,13 @@ import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Flux;
 
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -31,7 +35,7 @@ public class ReportQaService implements IReportQaService {
     private static final int MAX_QA_SOURCES = 5;
     private static final int MIN_RETRIEVAL_TOP_K = 8;
     private static final int RETRIEVAL_MULTIPLIER = 2;
-    private static final int LLM_TIMEOUT_SECONDS = 90;
+    private static final int LLM_TIMEOUT_SECONDS = 180;
     private final IMultiStoreSearchService multiStoreSearchService;
     @Nullable
     private final ChatClient chatClient;
@@ -48,11 +52,17 @@ public class ReportQaService implements IReportQaService {
 
     @Override
     public ReportAnswerResponseDto askReport(String query, int topK) {
+        return askReport(query, topK, List.of());
+    }
+
+    @Override
+    public ReportAnswerResponseDto askReport(String query, int topK, List<SearchHistoryItemDto> conversationHistory) {
         long startedAt = System.currentTimeMillis();
-        int effectiveTopK = Math.max(1, Math.min(topK, MAX_QA_SOURCES));
+        int effectiveTopK = limitTopK(topK);
+        String retrievalQuery = buildRetrievalQuery(query, conversationHistory);
 
         List<MultiStoreSearchResultDto> rawSources = multiStoreSearchService.search(
-                query,
+                retrievalQuery,
                 Math.max(effectiveTopK * RETRIEVAL_MULTIPLIER, MIN_RETRIEVAL_TOP_K)
         );
         long retrievalDurationMs = System.currentTimeMillis() - startedAt;
@@ -67,7 +77,7 @@ public class ReportQaService implements IReportQaService {
             );
         }
 
-        String prompt = buildPrompt(query, sources);
+        String prompt = buildPrompt(query, sources, conversationHistory);
         long generationStartedAt = System.currentTimeMillis();
         String answer = generateAnswerWithFallback(query, prompt, sources);
         long generationDurationMs = System.currentTimeMillis() - generationStartedAt;
@@ -86,6 +96,97 @@ public class ReportQaService implements IReportQaService {
                         .map(this::toSourceDto)
                         .toList()
         );
+    }
+
+    @Override
+    public Flux<SearchAnswerStreamEventDto> streamAskReport(String query, int topK) {
+        return streamAskReport(query, topK, List.of());
+    }
+
+    @Override
+    public Flux<SearchAnswerStreamEventDto> streamAskReport(String query, int topK, List<SearchHistoryItemDto> conversationHistory) {
+        return Flux.create(emitter -> CompletableFuture.runAsync(() -> {
+            long startedAt = System.currentTimeMillis();
+            int effectiveTopK = limitTopK(topK);
+            String retrievalQuery = buildRetrievalQuery(query, conversationHistory);
+
+            try {
+                emitter.next(new SearchAnswerStreamEventDto(
+                        "status",
+                        "Searching indexed chunks in reports and regulations...",
+                        null,
+                        null
+                ));
+
+                List<MultiStoreSearchResultDto> rawSources = multiStoreSearchService.search(
+                        retrievalQuery,
+                        Math.max(effectiveTopK * RETRIEVAL_MULTIPLIER, MIN_RETRIEVAL_TOP_K)
+                );
+                List<MultiStoreSearchResultDto> sources = selectQaSources(rawSources, effectiveTopK);
+
+                if (sources.isEmpty()) {
+                    ReportAnswerResponseDto emptyResponse = new ReportAnswerResponseDto(
+                            "I could not find relevant indexed sources for this question.",
+                            List.of()
+                    );
+                    emitter.next(new SearchAnswerStreamEventDto("complete", null, null, emptyResponse));
+                    emitter.complete();
+                    return;
+                }
+
+                ReportAnswerResponseDto sourcesOnlyResponse = new ReportAnswerResponseDto(
+                        "",
+                        sources.stream().map(this::toSourceDto).toList()
+                );
+                emitter.next(new SearchAnswerStreamEventDto(
+                        "sources",
+                        "Retrieved supporting sources. Generating the answer...",
+                        null,
+                        sourcesOnlyResponse
+                ));
+
+                String prompt = buildPrompt(query, sources, conversationHistory);
+                String answer = sanitizeAnswer(generateAnswerWithFallback(query, prompt, sources));
+
+                emitter.next(new SearchAnswerStreamEventDto(
+                        "status",
+                        "Streaming the generated answer...",
+                        null,
+                        null
+                ));
+
+                for (String chunk : splitAnswerIntoChunks(answer)) {
+                    emitter.next(new SearchAnswerStreamEventDto("answer_chunk", null, chunk, null));
+                }
+
+                ReportAnswerResponseDto finalResponse = new ReportAnswerResponseDto(
+                        answer,
+                        sources.stream().map(this::toSourceDto).toList()
+                );
+
+                log.info(
+                        "Report QA SSE completed in {} ms (sources={})",
+                        System.currentTimeMillis() - startedAt,
+                        sources.size()
+                );
+                emitter.next(new SearchAnswerStreamEventDto("complete", null, null, finalResponse));
+                emitter.complete();
+            }
+            catch (Exception exception) {
+                log.warn("Report QA SSE failed for query '{}'", query, exception);
+                emitter.next(new SearchAnswerStreamEventDto(
+                        "error",
+                        "The streamed answer failed. Falling back to the standard response is recommended.",
+                        null,
+                        null
+                ));
+                emitter.complete();
+            }
+        }));
+    }
+
+    private int limitTopK(int topK) {
+        return Math.max(1, Math.min(topK, MAX_QA_SOURCES));
     }
 
     private String generateAnswerWithFallback(String query, String prompt, List<MultiStoreSearchResultDto> sources) {
@@ -138,7 +239,11 @@ public class ReportQaService implements IReportQaService {
                 + "The most relevant retrieved passage is: " + fullPassage;
     }
 
-    private String buildPrompt(String query, List<MultiStoreSearchResultDto> sources) {
+    private String buildPrompt(
+            String query,
+            List<MultiStoreSearchResultDto> sources,
+            List<SearchHistoryItemDto> conversationHistory
+    ) {
         StringBuilder context = new StringBuilder();
 
         for (int i = 0; i < sources.size(); i++) {
@@ -153,8 +258,11 @@ public class ReportQaService implements IReportQaService {
                     .append("Content:\n").append(shortenPromptContent(source.content())).append("\n\n");
         }
 
+        String conversationContext = buildConversationContext(conversationHistory);
+
         return """
                 You are a financial and regulatory RAG assistant.
+                You are answering inside an ongoing conversation thread.
                 Answer the user's question only from the provided context.
                 The context can come from fin-reports and fin-regulation.
                 If the context is not enough, say that the answer is not available in the indexed documents.
@@ -163,13 +271,65 @@ public class ReportQaService implements IReportQaService {
                 Do not quote irrelevant passages.
                 If the question asks for an amount, return the amount when present.
                 If the context states that something is not recognized or not booked, say that clearly.
+                Use the recent conversation only to understand follow-up references such as "that", "it", or comparisons.
+                Do not invent facts that are not present in the retrieved context.
+
+                Recent conversation:
+                %s
 
                 User question:
                 %s
 
                 Context:
                 %s
-                """.formatted(query, context);
+                """.formatted(conversationContext, query, context);
+    }
+
+    private String buildConversationContext(List<SearchHistoryItemDto> conversationHistory) {
+        if (conversationHistory == null || conversationHistory.isEmpty()) {
+            return "No previous conversation.";
+        }
+
+        List<SearchHistoryItemDto> chronological = conversationHistory.stream()
+                .sorted(Comparator.comparing(SearchHistoryItemDto::createdAt))
+                .toList();
+
+        return chronological.stream()
+                .map(item -> "User: " + sanitizeConversationLine(item.question()) + "\n"
+                        + "Assistant: " + sanitizeConversationLine(item.answer()))
+                .collect(Collectors.joining("\n\n"));
+    }
+
+    private String buildRetrievalQuery(String query, List<SearchHistoryItemDto> conversationHistory) {
+        if (query == null || query.isBlank()) {
+            return "";
+        }
+
+        if (conversationHistory == null || conversationHistory.isEmpty()) {
+            return query;
+        }
+
+        String trimmed = query.trim();
+        long termCount = trimmed.split("\\s+").length;
+        boolean shortFollowUp = trimmed.length() <= 60 || termCount <= 8;
+        if (!shortFollowUp) {
+            return trimmed;
+        }
+
+        SearchHistoryItemDto latestTurn = conversationHistory.stream()
+                .sorted(Comparator.comparing(SearchHistoryItemDto::createdAt).reversed())
+                .findFirst()
+                .orElse(null);
+
+        if (latestTurn == null) {
+            return trimmed;
+        }
+
+        return latestTurn.question() + " " + trimmed;
+    }
+
+    private String sanitizeConversationLine(String value) {
+        return normalizeWhitespace(value);
     }
 
     private List<MultiStoreSearchResultDto> selectQaSources(List<MultiStoreSearchResultDto> rawSources, int topK) {
@@ -242,6 +402,21 @@ public class ReportQaService implements IReportQaService {
             return "No answer was generated.";
         }
         return answer.trim();
+    }
+
+    private List<String> splitAnswerIntoChunks(String answer) {
+        if (answer == null || answer.isBlank()) {
+            return List.of("No answer was generated.");
+        }
+
+        int chunkSize = 120;
+        LinkedHashMap<Integer, String> chunks = new LinkedHashMap<>();
+        for (int index = 0; index < answer.length(); index += chunkSize) {
+            int end = Math.min(answer.length(), index + chunkSize);
+            chunks.put(index, answer.substring(index, end));
+        }
+
+        return List.copyOf(chunks.values());
     }
 
     private String readString(Map<String, Object> metadata, String key) {

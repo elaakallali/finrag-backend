@@ -11,6 +11,8 @@ import com.talan.finrag.service.ISearchHistoryService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Sinks;
 
 import java.util.List;
 
@@ -24,16 +26,19 @@ public class SearchHistoryService implements ISearchHistoryService {
 
     private final SearchHistoryRepository searchHistoryRepository;
     private final ObjectMapper objectMapper;
+    private final Sinks.Many<SearchHistoryItemDto> historySink = Sinks.many().multicast().directBestEffort();
 
     @Override
     public void save(String question, ReportAnswerResponseDto response, Integer topK) {
         try {
-            searchHistoryRepository.save(
+            SearchHistory savedHistory = searchHistoryRepository.saveAndReturn(
                     question,
                     response.answer(),
                     objectMapper.writeValueAsString(response.sources()),
                     topK
             );
+            SearchHistoryItemDto historyItem = toDto(savedHistory);
+            historySink.tryEmitNext(historyItem);
         }
         catch (Exception exception) {
             log.warn("Unable to persist search history for question '{}'", question, exception);
@@ -45,6 +50,18 @@ public class SearchHistoryService implements ISearchHistoryService {
         return searchHistoryRepository.findAll().stream()
                 .map(this::toDto)
                 .toList();
+    }
+
+    @Override
+    public List<SearchHistoryItemDto> getRecentHistory(int limit) {
+        return searchHistoryRepository.findRecent(limit).stream()
+                .map(this::toDto)
+                .toList();
+    }
+
+    @Override
+    public Flux<SearchHistoryItemDto> streamHistory() {
+        return historySink.asFlux();
     }
 
     @Override
