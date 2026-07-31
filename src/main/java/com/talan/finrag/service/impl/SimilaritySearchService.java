@@ -10,6 +10,8 @@ import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -20,14 +22,25 @@ public class SimilaritySearchService implements ISimilaritySearchService {
 
     @Override
     public List<SearchResultDto> search(String query, int topK, DocumentType documentType, String benchmarkRunId) {
+        return search(query, topK, documentType, benchmarkRunId, Map.of());
+    }
+
+    public List<SearchResultDto> search(
+            String query,
+            int topK,
+            DocumentType documentType,
+            String benchmarkRunId,
+            Map<String, String> metadataFilters
+    ) {
         log.info("Recherche dans {} : '{}' (topK={})", documentType.getValue(), query, topK);
 
         SearchRequest.Builder requestBuilder = SearchRequest.builder()
                 .query(query)
                 .topK(topK);
 
-        if (benchmarkRunId != null && !benchmarkRunId.isBlank()) {
-            requestBuilder.filterExpression("benchmarkRunId == '" + benchmarkRunId.replace("'", "\\'") + "'");
+        String filterExpression = buildFilterExpression(benchmarkRunId, metadataFilters);
+        if (filterExpression != null) {
+            requestBuilder.filterExpression(filterExpression);
         }
 
         SearchRequest request = requestBuilder.build();
@@ -41,5 +54,35 @@ public class SimilaritySearchService implements ISimilaritySearchService {
                         document.getScore()
                 ))
                 .toList();
+    }
+
+    private String buildFilterExpression(String benchmarkRunId, Map<String, String> metadataFilters) {
+        List<String> conditions = new java.util.ArrayList<>();
+
+        if (benchmarkRunId != null && !benchmarkRunId.isBlank()) {
+            conditions.add("benchmarkRunId == '" + escapeFilterValue(benchmarkRunId) + "'");
+        }
+
+        if (metadataFilters != null && !metadataFilters.isEmpty()) {
+            String metadataCondition = metadataFilters.entrySet().stream()
+                    .filter(entry -> entry.getKey() != null && !entry.getKey().isBlank())
+                    .filter(entry -> entry.getValue() != null && !entry.getValue().isBlank())
+                    .map(entry -> entry.getKey() + " == '" + escapeFilterValue(entry.getValue()) + "'")
+                    .collect(Collectors.joining(" && "));
+
+            if (!metadataCondition.isBlank()) {
+                conditions.add(metadataCondition);
+            }
+        }
+
+        if (conditions.isEmpty()) {
+            return null;
+        }
+
+        return String.join(" && ", conditions);
+    }
+
+    private String escapeFilterValue(String value) {
+        return value.replace("'", "\\'");
     }
 }

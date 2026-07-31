@@ -6,6 +6,8 @@ public record ChatConversationDto(
         Long id,
         String title,
         String lastMessagePreview,
+        String reportIngestionKey,
+        String reportDocumentName,
         LocalDateTime createdAt,
         LocalDateTime updatedAt
 ) {

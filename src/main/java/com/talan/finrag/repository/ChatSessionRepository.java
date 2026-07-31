@@ -21,10 +21,15 @@ public class ChatSessionRepository {
                 CREATE TABLE IF NOT EXISTS chat_conversation (
                     id BIGSERIAL PRIMARY KEY,
                     title TEXT NOT NULL,
+                    report_ingestion_key VARCHAR(128),
+                    report_document_name TEXT,
                     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
                     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
                 )
                 """);
+
+        jdbcTemplate.execute("ALTER TABLE chat_conversation ADD COLUMN IF NOT EXISTS report_ingestion_key VARCHAR(128)");
+        jdbcTemplate.execute("ALTER TABLE chat_conversation ADD COLUMN IF NOT EXISTS report_document_name TEXT");
 
         jdbcTemplate.execute("""
                 CREATE TABLE IF NOT EXISTS chat_message (
@@ -46,6 +51,8 @@ public class ChatSessionRepository {
                         RETURNING id,
                                   title,
                                   NULL AS last_message_preview,
+                                  report_ingestion_key,
+                                  report_document_name,
                                   created_at,
                                   updated_at
                         """,
@@ -53,6 +60,8 @@ public class ChatSessionRepository {
                         rs.getLong("id"),
                         rs.getString("title"),
                         rs.getString("last_message_preview"),
+                        rs.getString("report_ingestion_key"),
+                        rs.getString("report_document_name"),
                         rs.getTimestamp("created_at").toLocalDateTime(),
                         rs.getTimestamp("updated_at").toLocalDateTime()
                 ),
@@ -71,6 +80,8 @@ public class ChatSessionRepository {
                                    ORDER BY m.created_at DESC, m.id DESC
                                    LIMIT 1
                                ) AS last_message_preview,
+                               c.report_ingestion_key,
+                               c.report_document_name,
                                c.created_at,
                                c.updated_at
                         FROM chat_conversation c
@@ -80,10 +91,45 @@ public class ChatSessionRepository {
                         rs.getLong("id"),
                         rs.getString("title"),
                         rs.getString("last_message_preview"),
+                        rs.getString("report_ingestion_key"),
+                        rs.getString("report_document_name"),
                         rs.getTimestamp("created_at").toLocalDateTime(),
                         rs.getTimestamp("updated_at").toLocalDateTime()
                 )
         );
+    }
+
+    public ChatConversation findConversationById(Long conversationId) {
+        List<ChatConversation> conversations = jdbcTemplate.query("""
+                        SELECT c.id,
+                               c.title,
+                               (
+                                   SELECT m.content
+                                   FROM chat_message m
+                                   WHERE m.conversation_id = c.id
+                                   ORDER BY m.created_at DESC, m.id DESC
+                                   LIMIT 1
+                               ) AS last_message_preview,
+                               c.report_ingestion_key,
+                               c.report_document_name,
+                               c.created_at,
+                               c.updated_at
+                        FROM chat_conversation c
+                        WHERE c.id = ?
+                        """,
+                (rs, rowNum) -> new ChatConversation(
+                        rs.getLong("id"),
+                        rs.getString("title"),
+                        rs.getString("last_message_preview"),
+                        rs.getString("report_ingestion_key"),
+                        rs.getString("report_document_name"),
+                        rs.getTimestamp("created_at").toLocalDateTime(),
+                        rs.getTimestamp("updated_at").toLocalDateTime()
+                ),
+                conversationId
+        );
+
+        return conversations.isEmpty() ? null : conversations.get(0);
     }
 
     public boolean conversationExists(Long conversationId) {
@@ -105,6 +151,26 @@ public class ChatSessionRepository {
                 title,
                 conversationId
         );
+    }
+
+    public ChatConversation updateConversationReport(
+            Long conversationId,
+            String reportIngestionKey,
+            String reportDocumentName
+    ) {
+        jdbcTemplate.update("""
+                        UPDATE chat_conversation
+                        SET report_ingestion_key = ?,
+                            report_document_name = ?,
+                            updated_at = CURRENT_TIMESTAMP
+                        WHERE id = ?
+                        """,
+                reportIngestionKey,
+                reportDocumentName,
+                conversationId
+        );
+
+        return findConversationById(conversationId);
     }
 
     public ChatMessage createMessage(

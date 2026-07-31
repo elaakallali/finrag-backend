@@ -19,6 +19,7 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
@@ -31,11 +32,17 @@ import java.util.concurrent.TimeoutException;
 @Service
 public class ReportQaService implements IReportQaService {
 
-    private static final int PROMPT_CONTENT_LIMIT = 500;
-    private static final int MAX_QA_SOURCES = 5;
+    private static final int PROMPT_CONTENT_LIMIT = 2000;
+    private static final int MAX_QA_SOURCES = 3;
     private static final int MIN_RETRIEVAL_TOP_K = 8;
     private static final int RETRIEVAL_MULTIPLIER = 2;
     private static final int LLM_TIMEOUT_SECONDS = 180;
+    private static final Set<String> FOLLOW_UP_MARKERS = Set.of(
+            "again", "also", "and", "autre", "autres", "ce", "cela", "celle", "celui", "ces", "cette",
+            "compare", "compared", "comparez", "compares", "detail", "details", "different", "elle", "en",
+            "explain", "explique", "follow", "follow-up", "it", "its", "leur", "leurs", "les", "lui", "meme",
+            "more", "other", "pourquoi", "same", "that", "them", "this", "those", "what about", "which one"
+    );
     private final IMultiStoreSearchService multiStoreSearchService;
     @Nullable
     private final ChatClient chatClient;
@@ -52,18 +59,29 @@ public class ReportQaService implements IReportQaService {
 
     @Override
     public ReportAnswerResponseDto askReport(String query, int topK) {
-        return askReport(query, topK, List.of());
+        return askReport(query, topK, List.of(), null);
     }
 
     @Override
     public ReportAnswerResponseDto askReport(String query, int topK, List<SearchHistoryItemDto> conversationHistory) {
+        return askReport(query, topK, conversationHistory, null);
+    }
+
+    @Override
+    public ReportAnswerResponseDto askReport(
+            String query,
+            int topK,
+            List<SearchHistoryItemDto> conversationHistory,
+            String reportIngestionKey
+    ) {
         long startedAt = System.currentTimeMillis();
         int effectiveTopK = limitTopK(topK);
         String retrievalQuery = buildRetrievalQuery(query, conversationHistory);
 
         List<MultiStoreSearchResultDto> rawSources = multiStoreSearchService.search(
                 retrievalQuery,
-                Math.max(effectiveTopK * RETRIEVAL_MULTIPLIER, MIN_RETRIEVAL_TOP_K)
+                Math.max(effectiveTopK * RETRIEVAL_MULTIPLIER, MIN_RETRIEVAL_TOP_K),
+                reportIngestionKey
         );
         long retrievalDurationMs = System.currentTimeMillis() - startedAt;
 
@@ -100,11 +118,21 @@ public class ReportQaService implements IReportQaService {
 
     @Override
     public Flux<SearchAnswerStreamEventDto> streamAskReport(String query, int topK) {
-        return streamAskReport(query, topK, List.of());
+        return streamAskReport(query, topK, List.of(), null);
     }
 
     @Override
     public Flux<SearchAnswerStreamEventDto> streamAskReport(String query, int topK, List<SearchHistoryItemDto> conversationHistory) {
+        return streamAskReport(query, topK, conversationHistory, null);
+    }
+
+    @Override
+    public Flux<SearchAnswerStreamEventDto> streamAskReport(
+            String query,
+            int topK,
+            List<SearchHistoryItemDto> conversationHistory,
+            String reportIngestionKey
+    ) {
         return Flux.create(emitter -> CompletableFuture.runAsync(() -> {
             long startedAt = System.currentTimeMillis();
             int effectiveTopK = limitTopK(topK);
@@ -120,7 +148,8 @@ public class ReportQaService implements IReportQaService {
 
                 List<MultiStoreSearchResultDto> rawSources = multiStoreSearchService.search(
                         retrievalQuery,
-                        Math.max(effectiveTopK * RETRIEVAL_MULTIPLIER, MIN_RETRIEVAL_TOP_K)
+                        Math.max(effectiveTopK * RETRIEVAL_MULTIPLIER, MIN_RETRIEVAL_TOP_K),
+                        reportIngestionKey
                 );
                 List<MultiStoreSearchResultDto> sources = selectQaSources(rawSources, effectiveTopK);
 
@@ -258,36 +287,50 @@ public class ReportQaService implements IReportQaService {
                     .append("Content:\n").append(shortenPromptContent(source.content())).append("\n\n");
         }
 
-        String conversationContext = buildConversationContext(conversationHistory);
+        String conversationContext = buildConversationContext(query, conversationHistory);
 
         return """
-                You are a financial and regulatory RAG assistant.
-                You are answering inside an ongoing conversation thread.
-                Answer the user's question only from the provided context.
-                The context can come from fin-reports and fin-regulation.
-                If the context is not enough, say that the answer is not available in the indexed documents.
-                Keep the answer concise, factual, and under 3 short sentences.
-                Answer in the same language as the user's question.
-                Do not quote irrelevant passages.
-                If the question asks for an amount, return the amount when present.
-                If the context states that something is not recognized or not booked, say that clearly.
-                Use the recent conversation only to understand follow-up references such as "that", "it", or comparisons.
-                Do not invent facts that are not present in the retrieved context.
+                You are a financial and regulatory assistant specialized in answering questions from retrieved report chunks.
+
+                Answer only from the provided context.
+
+                Rules:
+                1. If the answer is present in the context, answer directly.
+                2. For amount questions, extract the exact amount as written.
+                3. For table content, match the row label with the correct year column before answering.
+                4. If several sources are provided, compare them and prefer the one that explicitly contains the answer.
+                5. Do not say the answer is unavailable if a matching row label and value are clearly present.
+                6. Do not describe your reasoning steps.
+                7. Do not say "I will analyze" or "the answer seems to be".
+                8. If the answer is truly missing, say exactly: "The answer is not available in the indexed documents."
+                9. If the question asks for a value for 2025, return only the value for 2025.
+                10. Do not return multiple amounts unless the question explicitly asks for multiple values.
+                11. Ignore unrelated totals or values from other rows.
+
+                Output style:
+                - Give a short final answer in the same language as the question.
+                - If an amount is found, include it in the first sentence.
+                - For a single-value question, return one value only.
+                - Do not append raw table rows after the answer.
 
                 Recent conversation:
                 %s
 
-                User question:
+                Question:
                 %s
 
-                Context:
+                Retrieved context:
                 %s
                 """.formatted(conversationContext, query, context);
     }
 
-    private String buildConversationContext(List<SearchHistoryItemDto> conversationHistory) {
+    private String buildConversationContext(String query, List<SearchHistoryItemDto> conversationHistory) {
         if (conversationHistory == null || conversationHistory.isEmpty()) {
             return "No previous conversation.";
+        }
+
+        if (!shouldReuseConversationContext(query, conversationHistory)) {
+            return "No previous conversation needed for this standalone question.";
         }
 
         List<SearchHistoryItemDto> chronological = conversationHistory.stream()
@@ -310,9 +353,7 @@ public class ReportQaService implements IReportQaService {
         }
 
         String trimmed = query.trim();
-        long termCount = trimmed.split("\\s+").length;
-        boolean shortFollowUp = trimmed.length() <= 60 || termCount <= 8;
-        if (!shortFollowUp) {
+        if (!shouldReuseConversationContext(trimmed, conversationHistory)) {
             return trimmed;
         }
 
@@ -326,6 +367,44 @@ public class ReportQaService implements IReportQaService {
         }
 
         return latestTurn.question() + " " + trimmed;
+    }
+
+    private boolean shouldReuseConversationContext(String query, List<SearchHistoryItemDto> conversationHistory) {
+        if (query == null || query.isBlank() || conversationHistory == null || conversationHistory.isEmpty()) {
+            return false;
+        }
+
+        String normalized = normalizeForIntent(query);
+        if (normalized.isBlank()) {
+            return false;
+        }
+
+        if (normalized.contains("?")) {
+            normalized = normalized.replace("?", " ").trim();
+        }
+
+        String normalizedQuery = normalized;
+        if (FOLLOW_UP_MARKERS.stream().anyMatch(marker -> normalizedQuery.contains(marker))) {
+            return true;
+        }
+
+        List<String> tokens = List.of(normalizedQuery.split("\\s+"));
+        if (tokens.size() <= 3) {
+            return true;
+        }
+
+        String firstToken = tokens.get(0);
+        return Set.of("and", "et", "mais", "then", "puis", "ensuite").contains(firstToken);
+    }
+
+    private String normalizeForIntent(String value) {
+        return value == null
+                ? ""
+                : value.toLowerCase()
+                .replace("\r", " ")
+                .replace("\n", " ")
+                .replaceAll("\\s+", " ")
+                .trim();
     }
 
     private String sanitizeConversationLine(String value) {

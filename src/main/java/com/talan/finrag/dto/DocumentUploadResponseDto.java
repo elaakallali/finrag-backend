@@ -7,6 +7,7 @@ import java.util.List;
 public record DocumentUploadResponseDto(
         String status,
         String document,
+        String ingestionKey,
         int totalChunks,
         List<Chunk> chunks
 ) {}

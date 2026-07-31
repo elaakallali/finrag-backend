@@ -5,6 +5,7 @@ import com.talan.finrag.dto.ChatMessageDto;
 import com.talan.finrag.dto.ReportAnswerResponseDto;
 import com.talan.finrag.dto.SearchAnswerStreamEventDto;
 import com.talan.finrag.service.IChatSessionService;
+import com.talan.finrag.service.IDocumentService;
 import com.talan.finrag.service.IReportQaService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 import reactor.core.publisher.Flux;
 
 import java.util.List;
@@ -28,6 +30,11 @@ public class ChatController {
 
     private final IChatSessionService chatSessionService;
     private final IReportQaService reportQaService;
+    private final IDocumentService documentService;
+
+    private static final String CHAT_REPORT_STRATEGY = "table-aware";
+    private static final int CHAT_REPORT_MAX_TOKENS = 800;
+    private static final int CHAT_REPORT_OVERLAP_TOKENS = 100;
 
     @PostMapping("/conversations")
     public ResponseEntity<ChatConversationDto> createConversation(
@@ -52,15 +59,40 @@ public class ChatController {
         return ResponseEntity.noContent().build();
     }
 
+    @PostMapping(value = "/conversations/{conversationId}/report", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<ChatConversationDto> uploadConversationReport(
+            @PathVariable Long conversationId,
+            @RequestParam("file") MultipartFile file
+    ) throws Exception {
+        var ingestionResult = documentService.ingestReportDynamic(
+                file,
+                CHAT_REPORT_STRATEGY,
+                CHAT_REPORT_MAX_TOKENS,
+                CHAT_REPORT_OVERLAP_TOKENS
+        );
+
+        return ResponseEntity.ok(chatSessionService.attachReport(
+                conversationId,
+                ingestionResult.ingestionKey(),
+                ingestionResult.document()
+        ));
+    }
+
     @GetMapping("/conversations/{conversationId}/ask")
     public ResponseEntity<ReportAnswerResponseDto> askConversation(
             @PathVariable Long conversationId,
             @RequestParam String query,
             @RequestParam(defaultValue = "5") int topK
     ) {
+        ChatConversationDto conversation = chatSessionService.getConversation(conversationId);
         var conversationHistory = chatSessionService.getRecentExchanges(conversationId, 6);
         chatSessionService.appendUserMessage(conversationId, query, topK);
-        ReportAnswerResponseDto response = reportQaService.askReport(query, topK, conversationHistory);
+        ReportAnswerResponseDto response = reportQaService.askReport(
+                query,
+                topK,
+                conversationHistory,
+                conversation.reportIngestionKey()
+        );
         chatSessionService.appendAssistantMessage(conversationId, response, topK);
         chatSessionService.updateConversationTitleFromQuestion(conversationId, query);
         return ResponseEntity.ok(response);
@@ -72,10 +104,11 @@ public class ChatController {
             @RequestParam String query,
             @RequestParam(defaultValue = "5") int topK
     ) {
+        ChatConversationDto conversation = chatSessionService.getConversation(conversationId);
         var conversationHistory = chatSessionService.getRecentExchanges(conversationId, 6);
         chatSessionService.appendUserMessage(conversationId, query, topK);
 
-        return reportQaService.streamAskReport(query, topK, conversationHistory)
+        return reportQaService.streamAskReport(query, topK, conversationHistory, conversation.reportIngestionKey())
                 .doOnNext(event -> {
                     if ("complete".equals(event.type()) && event.response() != null) {
                         chatSessionService.appendAssistantMessage(conversationId, event.response(), topK);

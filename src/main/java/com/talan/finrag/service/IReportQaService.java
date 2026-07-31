@@ -13,7 +13,21 @@ public interface IReportQaService {
 
     ReportAnswerResponseDto askReport(String query, int topK, List<SearchHistoryItemDto> conversationHistory);
 
+    ReportAnswerResponseDto askReport(
+            String query,
+            int topK,
+            List<SearchHistoryItemDto> conversationHistory,
+            String reportIngestionKey
+    );
+
     Flux<SearchAnswerStreamEventDto> streamAskReport(String query, int topK);
 
     Flux<SearchAnswerStreamEventDto> streamAskReport(String query, int topK, List<SearchHistoryItemDto> conversationHistory);
+
+    Flux<SearchAnswerStreamEventDto> streamAskReport(
+            String query,
+            int topK,
+            List<SearchHistoryItemDto> conversationHistory,
+            String reportIngestionKey
+    );
 }

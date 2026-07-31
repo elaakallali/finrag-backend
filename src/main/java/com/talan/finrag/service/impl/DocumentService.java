@@ -92,6 +92,7 @@ public class DocumentService implements IDocumentService {
         return new DocumentUploadResponseDto(
                 "OK",
                 document,
+                ingestionKey,
                 stored.size(),
                 stored
         );
@@ -129,6 +130,7 @@ public class DocumentService implements IDocumentService {
         return new DocumentUploadResponseDto(
                 "OK",
                 document,
+                ingestionKey,
                 stored.size(),
                 stored
         );

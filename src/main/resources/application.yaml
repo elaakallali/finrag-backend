@@ -32,7 +32,7 @@ spring:
       base-url: http://localhost:11434
       chat:
         options:
-          model: ${FINRAG_OLLAMA_CHAT_MODEL:llama3.2}
+          model: llama3.2:latest
       embedding:
         options:
           model: nomic-embed-text

@@ -40,6 +40,12 @@ public class ChatSessionService implements IChatSessionService {
     }
 
     @Override
+    public ChatConversationDto getConversation(Long conversationId) {
+        ensureConversationExists(conversationId);
+        return toConversationDto(chatSessionRepository.findConversationById(conversationId));
+    }
+
+    @Override
     public List<ChatConversationDto> getConversations() {
         return chatSessionRepository.findAllConversations().stream()
                 .map(this::toConversationDto)
@@ -119,10 +125,7 @@ public class ChatSessionService implements IChatSessionService {
     public void updateConversationTitleFromQuestion(Long conversationId, String question) {
         ensureConversationExists(conversationId);
 
-        ChatConversationDto conversation = getConversations().stream()
-                .filter(item -> item.id().equals(conversationId))
-                .findFirst()
-                .orElse(null);
+        ChatConversationDto conversation = getConversation(conversationId);
 
         if (conversation == null) {
             return;
@@ -148,6 +151,17 @@ public class ChatSessionService implements IChatSessionService {
     }
 
     @Override
+    public ChatConversationDto attachReport(Long conversationId, String reportIngestionKey, String reportDocumentName) {
+        ensureConversationExists(conversationId);
+        ChatConversation conversation = chatSessionRepository.updateConversationReport(
+                conversationId,
+                reportIngestionKey,
+                reportDocumentName
+        );
+        return toConversationDto(conversation);
+    }
+
+    @Override
     public void deleteConversation(Long conversationId) {
         ensureConversationExists(conversationId);
         chatSessionRepository.deleteConversation(conversationId);
@@ -164,6 +178,8 @@ public class ChatSessionService implements IChatSessionService {
                 conversation.id(),
                 conversation.title(),
                 conversation.lastMessagePreview(),
+                conversation.reportIngestionKey(),
+                conversation.reportDocumentName(),
                 conversation.createdAt(),
                 conversation.updatedAt()
         );

@@ -71,12 +71,17 @@ public class MultiStoreSearchService implements IMultiStoreSearchService {
 
     @Override
     public List<MultiStoreSearchResultDto> search(String query, int topK) {
+        return search(query, topK, null);
+    }
+
+    @Override
+    public List<MultiStoreSearchResultDto> search(String query, int topK, String reportIngestionKey) {
         int effectiveTopK = Math.max(1, topK);
         int retrievalTopK = Math.max(effectiveTopK * RETRIEVAL_MULTIPLIER, MIN_RETRIEVAL_TOP_K);
         log.info("Multi-store search for '{}' (topK={})", query, effectiveTopK);
 
         CompletableFuture<List<SearchResultDto>> reportFuture = CompletableFuture.supplyAsync(
-                () -> similaritySearchService.search(query, retrievalTopK, DocumentType.REPORT, null)
+                () -> searchReports(query, retrievalTopK, reportIngestionKey)
         );
         CompletableFuture<List<SearchResultDto>> regulationFuture = CompletableFuture.supplyAsync(
                 () -> similaritySearchService.search(query, retrievalTopK, DocumentType.REGULATION, null)
@@ -104,6 +109,20 @@ public class MultiStoreSearchService implements IMultiStoreSearchService {
         catch (ExecutionException exception) {
             throw new IllegalStateException("Multi-store search failed", exception.getCause());
         }
+    }
+
+    private List<SearchResultDto> searchReports(String query, int retrievalTopK, String reportIngestionKey) {
+        if (reportIngestionKey == null || reportIngestionKey.isBlank()) {
+            return similaritySearchService.search(query, retrievalTopK, DocumentType.REPORT, null);
+        }
+
+        return similaritySearchService.search(
+                query,
+                retrievalTopK,
+                DocumentType.REPORT,
+                null,
+                Map.of("ingestionKey", reportIngestionKey)
+        );
     }
 
     private MultiStoreSearchResultDto toMultiStoreResult(SearchResultDto result, DocumentType documentType) {

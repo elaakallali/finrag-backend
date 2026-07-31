@@ -11,6 +11,8 @@ public interface IChatSessionService {
 
     ChatConversationDto createConversation(String title);
 
+    ChatConversationDto getConversation(Long conversationId);
+
     List<ChatConversationDto> getConversations();
 
     List<ChatMessageDto> getMessages(Long conversationId);
@@ -22,6 +24,8 @@ public interface IChatSessionService {
     List<SearchHistoryItemDto> getRecentExchanges(Long conversationId, int limit);
 
     void updateConversationTitleFromQuestion(Long conversationId, String question);
+
+    ChatConversationDto attachReport(Long conversationId, String reportIngestionKey, String reportDocumentName);
 
     void deleteConversation(Long conversationId);
 }
