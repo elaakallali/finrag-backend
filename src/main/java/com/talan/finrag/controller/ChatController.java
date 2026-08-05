@@ -7,19 +7,23 @@ import com.talan.finrag.dto.SearchAnswerStreamEventDto;
 import com.talan.finrag.service.IChatSessionService;
 import com.talan.finrag.service.IDocumentService;
 import com.talan.finrag.service.IReportQaService;
+import com.talan.finrag.util.InMemoryMultipartFile;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.codec.ServerSentEvent;
+import org.springframework.http.codec.multipart.FilePart;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.multipart.MultipartFile;
 import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+import reactor.core.scheduler.Schedulers;
 
 import java.util.List;
 
@@ -60,22 +64,26 @@ public class ChatController {
     }
 
     @PostMapping(value = "/conversations/{conversationId}/report", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<ChatConversationDto> uploadConversationReport(
+    public Mono<ResponseEntity<ChatConversationDto>> uploadConversationReport(
             @PathVariable Long conversationId,
-            @RequestParam("file") MultipartFile file
-    ) throws Exception {
-        var ingestionResult = documentService.ingestReportDynamic(
-                file,
-                CHAT_REPORT_STRATEGY,
-                CHAT_REPORT_MAX_TOKENS,
-                CHAT_REPORT_OVERLAP_TOKENS
-        );
+            @RequestPart("file") FilePart file
+    ) {
+        return InMemoryMultipartFile.fromFilePart(file)
+                .flatMap(multipartFile -> Mono.fromCallable(() -> {
+                    var ingestionResult = documentService.ingestReportDynamic(
+                            multipartFile,
+                            CHAT_REPORT_STRATEGY,
+                            CHAT_REPORT_MAX_TOKENS,
+                            CHAT_REPORT_OVERLAP_TOKENS
+                    );
 
-        return ResponseEntity.ok(chatSessionService.attachReport(
-                conversationId,
-                ingestionResult.ingestionKey(),
-                ingestionResult.document()
-        ));
+                    return ResponseEntity.ok(chatSessionService.attachReport(
+                            conversationId,
+                            ingestionResult.ingestionKey(),
+                            ingestionResult.document()
+                    ));
+                }))
+                .subscribeOn(Schedulers.boundedElastic());
     }
 
     @GetMapping("/conversations/{conversationId}/ask")
