@@ -75,7 +75,9 @@ public class DocumentIngestion {
     /**
      * Discussion a laquelle appartient ce document (rapports user).
      * null = reglementation admin (globale) ou ancien document sans conversation.
-     * Une conversation peut avoir plusieurs documents.
+     * Vraie jointure JPA : FK conversation_id → conversation.id
      */
-    private UUID conversationId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "conversation_id")
+    private Conversation conversation;
 }

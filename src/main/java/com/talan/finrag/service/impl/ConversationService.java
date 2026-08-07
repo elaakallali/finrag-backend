@@ -50,6 +50,7 @@ public class ConversationService implements IConversationService {
 
     @Override
     public Flux<ConversationDto> list() {
+        // Liste reactive pour le front : chaque DTO contient le title actuel (defaut ou Ollama)
         return Mono.fromCallable(this::listBlocking)
                 .subscribeOn(Schedulers.boundedElastic())
                 .flatMapMany(Flux::fromIterable);
@@ -85,8 +86,10 @@ public class ConversationService implements IConversationService {
                                 fullAnswer.append(event.text());
                             }
                         })
+                        // Apres le stream RAG : sauver la reponse, generer le titre, puis envoyer "done"
                         .concatWith(Mono.fromCallable(() -> {
                                     saveAssistantMessage(conversation, fullAnswer.toString());
+                                    // Titre Ollama UNIQUEMENT si encore "Nouvelle discussion"
                                     maybeUpdateTitleWithLlm(conversation, trimmedQuestion);
                                     return ChatStreamEvent.done();
                                 })
@@ -124,13 +127,20 @@ public class ConversationService implements IConversationService {
         );
     }
 
-    /** Si le titre est encore le defaut, demande a Ollama un titre court. */
+    /**
+     * Met a jour le titre via Ollama si (et seulement si) il vaut encore DEFAULT_TITLE.
+     * Ainsi la 2e, 3e… question ne regenere pas le titre.
+     */
     @Transactional
     protected void maybeUpdateTitleWithLlm(Conversation conversation, String question) {
         Conversation managed = findConversation(conversation.getId());
+
+        // Deja un vrai titre → on ne touche a rien
         if (!DEFAULT_TITLE.equals(managed.getTitle())) {
             return;
         }
+
+        // Appel Ollama + nettoyage (voir ConversationTitleService)
         String generated = conversationTitleService.generateFromQuestion(question);
         managed.setTitle(generated);
         conversationRepository.save(managed);
@@ -173,6 +183,7 @@ public class ConversationService implements IConversationService {
         return toConversationDto(conversation);
     }
 
+    /** Lit toutes les conversations en base (titre inclus) pour la sidebar. */
     @Transactional(readOnly = true)
     protected List<ConversationDto> listBlocking() {
         return conversationRepository.findAllByOrderByCreatedAtDesc().stream()
@@ -217,6 +228,7 @@ public class ConversationService implements IConversationService {
                         .build()
         );
 
+        // Meme logique titre pour l'API non-stream (POST /ask)
         maybeUpdateTitleWithLlm(conversation, trimmedQuestion);
 
         return response;
@@ -230,6 +242,7 @@ public class ConversationService implements IConversationService {
                 ));
     }
 
+    /** Mapping entite → DTO : c'est ce title que la sidebar affiche. */
     private ConversationDto toConversationDto(Conversation conversation) {
         return new ConversationDto(
                 conversation.getId(),

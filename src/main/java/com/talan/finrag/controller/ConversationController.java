@@ -39,6 +39,8 @@ public class ConversationController {
 
     @GetMapping
     public Flux<ConversationDto> list() {
+        // GET /api/conversations → utilise par le front (store.load / store.refresh)
+        // pour afficher / mettre a jour la sidebar (titres inclus)
         return conversationService.list();
     }
 

@@ -5,9 +5,11 @@ import com.talan.finrag.dto.DocumentSummaryDto;
 import com.talan.finrag.dto.IngestionProgressDto;
 import com.talan.finrag.dto.IngestionResponseDto;
 import com.talan.finrag.dto.IngestionStepDto;
+import com.talan.finrag.entity.Conversation;
 import com.talan.finrag.entity.DocumentIngestion;
 import com.talan.finrag.enums.DocumentType;
 import com.talan.finrag.enums.IngestionStatus;
+import com.talan.finrag.repository.ConversationRepository;
 import com.talan.finrag.repository.DocumentIngestionRepository;
 import com.talan.finrag.repository.specification.DocumentIngestionSpecification;
 import com.talan.finrag.service.IChunkStorageService;
@@ -39,6 +41,7 @@ public class DocumentHistoryService implements IDocumentHistoryService {
     private static final int PAGE_SIZE = 5;
 
     private final DocumentIngestionRepository ingestionRepository;
+    private final ConversationRepository conversationRepository;
     private final IChunkStorageService chunkStorageService;
     private final IngestionJob ingestionJob;
     private final IngestionWsNotifier ingestionWsNotifier;
@@ -110,6 +113,8 @@ public class DocumentHistoryService implements IDocumentHistoryService {
         }
 
         // saveAndFlush : commit immediat pour que le job async (et le WebSocket) voient la ligne
+        Conversation conversation = resolveConversation(conversationId);
+
         DocumentIngestion ingestion = ingestionRepository.saveAndFlush(
                 DocumentIngestion.builder()
                         .filename(filename)
@@ -120,7 +125,7 @@ public class DocumentHistoryService implements IDocumentHistoryService {
                         .status(IngestionStatus.PROCESSING)
                         .currentStep("upload")
                         .uploadedAt(Instant.now())
-                        .conversationId(conversationId)
+                        .conversation(conversation) // FK JPA (nullable pour les regulations admin)
                         .build()
         );
 
@@ -181,6 +186,17 @@ public class DocumentHistoryService implements IDocumentHistoryService {
 
         log.info("Document {} supprime ({} chunks retires de {})",
                 id, deletedChunks, ingestion.getDocumentType().getValue());
+    }
+
+    private Conversation resolveConversation(UUID conversationId) {
+        if (conversationId == null) {
+            return null;
+        }
+        return conversationRepository.findById(conversationId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Conversation introuvable : " + conversationId
+                ));
     }
 
     private DocumentIngestion findIngestion(UUID id) {
