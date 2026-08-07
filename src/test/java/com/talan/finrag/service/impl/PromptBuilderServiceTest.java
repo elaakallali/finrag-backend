@@ -1,10 +1,14 @@
 package com.talan.finrag.service.impl;
 
+import com.talan.finrag.dto.ChatMessageDto;
 import com.talan.finrag.dto.SearchResultDto;
 import com.talan.finrag.enums.DocumentType;
 import org.junit.jupiter.api.Test;
+import org.springframework.ai.chat.messages.AssistantMessage;
+import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.prompt.Prompt;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 
@@ -32,7 +36,8 @@ class PromptBuilderServiceTest {
         Prompt prompt = promptBuilderService.buildPrompt(
                 "Quel est le résultat net de l'exercice 2025 ?",
                 List.of(reportChunk),
-                List.of(regulationChunk)
+                List.of(regulationChunk),
+                List.of()
         );
 
         String contents = prompt.getContents();
@@ -50,10 +55,24 @@ class PromptBuilderServiceTest {
 
     @Test
     void buildPrompt_withEmptyLists_stillProducesAnAnswerablePrompt() {
-        Prompt prompt = promptBuilderService.buildPrompt("Question sans contexte", List.of(), List.of());
+        Prompt prompt = promptBuilderService.buildPrompt("Question sans contexte", List.of(), List.of(), List.of());
 
         assertThat(prompt.getContents()).contains("Aucun extrait pertinent trouvé dans les rapports");
         assertThat(prompt.getContents()).contains("Aucun extrait réglementaire pertinent");
         assertThat(prompt.getContents()).contains("Question sans contexte");
+    }
+
+    @Test
+    void buildPrompt_withHistory_addsPriorTurnsAsMessagesBeforeTheQuestion() {
+        List<ChatMessageDto> history = List.of(
+                new ChatMessageDto("user", "Quel est le résultat net ?", Instant.now()),
+                new ChatMessageDto("assistant", "713 591 €.", Instant.now())
+        );
+
+        Prompt prompt = promptBuilderService.buildPrompt("Et en 2024 ?", List.of(), List.of(), history);
+
+        assertThat(prompt.getInstructions()).hasSize(4);
+        assertThat(prompt.getInstructions().get(1)).isInstanceOf(UserMessage.class);
+        assertThat(prompt.getInstructions().get(2)).isInstanceOf(AssistantMessage.class);
     }
 }

@@ -1,29 +1,33 @@
 package com.talan.finrag.service.impl;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.talan.finrag.dto.ChatMessageDto;
 import com.talan.finrag.dto.MultiStoreSearchResult;
-import com.talan.finrag.dto.QueryResponseDto;
 import com.talan.finrag.dto.SearchResultDto;
 import com.talan.finrag.dto.SourceDto;
+import com.talan.finrag.service.IConversationService;
 import com.talan.finrag.service.IPromptBuilderService;
 import com.talan.finrag.service.IReportQueryService;
 import com.talan.finrag.service.ISimilaritySearchService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.model.ChatModel;
-import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.Prompt;
+import org.springframework.http.codec.ServerSentEvent;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+import reactor.core.scheduler.Schedulers;
 
 import java.util.List;
+import java.util.UUID;
 
 @Slf4j
 @Service
 @RequiredArgsConstructor
 public class ReportQueryService implements IReportQueryService {
 
-    // 5 était trop restrictif : les totaux de bilan (ex. "TOTAL ACTIF") sont parfois isolés dans
-    // un chunk de score légèrement plus faible que le détail du tableau (vérifié empiriquement en
-    // position ~8 sur une question de bilan réelle) et se retrouvaient donc hors contexte du LLM.
     private static final int DEFAULT_TOP_K = 10;
     private static final int EXCERPT_MAX_LENGTH = 400;
     private static final String NO_RESULTS_MESSAGE =
@@ -31,34 +35,68 @@ public class ReportQueryService implements IReportQueryService {
 
     private final ISimilaritySearchService similaritySearchService;
     private final IPromptBuilderService promptBuilderService;
+    private final IConversationService conversationService;
     private final ChatModel chatModel;
+    private final ObjectMapper objectMapper;
 
     @Override
-    public QueryResponseDto ask(String question, Integer topK) {
+    public Flux<ServerSentEvent<String>> ask(String question, Integer topK, UUID conversationId) {
         int effectiveTopK = topK != null && topK > 0 ? topK : DEFAULT_TOP_K;
 
-        MultiStoreSearchResult results = similaritySearchService.searchAll(question, effectiveTopK);
-        String answer = generateAnswer(question, results);
-        List<SourceDto> sources = results.allResults().stream().map(this::toSource).toList();
-
-        return new QueryResponseDto(answer, sources);
+        // getHistory(), appendMessage() et searchAll() sont bloquants (JPA, pgvector) : on les exécute
+        // sur un pool à part (boundedElastic) pour ne jamais bloquer le thread qui gère le flux réactif.
+        return Mono.fromCallable(() -> conversationService.getHistory(conversationId))
+                .subscribeOn(Schedulers.boundedElastic())
+                .flatMapMany(history -> Mono.fromRunnable(() -> conversationService.appendMessage(conversationId, "user", question))
+                        .subscribeOn(Schedulers.boundedElastic())
+                        // La question est ainsi enregistrée dès réception, avant recherche/streaming :
+                        // elle reste préservée même si la génération de la réponse échoue ensuite.
+                        .then(Mono.fromCallable(() -> similaritySearchService.searchAll(question, effectiveTopK, conversationId))
+                                .subscribeOn(Schedulers.boundedElastic()))
+                        .flatMapMany(results -> streamAnswer(question, conversationId, results, history)));
     }
 
-    private String generateAnswer(String question, MultiStoreSearchResult results) {
+    private Flux<ServerSentEvent<String>> streamAnswer(
+            String question, UUID conversationId, MultiStoreSearchResult results, List<ChatMessageDto> history) {
+        List<SourceDto> sources = results.allResults().stream().map(this::toSource).toList();
+
         if (results.allResults().isEmpty()) {
-            return NO_RESULTS_MESSAGE;
+            conversationService.appendMessage(conversationId, "assistant", NO_RESULTS_MESSAGE);
+            return Flux.just(tokenEvent(NO_RESULTS_MESSAGE), sourcesEvent(sources));
         }
 
-        Prompt prompt = promptBuilderService.buildPrompt(question, results.reportResults(), results.regulationResults());
+        Prompt prompt = promptBuilderService.buildPrompt(question, results.reportResults(), results.regulationResults(), history);
         log.debug("Prompt LLM assemblé :\n{}", prompt.getContents());
 
+        StringBuilder fullAnswer = new StringBuilder();
+
+        Flux<ServerSentEvent<String>> tokens = chatModel.stream(prompt)
+                .map(response -> response.getResult() != null && response.getResult().getOutput() != null
+                        ? response.getResult().getOutput().getText()
+                        : null)
+                .filter(text -> text != null && !text.isBlank())
+                .doOnNext(fullAnswer::append)
+                .map(this::tokenEvent)
+                .doOnComplete(() -> conversationService.appendMessage(conversationId, "assistant", fullAnswer.toString()))
+                .onErrorResume(e -> {
+                    log.warn("Échec du streaming LLM, retour à la réponse extractive : {}", e.getMessage());
+                    String fallback = buildExtractiveAnswer(results.allResults());
+                    conversationService.appendMessage(conversationId, "assistant", fallback);
+                    return Flux.just(tokenEvent(fallback));
+                });
+
+        return Flux.concat(tokens, Flux.just(sourcesEvent(sources)));
+    }
+
+    private ServerSentEvent<String> tokenEvent(String text) {
+        return ServerSentEvent.builder(text).event("token").build();
+    }
+
+    private ServerSentEvent<String> sourcesEvent(List<SourceDto> sources) {
         try {
-            ChatResponse response = chatModel.call(prompt);
-            String generated = response.getResult().getOutput().getText();
-            return generated != null && !generated.isBlank() ? generated.trim() : buildExtractiveAnswer(results.allResults());
-        } catch (Exception e) {
-            log.warn("Échec de l'appel au LLM, retour à la réponse extractive : {}", e.getMessage());
-            return buildExtractiveAnswer(results.allResults());
+            return ServerSentEvent.builder(objectMapper.writeValueAsString(sources)).event("sources").build();
+        } catch (JsonProcessingException e) {
+            return ServerSentEvent.builder("[]").event("sources").build();
         }
     }
 

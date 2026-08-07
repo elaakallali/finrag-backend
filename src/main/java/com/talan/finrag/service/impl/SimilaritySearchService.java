@@ -11,28 +11,29 @@ import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 
 @Slf4j
 @Service
 @RequiredArgsConstructor
 public class SimilaritySearchService implements ISimilaritySearchService {
 
-    // fin_report et fin_regulation sont deux listes séparées (pas de fusion/tri commun) : chaque
-    // store a son propre topK indépendant, ils ne se font pas concurrence pour le classement.
     private static final int REGULATION_TOP_K = 5;
 
     private final VectorStoreRouter vectorStoreRouter;
 
     @Override
-    public List<SearchResultDto> search(String query, int topK, DocumentType documentType) {
+    public List<SearchResultDto> search(String query, int topK, DocumentType documentType, UUID conversationId) {
         log.info("Recherche dans {} : '{}' (topK={})", documentType.getValue(), query, topK);
 
-        SearchRequest request = SearchRequest.builder()
-                .query(query)
-                .topK(topK)
-                .build();
+        SearchRequest.Builder requestBuilder = SearchRequest.builder().query(query).topK(topK);
 
-        List<Document> results = vectorStoreRouter.get(documentType).similaritySearch(request);
+        boolean shouldScope = conversationId != null && documentType == DocumentType.REPORT;
+        if (shouldScope) {
+            requestBuilder.filterExpression("conversationId == '" + conversationId + "'");
+        }
+
+        List<Document> results = vectorStoreRouter.get(documentType).similaritySearch(requestBuilder.build());
 
         return results.stream()
                 .map(document -> new SearchResultDto(
@@ -45,9 +46,9 @@ public class SimilaritySearchService implements ISimilaritySearchService {
     }
 
     @Override
-    public MultiStoreSearchResult searchAll(String query, int topK) {
-        List<SearchResultDto> reportResults = search(query, topK, DocumentType.REPORT);
-        List<SearchResultDto> regulationResults = search(query, REGULATION_TOP_K, DocumentType.REGULATION);
+    public MultiStoreSearchResult searchAll(String query, int topK, UUID conversationId) {
+        List<SearchResultDto> reportResults = search(query, topK, DocumentType.REPORT, conversationId);
+        List<SearchResultDto> regulationResults = search(query, REGULATION_TOP_K, DocumentType.REGULATION, null);
 
         log.info(
                 "Recherche multi-store : '{}' -> {} extraits de rapport, {} extraits réglementaires",

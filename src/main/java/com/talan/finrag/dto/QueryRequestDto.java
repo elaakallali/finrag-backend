@@ -1,6 +1,9 @@
 package com.talan.finrag.dto;
 
+import java.util.UUID;
+
 public record QueryRequestDto(
         String question,
-        Integer topK
+        Integer topK,
+        UUID conversationId
 ) {}

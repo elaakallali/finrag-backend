@@ -1,7 +1,9 @@
 package com.talan.finrag.service.impl;
 
+import com.talan.finrag.dto.ChatMessageDto;
 import com.talan.finrag.dto.SearchResultDto;
 import com.talan.finrag.service.IPromptBuilderService;
+import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.messages.SystemMessage;
 import org.springframework.ai.chat.messages.UserMessage;
@@ -10,6 +12,7 @@ import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.ai.ollama.api.OllamaChatOptions;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -41,7 +44,7 @@ public class PromptBuilderService implements IPromptBuilderService {
     private static final String NO_REGULATION_CONTEXT_MESSAGE = "Aucun extrait réglementaire pertinent trouvé.";
 
     @Override
-    public Prompt buildPrompt(String question, List<SearchResultDto> reportResults, List<SearchResultDto> regulationResults) {
+    public Prompt buildPrompt(String question, List<SearchResultDto> reportResults, List<SearchResultDto> regulationResults, List<ChatMessageDto> history) {
         String reportBlock = reportResults == null || reportResults.isEmpty()
                 ? NO_REPORT_CONTEXT_MESSAGE
                 : buildContextBlock(reportResults);
@@ -56,7 +59,17 @@ public class PromptBuilderService implements IPromptBuilderService {
                 "question", question
         ));
 
-        List<Message> messages = List.of(new SystemMessage(SYSTEM_PROMPT), new UserMessage(userText));
+        List<Message> messages = new ArrayList<>();
+        messages.add(new SystemMessage(SYSTEM_PROMPT));
+        if (history != null) {
+            for (ChatMessageDto turn : history) {
+                messages.add("assistant".equals(turn.role())
+                        ? new AssistantMessage(turn.content())
+                        : new UserMessage(turn.content()));
+            }
+        }
+        messages.add(new UserMessage(userText));
+
         // Température basse : réponse factuelle et déterministe plutôt que créative, pour limiter les inventions de chiffres.
         OllamaChatOptions options = OllamaChatOptions.builder().temperature(0.1).build();
         return Prompt.builder().messages(messages).chatOptions(options).build();

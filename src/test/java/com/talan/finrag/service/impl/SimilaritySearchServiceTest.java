@@ -13,6 +13,7 @@ import org.springframework.ai.vectorstore.VectorStore;
 
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
@@ -49,7 +50,7 @@ class SimilaritySearchServiceTest {
         when(reportVectorStore.similaritySearch(any(SearchRequest.class))).thenReturn(List.of(reportHigh, reportLow));
         when(regulationVectorStore.similaritySearch(any(SearchRequest.class))).thenReturn(List.of(regulationMatch));
 
-        MultiStoreSearchResult results = similaritySearchService.searchAll("résultat net 2025", 5);
+        MultiStoreSearchResult results = similaritySearchService.searchAll("résultat net 2025", 5, null);
 
         assertThat(results.reportResults()).extracting(r -> r.content())
                 .containsExactly("report-high", "report-low");
@@ -63,10 +64,24 @@ class SimilaritySearchServiceTest {
         when(reportVectorStore.similaritySearch(any(SearchRequest.class))).thenReturn(List.of());
         when(regulationVectorStore.similaritySearch(any(SearchRequest.class))).thenReturn(List.of());
 
-        similaritySearchService.searchAll("question", 8);
+        similaritySearchService.searchAll("question", 8, null);
 
         verify(reportVectorStore).similaritySearch(Mockito.<SearchRequest>argThat(request -> request.getTopK() == 8));
         verify(regulationVectorStore).similaritySearch(Mockito.<SearchRequest>argThat(request -> request.getTopK() == 5));
+    }
+
+    @Test
+    void searchAll_scopesReportSearchToConversation_butNeverRegulation() {
+        UUID conversationId = UUID.randomUUID();
+        when(reportVectorStore.similaritySearch(any(SearchRequest.class))).thenReturn(List.of());
+        when(regulationVectorStore.similaritySearch(any(SearchRequest.class))).thenReturn(List.of());
+
+        similaritySearchService.searchAll("question", 8, conversationId);
+
+        verify(reportVectorStore).similaritySearch(Mockito.<SearchRequest>argThat(
+                request -> request.getFilterExpression() != null));
+        verify(regulationVectorStore).similaritySearch(Mockito.<SearchRequest>argThat(
+                request -> request.getFilterExpression() == null));
     }
 
     private Document documentWithScore(String text, double score) {

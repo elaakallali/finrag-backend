@@ -24,7 +24,7 @@ public class SearchController {
             @RequestParam String query,
             @RequestParam(defaultValue = "5") int topK
     ) {
-        return ResponseEntity.ok(similaritySearchService.search(query, topK, DocumentType.REPORT));
+        return ResponseEntity.ok(similaritySearchService.search(query, topK, DocumentType.REPORT, null));
     }
 
     @PostMapping("/regulation/search")
@@ -32,6 +32,6 @@ public class SearchController {
             @RequestParam String query,
             @RequestParam(defaultValue = "5") int topK
     ) {
-        return ResponseEntity.ok(similaritySearchService.search(query, topK, DocumentType.REGULATION));
+        return ResponseEntity.ok(similaritySearchService.search(query, topK, DocumentType.REGULATION, null));
     }
 }

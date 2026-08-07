@@ -1,249 +1,582 @@
-## RÉGLEMENTATION COMPTABLE
+## Bilan Actif
+
+|                        |                                                                    |                                                        | 31/12/2025   | 31/12/2025        | 31/12/2025   | 31/12/2024   |
+|------------------------|--------------------------------------------------------------------|--------------------------------------------------------|--------------|-------------------|--------------|--------------|
+|                        | Etat exprimé en                                                    | euros                                                  | Brut         | Amort. et Dépréc. | Net          | Net          |
+|                        | Capital souscrit non appelé                                        | ( I )                                                  |              |                   |              |              |
+|                        | IMMOBILISATIONS INCORPORELLES                                      |                                                        |              |                   |              |              |
+|                        | Frais d'établissement                                              |                                                        |              |                   |              |              |
+|                        | Frais de développement                                             |                                                        |              |                   |              |              |
+|                        | Concessions brevets droits similaires                              |                                                        | 186 322      | 52 839            | 133 483      | 134 740      |
+|                        | Fonds commercial (1)                                               |                                                        | 586 903      |                   | 586 903      | 586 903      |
+|                        | Autres immobilisations incorporelles                               |                                                        | 22 490       | 22 490            |              |              |
+|                        | Avances et acomptes                                                |                                                        |              |                   |              |              |
+|                        | IMMOBILISATIONS CORPORELLES                                        |                                                        |              |                   |              |              |
+|                        | Terrains                                                           |                                                        |              |                   |              |              |
+|                        |                                                                    |                                                        | 16 593       | 12 102            | 4 491        | 5 821        |
+|                        | Constructions                                                      |                                                        | 153 674      | 148 143           | 5 531        | 9 049        |
+|                        | Installations techniques,mat. et outillage                         | indus.                                                 | 4 684 805    | 2 555 478         | 2 129 327    | 1 397 838    |
+|                        | Autres immobilisations corporelles                                 |                                                        | 1 226 130    | 697 744           | 528 386      | 510 152      |
+|                        | Immobilisations en cours                                           |                                                        |              |                   |              |              |
+|                        | Avances et acomptes                                                |                                                        | 352 234      |                   | 352 234      | 167 000      |
+|                        | IMMOBILISATIONS FINANCIERES                                        | (2)                                                    |              |                   |              |              |
+|                        | Participations évaluées selon mise en                              | équival.                                               |              |                   |              |              |
+|                        | Autres participations                                              |                                                        | 11 466       |                   | 11 466       | 11 466       |
+|                        | Créances rattachées à des participations titres immobilisés        |                                                        |              |                   |              |              |
+|                        | Autres Prêts                                                       |                                                        |              |                   |              |              |
+|                        | Autres immobilisations financières                                 |                                                        | 6 310        |                   | 6 310        | 6 310        |
+|                        | TOTAL                                                              | ( II )                                                 | 7 246 927    | 3 488 795         | 3 758 132    | 2 829 279    |
+|                        | STOCKS ET EN-COURS                                                 |                                                        |              |                   |              |              |
+|                        | Matières premières, approvisionnements                             |                                                        | 985 262      |                   | 985 262      | 575 009      |
+|                        | En-cours de production de biens En-cours de production de services |                                                        |              |                   |              |              |
+|                        | Produits intermédiaires et finis                                   |                                                        | 576 730      |                   | 576 730      | 544 736      |
+|                        | Marchandises                                                       |                                                        | 28 270       |                   | 28 270       | 26 619       |
+|                        | Avances et Acomptes versés sur commandes                           |                                                        |              |                   |              |              |
+|                        | CREANCES (3)                                                       |                                                        |              |                   |              |              |
+|                        | Créances clients et comptes rattachés                              |                                                        | 2 500 630    | 615               | 2 500 015    | 1 985 390    |
+|                        | Autres créances                                                    |                                                        | 230 531      |                   | 230 531      | 227 735      |
+|                        | MOBILIERES                                                         |                                                        |              |                   |              |              |
+|                        | VALEURS DEPLACEMENT DISPONIBILITES                                 |                                                        | 1 909 011    |                   | 1 909 011    | 2 385 386    |
+|                        | Charges constatées d'avance                                        |                                                        | 121 891      |                   | 121 891      | 120 412      |
+|                        |                                                                    | TOTAL ( III )                                          | 6 352 325    | 615               | 6 351 710    | 5 865 288    |
+| COMPTES REGULARISATION | Frais d'émission d'emprunt à étaler (                              | IV )                                                   |              |                   |              |              |
+| COMPTES REGULARISATION | Primes de remboursement des obligations                            | ( V)                                                   | 128          |                   | 128          |              |
+|                        | Ecarts de conversion actif ( VI ) TOTAL ACTIF (I à VI)             | Ecarts de conversion actif ( VI ) TOTAL ACTIF (I à VI) | 13 599 380   | 3 489 410         | 10 109 969   | 8 694 567    |
+
+(1) dont droit au bail
+
+(2) dont immobilisations financières à moins d'un an
+
+(3) dont créances à plus d'un an
+
+## Bilan Passif
+
+|                      |                                                                                                                         | Etat exprimé en            | 31/12/2025 euros     | 31/12/2024           |
+|----------------------|-------------------------------------------------------------------------------------------------------------------------|----------------------------|----------------------|----------------------|
+|                      | Capital social ou individuel                                                                                            |                            | 185 370              | 185 370              |
+|                      | Primes d' émission, de fusion, d' apport ...                                                                            |                            | 245 715              | 245 715              |
+|                      | RESERVES                                                                                                                |                            |                      |                      |
+| Propres              | Réserve légale                                                                                                          |                            | 20 000               | 20 000               |
+| Propres              | Réserves réglementées Réserves statutaires ou contractuelles                                                            |                            |                      |                      |
+| Propres              | Autres réserves                                                                                                         |                            | 4 189 309            | 3 723 974            |
+| Propres              | Report à nouveau                                                                                                        |                            |                      |                      |
+| Propres              | Résultat de l'exercice                                                                                                  |                            | 713 591              | 615 336              |
+| Propres              | Subventions d'investissement Provisions réglementées                                                                    |                            | 674 986              | 637 083              |
+| Propres              |                                                                                                                         | Total des capitaux propres | 6 028 971            | 5 427 477            |
+| Autres fonds propres | Produits des émissions de titres participatifs                                                                          |                            |                      |                      |
+|                      | Avances conditionnées                                                                                                   |                            | 5 855                |                      |
+|                      | Total des autres                                                                                                        | fonds propres              | 5 855                |                      |
+| Provisions           | Provisions pour risques Provisions pour charges                                                                         |                            | 128                  |                      |
+| Provisions           |                                                                                                                         | Total des provisions       | 128                  |                      |
+|                      | DETTES                                                                                                                  |                            |                      |                      |
+| DETTES(1)            | FINANCIERES Emprunts obligataires convertibles Autres emprunts obligataires                                             |                            | 2 169 646            | 1 723 590            |
+| DETTES(1)            | Emprunts dettes auprès des établissements de crédit Emprunts et dettes financières divers (3)                           | (2)                        |                      | 93 224               |
+| DETTES(1)            | DETTES D'EXPLOITATION                                                                                                   |                            |                      |                      |
+| DETTES(1)            | Dettes fournisseurs et comptes rattachés                                                                                |                            | 1 216 615            | 834 824              |
+| DETTES(1)            | Dettes fiscales et sociales                                                                                             |                            | 621 067              | 580 929              |
+| DETTES(1)            | DETTES DIVERSES                                                                                                         |                            |                      |                      |
+| DETTES(1)            | Dettes sur immobilisations et comptes rattachés Autres dettes                                                           |                            | 65 557               | 29 195               |
+| DETTES(1)            | Produits constatés d'avance (1)                                                                                         |                            | 2 129                | 4 684                |
+| DETTES(1)            |                                                                                                                         | Total des dettes           | 4 075 015            | 3 266 447            |
+|                      | Ecarts de conversion passif                                                                                             |                            |                      | 643                  |
+|                      |                                                                                                                         | TOTAL PASSIF               | 10 109 969           | 8 694 567            |
+|                      | Résultat de l'exercice exprimé en centimes                                                                              |                            | 713 591,26 2 507 461 | 615 335,67 2 011 517 |
+| (2) (1)              | Dont concours bancaires courants, et soldes créditeurs de banques Dettes et produits constatés d'avance à moins d'un an | et                         |                      |                      |
+| (3)                  | Dont emprunts participatifs                                                                                             | CCP                        | 1 698                | 1 547                |
+
+## Compte de Résultat 1/2
+
+|                                                                                         | Etat exprimé en euros                  | Etat exprimé en euros                  | 31/12/2025          | 31/12/2024         |
+|-----------------------------------------------------------------------------------------|----------------------------------------|----------------------------------------|---------------------|--------------------|
+|                                                                                         | France                                 | Exportation                            | mois 12             | mois 12            |
+| Ventes de marchandises                                                                  | 840 634                                | 429 043                                | 1 269 677           | 902 253            |
+| Production vendue (Biens)                                                               | 7 933 156                              | 1 453 128                              | 9 386 284           | 8 564 171          |
+| Production vendue (Services et Travaux)                                                 | 476 437                                | 774 066                                | 1 250 503           | 252 600            |
+| Montant net du chiffre d'affaires                                                       | 9 250 226                              | 2 656 238                              | 11 906 464          | 9 719 023          |
+| Production stockée                                                                      |                                        |                                        | 31 994              | 31 420             |
+| Production immobilisée Subventions d'exploitation                                       |                                        |                                        | 126 124             | 12 280             |
+| Reprises sur provisions et amortissements, transfert de                                 | charges                                |                                        | 9 739               | 12 570             |
+| Autres produits                                                                         |                                        |                                        | 7 112               | 428                |
+| Total des produits d'exploitation (1)                                                   | Total des produits d'exploitation (1)  | Total des produits d'exploitation (1)  | 12 081 434          | 9 775 722          |
+| Achats de marchandises                                                                  |                                        |                                        | 534 121             | 471 548            |
+| Variation de stock                                                                      |                                        |                                        | (1 651)             | (23 496) 3 695 846 |
+| Achats de matières et autres approvisionnements Variation de stock                      |                                        |                                        | 4 997 040 (413 766) | 34 150             |
+| Autres achats et charges externes                                                       |                                        |                                        | 3 183 719           | 2 568 034          |
+| Impôts, taxes et versements assimilés                                                   |                                        |                                        | 200 916             | 120 665            |
+| Salaires et traitements                                                                 |                                        |                                        | 1 407 443           | 1 201 357          |
+| Charges sociales du personnel                                                           |                                        |                                        | 584 519             | 502 234            |
+| Dotations auxamortissements : - sur immobilisations - charges d'exploitation à répartir |                                        |                                        | 585 210             | 528 670            |
+| - sur immobilisations - sur actif circulant                                             |                                        |                                        | 615                 | 3 613              |
+| Dotations auxprovisions Autres charges                                                  | Dotations auxprovisions Autres charges | Dotations auxprovisions Autres charges | 15 897              | 8 509              |
+| Total des charges d'exploitation (2)                                                    | Total des charges d'exploitation (2)   | Total des charges d'exploitation (2)   | 11 094 063          | 9 111 129          |
+| RESULTAT D'EXPLOITATION                                                                 | RESULTAT D'EXPLOITATION                | RESULTAT D'EXPLOITATION                | 987 371             | 664 592            |
 
-## Référentiel Complet - France
+## Compte de Résultat 2/2
 
-Bilan Actif/Passif · Compte de Résultat · Liasse Fiscale · FEC · Comptes Consolidés 27 sources officielles - ANC · Légifrance · DGFiP - Juin 2026
+| Etat exprimé en euros   | Etat exprimé en euros                                                                                                                                                                                                          | 31/12/2025               | 31/12/2024          |
+|-------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------|---------------------|
+| RESULTAT D'EXPLOITATION | RESULTAT D'EXPLOITATION                                                                                                                                                                                                        | 987 371                  | 664 592             |
+| comm. Opéra.            | Bénéfice attribué ou perte transférée Perte supportée ou bénéfice transféré                                                                                                                                                    |                          |                     |
+| PRODUITS FINANCIERS     | De participations (3) D'autres valeurs mobilières et créances d'actif Reprises sur provisions et dépréciations et transferts de charges                                                                                        | 255                      | 281 1 394           |
+|                         | immobilisé (3)                                                                                                                                                                                                                 | 15 770                   |                     |
+|                         | Autres intérêts et produits assimilés (3)                                                                                                                                                                                      | 12 599                   | 44 858              |
+|                         | Différences positives de change Produits nets sur cessions de valeurs mobilières de placement                                                                                                                                  | 3 391                    | 20 203              |
+|                         | Total des produits financiers                                                                                                                                                                                                  | 32 015                   | 66 735              |
+| CHARGES FINANCIERES     | Intérêts et charges assimilées (4) Différences négatives de change Charges nettes sur cessions de valeurs mobilières de placement Total des charges financières Dotations auxamortissements, auxdépréciations et auxprovisions | 128 57 121 24 217 81 466 | 36 518 631 37 150   |
+| CHARGES FINANCIERES     | RESULTAT FINANCIER                                                                                                                                                                                                             | (49 451)                 |                     |
+|                         |                                                                                                                                                                                                                                |                          | 29 586              |
+|                         | RESULTAT COURANT AVANT IMPOTS                                                                                                                                                                                                  | 937 920                  | 694 178             |
+| PRODUITS EXCEPTIONNELS  | Sur opérations de gestion Sur opérations en capital Reprises sur provisions et dépréciations et transferts de charges                                                                                                          |                          | 2 177 128 666       |
+|                         | Total des produits exceptionnels                                                                                                                                                                                               |                          | 130 843             |
+| CHARGES EXCEPTIONNELLES | Sur opérations de gestion Sur opérations en capital Dotations auxamortissements, auxdépréciations et auxprovisions                                                                                                             |                          | 1 378 15 488 6 877  |
+|                         | Total des charges exceptionnelles                                                                                                                                                                                              |                          | 23 743 107 100      |
+|                         | RESULTAT EXCEPTIONNEL PARTICIPATION DES SALARIES IMPOTS SURLES BENEFICES                                                                                                                                                       | 224 329 12 113 448       | 185 942             |
+|                         | TOTALDES PRODUITS TOTALDES CHARGES                                                                                                                                                                                             | 11 399 857               | 9 973 300 9 357 964 |
+|                         | RESULTAT DEL'EXERCICE                                                                                                                                                                                                          | 713 591                  | 615 336             |
+| (2) (1)                 | charges afférentes à des exercices antérieurs produits afférents à des exercices antérieurs produits concernant les entreprises liées                                                                                          |                          |                     |
+| (3)                     | dont dont dont dont intérêts concernant les entreprises liées                                                                                                                                                                  |                          |                     |
+|                         | (4)                                                                                                                                                                                                                            |                          |                     |
 
-## 1. Plan Comptable Général (ANC)
+Etat exprimé en euros
 
-L'Autorité des Normes Comptables (ANC) est l'organisme qui édicte les règlements comptables français. Ses textes sont homologués par arrêté ministériel et publiés au Journal Officiel.
+Les comptes annuels de l'exercice ont été établis en conformité avec :
 
-## 1.1 Texte fondateur - ANC n°2014-03
+- Le règlement de l'Autorité des Normes Comptables n°2014-03 du 05 juin 2014, modifié par le règlement ANC N°2022-06 du 04 novembre 2022.
+- Les articles L123-12 à L123-28 du Code de Commerce.
 
-Règlement de base du Plan Comptable Général, applicable à toutes les personnes physiques ou morales tenues d'établir des comptes annuels.
+Le bilan de l'exercice présente un total de 10 109 969 euros .
 
-Recueil PCG (toutes versions) : https://www.anc.gouv.fr/normes-comptables-francaises/recueils-des-normescomptables
+Le compte de résultat, présenté sous forme de liste, affiche un total produits de 12 113 448 euros et un total charges de 11 399 857 euros,dégageant ainsi un résultat de 713 591 euros.
 
-## 1.2 Réforme PCG 2025 - ANC n°2022-06
+L'exercice considéré débute le 01/01/2025 et finit le 31/12/2025. Il a une durée de 12 mois.
 
-Adopté le 4 novembre 2022, homologué le 26 décembre 2023, obligatoire pour tous les exercices ouverts à compter du 1er janvier 2025. Principales modifications :
+Les  conventions  générales  comptables  ont  été  appliquées  conformément  aux  hypothèses  de base :
 
-- Nouvelle définition du résultat exceptionnel (événements majeurs et inhabituels uniquement)
-- Suppression des transferts de charges (comptes 791, 796, 797)
-- Modernisation des modèles de bilan et de compte de résultat
-- Nouvelles annexes normalisées avec tableaux obligatoires
-- Réduction du plan de comptes : de ~2 000 à ~1 600 comptes
+- continuité de l'exploitation.
+- permanence des méthodes comptables d'un exercice à l'autre.
+- indépendance des exercices.
 
-Page officielle ANC 2022-06 : https://www.anc.gouv.fr/reglement-ndeg-2022-06-du-4-novembre-2022 PDF officiel ANC 2022-06 :
+La  méthode  de  base  retenue  pour  l'évaluation  des  éléments  inscrits  en  comptabilité  est  la méthode des coûts historiques.
 
-https://www.anc.gouv.fr/files/anc/files/1\_Normes\_françaises/Reglements/2022/R2022\_06/R2022\_06.pdf
+Aucun changement dans les méthodes d'évaluation et dans les méthodes de présentation n'a été apporté.
 
-PDF commenté ANC 2022-06 :
+Les principales méthodes utilisées sont :
 
-https://www.anc.gouv.fr/files/anc/files/1\_Normes\_françaises/Reglements/2022/R2022\_06/R2022\_06\_version- commentee.pdf
+## Immobilisations
 
-## 1.3 Règlements ANC 2024
+Les immobilisations corporelles sont évaluées à leur coût d'acquisition (prix d'achat et frais accessoires, hors frais d'acquisition des immobilisations) ou à leur coût de production.
 
-## ANC n°2024-05 - Comptes consolidés
+Les amortissements pour dépréciation sont calculés suivant le mode linéaire ou dégressif en fonction de la durée normale d'utilisation des biens.
 
-Nouvelles dispositions sur les restructurations entre entités sous contrôle commun et la présentation des écarts d'acquisition. Applicable aux exercices ouverts au 1er janvier 2025.
+Les  éléments  non  amortissables  de  l'actif  immobilisé  sont  inscrits  pour  leur  valeur  brute constituée par le coût d'achat hors frais accessoires. Lorsque la valeur d'inventaire est inférieure à la valeur brute, une provision pour dépréciation est constituée du montant de la différence.
 
-Liste règlements ANC :
+## Règles et Méthodes Comptables
 
-https://www.anc.gouv.fr/normes-comptables-francaises/reglements-de-lanc
+## Etat exprimé en euros
 
-## ANC n°2024-06 - Épargne forestière
+Le règlement n°2022-06 pose le principe selon lequel le fonds commercial est présumé avoir une durée d'utilisation non limitée. Il ne fait donc pas l'objet d'un amortissement, sans qu'il y ait à le  justifier.  En  contrepartie  de  la  présomption  de  durée  d'utilisation  non  limitée  du  fonds  de commercial,  l'Autorité  des  normes  comptables  impose  la  réalisation  d'un  test  de  dépréciation systématique au minimum une fois par exercice, qu'il existe ou non un indice de perte de valeur (PCG, art.214-15) ;
 
-Règlement spécifique aux comptes annuels des sociétés d'épargne forestière et des groupements forestiers d'investissement.
+Bien que le règlement n°2022-06 instaure de nouvelles dispositions et notamment l'obligation de réaliser un test de dépréciation, dont les modalités ont été précisées, au minimum une fois par exercice, qu'il existe ou non un indice de perte de valeur, pour les fonds commerciaux dont la durée d'utilisation  est  non  limitée,  il  n'y  a  aucune  incidence  sur  les  comptes  annuels  de  l'entreprise hormis le changement de règlementation.
 
-Page ANC 2024-06 :
+En effet le fonds de commerce de 125 K€ correspond à des apports de clientèle réalisés par le passé.  Le  test  d'impairment  réalisé  via  l'approche  des  multiples  de  l'Ebitda  valide  l'absence  de dépréciation de ces actifs incorporels.
 
-https://www.anc.gouv.fr/reglement-ndeg-2024-06
+| Type d'immobilisation                   | Durée d'amortissement   |
+|-----------------------------------------|-------------------------|
+| Bâtiments, installations et agencements |                         |
+| Bâtiments commerciaux                   |                         |
+| Bureaux                                 |                         |
+| Agencements                             | 10 ans                  |
+| Mobilier                                | 5 ans                   |
+| Travaux                                 | 10 ans                  |
+| Matériel et outillage                   |                         |
+| Matériel                                | 5 ans                   |
+| Outillage                               | 5 ans                   |
+| Autres immobilisations corporelles      |                         |
+| Matériel de transport                   | 3 à 5 ans               |
+| Matériel informatique                   | 3 ans                   |
+| Immobilisations incorporelles           |                         |
+| Logiciels                               | 3 à 5 ans               |
+| Brevets                                 | 3 à 5 ans               |
+| Autres                                  |                         |
 
-## ANC n°2024-07 - Distinction dettes / autres fonds propres
+## Stocks et en cours
 
-Modifie le PCG (ANC 2014-03), les comptes consolidés (ANC 2020-01) et plusieurs règlements sectoriels. Homologué le 26 décembre 2025.
+## Règles et Méthodes Comptables
 
-Page ANC 2024-07 :
+Etat exprimé en euros
 
-https://www.anc.gouv.fr/reglement-anc-ndeg2024-07
+Les matières et marchandises ont été évaluées à leur coût d'acquisition (prix d'achat et frais accessoires).
 
-## 1.4 Articles PCG spécifiques
+Les produits en cours de production ont été évalués à leur coût de production.
 
-- PCG art. 214-15 - Test de dépréciation obligatoire du fonds commercial (≥ 1 fois/exercice)
-- PCG art. 513-5 - Définition du résultat exceptionnel (nouveauté 2025)
-- PCG art. 821-1 - Modèle de bilan, système de base
-- PCG art. 821-2 - Modèle de compte de résultat, système de base
-- PCG art. 822-1 / 822-2 - Modèles abrégés bilan et CR (petites entreprises)
+Une provision  pour  dépréciation  des  stocks  égale  à  la  différence  entre  la  valeur  brute  et  le cours  du  jour  ou  la  valeur  de  réalisation  déduction  faite  des  frais  proportionnels  de  vente,  est effectuée lorsque cette valeur brute est supérieure.
 
-Recueil PCG 2025 (articles) : https://www.anc.gouv.fr/normes-comptables-francaises/recueils-des-normescomptables
+## Créances et dettes
 
-## 2. Code de Commerce (Légifrance)
+Les créances et les dettes ont été évaluées pour leur valeur nominale.
 
-## 2.1 Art. L123-12 à L123-28 - Obligations comptables générales
+Les créances ont, le cas échéant, été dépréciées par voie de provision pour tenir compte des difficultés de recouvrement auxquelles elles étaient susceptibles de donner lieu.
 
-Fondement légal de toutes les obligations de tenue des comptes pour les commerçants personnes physiques ou morales. Couvre :
+Les  créances  clients  présentées  dans  le  tableau  de  financement,  ont  été  retenues  pour  leur valeur brute, conformément aux principes comptables.
 
-- Enregistrement chronologique des mouvements du patrimoine
-- Inventaire annuel des actifs et passifs
-- Établissement du bilan, du compte de résultat et de l'annexe
-- Principe d'image fidèle
-- Conservation des documents 10 ans (art. L123-22)
-- Documents en euros et en français (art. L123-22)
+## Disponibilités
 
-Section L123-12 à L123-28 :
+Les liquidités disponibles en banque ou en caisse ont été évaluées pour leur valeur nominale.
 
-https://www.legifrance.gouv.fr/codes/section\_lc/LEGITEXT000005634379/LEGISCTA000006161250/
+## Achats
 
-## 2.2 Art. L123-16 &amp; L123-16-1 - Seuils de simplification
+Les frais accessoires d'achat payés à des tiers n'ont pas été incorporés dans les comptes d'achat, mais ont été comptabilisés dans les différents comptes de charge correspondant à leur nature.
 
-Autorisent la présentation simplifiée des comptes annuels selon des critères de taille. Seuils relevés par décret n°2024-152 du 28/02/2024 :
+## Engagements pris en matière de retraite :
 
-| Catégorie          | CA net ≤   | Bilan total ≤   |   Salariés ≤ |
-|--------------------|------------|-----------------|--------------|
-| Micro-entreprise   | 900 000 €  | 450 000 €       |           10 |
-| Petite entreprise  | 15 M€      | 7,5 M€          |           50 |
-| Moyenne entreprise | 50 M€      | 25 M€           |          250 |
+La convention collective de la société prévoit des indemnités de fin de carrière. Il n'a pas été signé un accord particulier.
 
-Art. L123-16 (Légifrance) :
+Les engagements correspondants font l'objet d'une mention intégrale dans la présente annexe.
 
-https://www.legifrance.gouv.fr/codes/article\_lc/LEGIARTI000038611029
+L'indemnité de départ à la retraite est déterminée en appliquant les méthodes tenant compte des hypothèses actuarielles suivantes :
 
-Art. L123-16-1 (Légifrance) :
+- Taux d'actualisation : 3.96%
 
-https://www.legifrance.gouv.fr/codes/article\_lc/LEGIARTI000028556285/
+- Taux de croissance des salaires : 2%
 
-Décret n°2024-152 - relèvement seuils :
+- Age de départ à la retraite : 67 ans
 
-https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049169631
+## Règles et Méthodes Comptables
 
-Décret n°2014-136 - seuils d'origine :
+SAS LUCULLUS
 
-https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000028620141
+## Règles et Méthodes Comptables
 
-## 2.3 Art. L821-53 &amp; R821-180 - Commissaire aux Comptes
+- Table de taux de mortalité : 0.899
 
-Encadrent la mission du Commissaire aux Comptes (CAC) dans l'audit des comptes annuels :
+Etat exprimé en euros
 
-- Art. L821-53 : justification des appréciations les plus importantes
-- Art. R821-180 : responsabilités du CAC relatives à l'audit
+## Immobilisations
+
+<!-- image -->
+
+|               |                                                  | Valeurs      | Mouvements de l'exercice   | Mouvements de l'exercice   | Mouvements de l'exercice   | Mouvements de l'exercice   | Valeurs au   |
+|---------------|--------------------------------------------------|--------------|----------------------------|----------------------------|----------------------------|----------------------------|--------------|
+|               |                                                  | brutes début | Augmentations              | Augmentations              | Diminutions                | Diminutions                | brutes       |
+|               | Etat exprimé en euros                            | d'exercice   | Réévaluations              |                            | Virt p.à p.                |                            | 31/12/2025   |
+|               | RèglementANC                                     |              |                            | Acquisitions               |                            | Cessions                   |              |
+| INCORPORELLES | Autres Frais d'établissement et de développement | 795 715      |                            |                            |                            |                            | 795 715      |
+|               | TOTAL IMMOBILISATIONS INCORPORELLES              | 795 715      |                            |                            |                            |                            | 795 715      |
+|               | Terrains                                         | 16 593       |                            |                            |                            |                            |              |
+| CORPORELLES   |                                                  |              |                            |                            |                            |                            | 16 593       |
+|               | Constructions sur sol propre                     |              |                            |                            |                            |                            |              |
+|               | instal. agenct                                   | 153 674      |                            |                            |                            |                            |              |
+|               | aménagement                                      |              |                            |                            |                            |                            | 153 674      |
+|               | Instal technique, matériel outillage industriels | 3 505 218    |                            | 1 179 587                  |                            |                            | 4 684 805    |
+|               | Instal., agencement, aménagement divers          | 849 073      |                            | 2 725                      |                            |                            | 851 798      |
+|               | Matériel de transport                            | 90 888       |                            | 96 943                     |                            | 321                        | 187 510      |
+|               | Matériel de bureau, informatique et mobilier     | 125 468      |                            | 49 574                     |                            |                            | 175 042      |
+|               | Emballages récupérables et divers                | 11 781       |                            |                            |                            |                            | 11 781       |
+|               | Immobilisations corporelles en cours             |              |                            |                            |                            |                            |              |
+|               | Avances et acomptes                              | 167 000      |                            | 1 018 634                  | 833 400                    |                            | 352 234      |
+|               | TOTAL IMMOBILISATIONS CORPORELLES                | 4 919 694    |                            | 2 347 463                  | 833 400                    | 321                        | 6 433 436    |
+| FINANCIERES   | Participations Autres titres immobilisés         | 11 466       |                            |                            |                            |                            | 11 466       |
+|               | Créances rattachées à des participations         |              |                            |                            |                            |                            |              |
+|               | Prêts et autres immobilisations financières      | 6 310        |                            |                            |                            |                            | 6 310        |
+|               | TOTAL IMMOBILISATIONS FINANCIERES                | 17 776       |                            |                            |                            |                            | 17 776       |
+| TOTAL         | TOTAL                                            | 5 733 186    |                            | 2 347 463                  | 833 400                    | 321                        | 7 246 927    |
+
+## Amortissements
+
+|               |                                                                              | taux ou Durée                      | Mode d' amts                       | Amortissements début d'exercice   | Mouvements de l'exercice   | Mouvements de l'exercice   | Amortissements au 31/12/2025   |
+|---------------|------------------------------------------------------------------------------|------------------------------------|------------------------------------|-----------------------------------|----------------------------|----------------------------|--------------------------------|
+|               | Etat exprimé en euros                                                        |                                    |                                    |                                   | Dotations                  | Diminutions                |                                |
+|               | Règlement                                                                    |                                    |                                    |                                   |                            |                            |                                |
+| INCORPORELLES | Frais d'établissement et de développement Fonds commercial                   |                                    |                                    |                                   |                            |                            |                                |
+|               | Autres immobilisations incorporelles                                         |                                    |                                    | 74 072                            | 1 257                      |                            | 75 329                         |
+|               | TOTALIMMOBILISATIONS INCORPORELLES                                           | TOTALIMMOBILISATIONS INCORPORELLES | TOTALIMMOBILISATIONS INCORPORELLES | 74 072                            | 1 257                      |                            | 75 329                         |
+| CORPORELLES   | Terrains                                                                     |                                    |                                    | 10 772                            | 1 330                      |                            | 12 102                         |
+|               | Constructions sur sol propre sur sol d'autrui instal. agencement aménagement |                                    |                                    | 144 624                           | 3 518                      |                            | 148 143                        |
+|               | Instal technique, matériel outillage industriels                             |                                    |                                    | 2 107 380                         | 448 098                    |                            | 2 555 478                      |
+|               | Autres Instal., agencement, aménagement divers                               |                                    |                                    | 393 071                           | 86 805                     |                            | 479 876                        |
+|               | Matériel de transport                                                        |                                    |                                    | 58 128                            | 30 368                     | 321                        | 88 175                         |
+|               | Matériel de bureau, mobilier                                                 |                                    |                                    | 104 078                           | 13 834                     |                            | 117 912                        |
+|               | Emballages récupérables et divers                                            |                                    |                                    | 11 781                            |                            |                            | 11 781                         |
+|               | TOTALIMMOBILISATIONS CORPORELLES                                             | TOTALIMMOBILISATIONS CORPORELLES   | TOTALIMMOBILISATIONS CORPORELLES   | 2 829 835                         | 583 953                    | 321                        | 3 413 467                      |
+| TOTAL         | TOTAL                                                                        | TOTAL                              | TOTAL                              | 2 903 906                         | 585 210                    | 321                        | 3 488 795                      |
+
+|                                                                                                                                                                                                                                                                             | Ventilation des mouvements affectant la provision pour amortissements dérogatoires   | Ventilation des mouvements affectant la provision pour amortissements dérogatoires   | Ventilation des mouvements affectant la provision pour amortissements dérogatoires   | Ventilation des mouvements affectant la provision pour amortissements dérogatoires   | Ventilation des mouvements affectant la provision pour amortissements dérogatoires   | Ventilation des mouvements affectant la provision pour amortissements dérogatoires   | Ventilation des mouvements affectant la provision pour amortissements dérogatoires   |
+|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|
+|                                                                                                                                                                                                                                                                             | Dotations                                                                            | Dotations                                                                            | Dotations                                                                            | Reprises                                                                             | Reprises                                                                             | Reprises                                                                             |                                                                                      |
+|                                                                                                                                                                                                                                                                             | Différentiel de durée et autre                                                       | dégressif Mode                                                                       | Amort. fiscal exceptionnel                                                           | de durée et autre Différentiel                                                       | dégressif Mode                                                                       | exceptionnel Amort. fiscal                                                           |                                                                                      |
+| Frais d'établissement et de développement Autres immobilisations incorporelles Fonds commercial                                                                                                                                                                             |                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |
+| TOTALIMMOB INCORPORELLES                                                                                                                                                                                                                                                    |                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |
+| Terrains Constructions sur sol propre Matériel de transport Matériel de bureau, informatique, mobilier Emballages récupérables, divers sur sol d'autrui Instal. technique matériel outillage industriels Instal générales Agenct aménagt divers instal, agencement, aménag. |                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |
+| TOTALIMMOB CORPORELLES                                                                                                                                                                                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |
+| Frais d'acquisition de titres de participation                                                                                                                                                                                                                              |                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |
+| TOTAL                                                                                                                                                                                                                                                                       |                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |
+| TOTALGENERALNON VENTILE                                                                                                                                                                                                                                                     |                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |                                                                                      |
+
+SAS LUCULLUS
+
+## Provisions
+
+<!-- image -->
+
+|                                                                                                                                                                          | Etat exprimé en euros RèglementANC 2022-06                                                                                                                                                                                                                                                         | Début exercice                                                                                                                                                           | Augmentations   | Diminutions   |   31/12/2025 |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------|---------------|--------------|
+| PROVISIONS REGLEMENTEES                                                                                                                                                  | PROVISIONS REGLEMENTEES Provisions pour investissement Provisions pour hausse des prix Provisions pour amortissements dérogatoires Provisions fiscales pour prêts d'installation Provisions autres Reconstruction gisements miniers et pétroliers                                                  |                                                                                                                                                                          |                 |               |              |
+| PROVISIONS POUR RISQUES ET CHARGES                                                                                                                                       | Pour litiges Pour garanties données aux clients Pour amendes et pénalités Pour pertes de change Pour pensions et obligations similaires Pour impôts Pour renouvellement des immobilisations Provisions pour gros entretien et grandes révisions Pour chges sociales et fiscales sur congés à payer |                                                                                                                                                                          |                 |               |              |
+| PROVISIONS POUR RISQUES ET CHARGES                                                                                                                                       | Autres                                                                                                                                                                                                                                                                                             |                                                                                                                                                                          | 128             |               |          128 |
+| PROVISIONS POUR DEPRECIATION                                                                                                                                             | Sur immobilisations incorporelles corporelles des titres mis en équivalence autres immo. financières Sur stocks et en-cours { titres de participation                                                                                                                                              |                                                                                                                                                                          |                 |               |              |
+| PROVISIONS POUR DEPRECIATION                                                                                                                                             | Sur comptes clients                                                                                                                                                                                                                                                                                | 9 739                                                                                                                                                                    | 615             | 9 739         |          615 |
+| PROVISIONS POUR DEPRECIATION                                                                                                                                             | PROVISIONS POURDEPRECIATION                                                                                                                                                                                                                                                                        | 9 739                                                                                                                                                                    | 615             | 9 739         |          615 |
+| TOTALGENERAL                                                                                                                                                             | TOTALGENERAL                                                                                                                                                                                                                                                                                       | 9 739                                                                                                                                                                    | 743             | 9 739         |          743 |
+| - d'exploitation - financières - exceptionnelles Dont dotations et reprises Titres mis en équivalence : montant de la dépréciation à la clôture de l'exercice calculée { | - d'exploitation - financières - exceptionnelles Dont dotations et reprises Titres mis en équivalence : montant de la dépréciation à la clôture de l'exercice calculée {                                                                                                                           | - d'exploitation - financières - exceptionnelles Dont dotations et reprises Titres mis en équivalence : montant de la dépréciation à la clôture de l'exercice calculée { | 615 128         | 9 739         |              |
+
+## Produits à recevoir
+
+|                               | Etat exprimé en euros RèglementANC 2022-06   | 31/12/2025   |
+|-------------------------------|----------------------------------------------|--------------|
+| Total des Produits à recevoir |                                              | 46 490       |
+| Autres créances clients       |                                              | 13 228       |
+| CLIENTS FACTURES A ETABLIR    | 13 228                                       |              |
+| Autres créances               |                                              | 33 261       |
+| FOURN RRR A OBTENIR           | 9 646                                        |              |
+| ETAT PRODUITS A RECEVOIR      | 21 681                                       |              |
+| INTERETS COURUS A RECEVOIR    | 1 934                                        |              |
+
+## Charges à payer
+
+|                                                        | Etat exprimé en euros   | Etat exprimé en euros   | 31/12/2025   |
+|--------------------------------------------------------|-------------------------|-------------------------|--------------|
+| Total des Charges à payer                              |                         |                         | 552 991      |
+| Emprunts et dettes auprès des établissements de crédit |                         |                         | 3 482        |
+| Int.courus / emp.éts crédit                            |                         | 1 784                   |              |
+| INTERETS COURUS A PAYER                                |                         | 1 698                   |              |
+| Dettes fournisseurs et comptes rattachés               |                         |                         | 152 908      |
+| FOURN FACTURES NON PARVENUES                           |                         | 152 908                 |              |
+| Dettes fiscales et sociales                            |                         |                         | 359 790      |
+| PERS CONGES A PAYER                                    |                         | 167 596                 |              |
+| PERS AUTRES CHARGES A PAYER                            |                         | 60 000                  |              |
+| CHARGES SOCIALES SUR CONGES A PAYER                    |                         | 66 835                  |              |
+| CHARGES A PAYER                                        |                         | 63 931                  |              |
+| TA A PAYER                                             |                         | 1 224                   |              |
+| FORMATION A PAYER                                      |                         | 204                     |              |
+| Autres dettes                                          |                         |                         | 36 812       |
+| CLIENTS RRR A ACCORDER                                 |                         | 36 812                  |              |
+
+## Charges constatées d'avance
+
+| Etat exprimé en euros                         | Période   | Montants   | 31/12/2025   |
+|-----------------------------------------------|-----------|------------|--------------|
+| Charges constatées d'avance - EXPLOITATION    |           |            | 121 891      |
+| Charges constatées d'avance - FINANCIERES     |           |            |              |
+| Charges constatées d'avance - EXCEPTIONNELLES |           |            |              |
+| TOTAL                                         | TOTAL     | TOTAL      | 121 891      |
+
+## Produits constatés d'avance
+
+| Etat exprimé en euros                       | Période   | Montants   | 31/12/2025   |
+|---------------------------------------------|-----------|------------|--------------|
+| Produits constatés d'avance - EXPLOITATION  |           |            | 2 129        |
+| Produits constatés d'avance - FINANCIERS    |           |            |              |
+| Produits constatés d'avance - EXCEPTIONNELS |           |            |              |
+| TOTAL                                       | TOTAL     | TOTAL      | 2 129        |
+
+## Créances et Dettes
+
+|                                                    |                                                    | Etat exprimé en euros RèglementANC 2022-06   | 31/12/2025   | 1 an au plus   | plus d'1 an   |
+|----------------------------------------------------|----------------------------------------------------|----------------------------------------------|--------------|----------------|---------------|
+| CREANCES                                           | Créances rattachées à des participations           |                                              |              |                |               |
+| CREANCES                                           | Prêts                                              |                                              |              |                |               |
+| CREANCES                                           | Autres immobilisations financières                 |                                              | 6 310        |                | 6 310         |
+| CREANCES                                           | Clients douteux ou litigieux                       |                                              | 657          | 657            |               |
+| CREANCES                                           | Autres créances clients                            |                                              | 2 499 973    | 2 499 973      |               |
+|                                                    | Créances représentatives des titres prêtés         |                                              |              |                |               |
+|                                                    | Personnel et comptes rattachés                     |                                              |              |                |               |
+|                                                    | Sécurité sociale et autres organismes sociaux      |                                              |              |                |               |
+|                                                    | Impôts sur les bénéfices                           |                                              |              |                |               |
+|                                                    | Taxes sur la valeur ajoutée                        |                                              | 176 165      | 176 165        |               |
+|                                                    | Autres impôts, taxes versements assimilés          |                                              |              |                |               |
+|                                                    | Divers                                             |                                              | 21 681       | 21 681         |               |
+|                                                    | Groupe et associés                                 |                                              | 604          | 604            |               |
+|                                                    | Débiteurs divers                                   |                                              | 32 081       | 32 081         |               |
+|                                                    | Charges constatées d'avance                        |                                              | 121 891      | 121 891        |               |
+|                                                    | TOTALDES                                           | CREANCES                                     | 2 859 362    | 2 853 052      | 6 310         |
+| Prêts accordés en cours                            | Prêts accordés en cours                            | Prêts accordés en cours                      |              |                |               |
+| Remboursements obtenus en cours d'exercice         | Remboursements obtenus en cours d'exercice         |                                              |              |                |               |
+| Prêts et avances consentis aux associés (personnes | Prêts et avances consentis aux associés (personnes | physiques)                                   |              |                |               |
 
-Code de commerce - Légifrance :
+|                                                                                                                                                                            | 31/12/2025        | 1 an au plus              | 1 à 5 ans   | plus de 5 ans   |
+|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|---------------------------|-------------|-----------------|
+| Emprunts obligataires convertibles Autres emprunts obligataires Emprunts dettes ets de crédit à 1an max. à l'origine Emprunts dettes ets de crédit à plus 1 an à l'origine | 1 698 2 167 948   | 1 698 600 394             | 1 517 263   | 50 292          |
+| Emprunts et dettes financières divers Fournisseurs et comptes rattachés Personnel et comptes rattachés                                                                     | 1 216 615 242 108 | 1 216 615 242 108 255 352 |             |                 |
+| Sécurité sociale et autres organismes sociaux                                                                                                                              | 255 352           | 36 177                    |             |                 |
+| Impôts sur les bénéfices                                                                                                                                                   | 36 177            |                           |             |                 |
+| Taxes sur la valeur ajoutée                                                                                                                                                | 17 353            | 17 353                    |             |                 |
+| Obligations cautionnées                                                                                                                                                    | 70 078            | 70 078                    |             |                 |
+| Autres impôts, taxes et assimilés Dettes sur immobilisations et comptes rattachés Groupe et associés                                                                       |                   |                           |             |                 |
+| Autres dettes Dette représentative de titres empruntés                                                                                                                     | 65 557            | 65 557                    |             |                 |
+| TOTALDES DETTES                                                                                                                                                            | 4 075 015         |                           |             |                 |
+| souscrits en cours d'exercice                                                                                                                                              |                   | 2 507 461                 | 1 517 263   | 50 292          |
+| Emprunts Emprunts remboursés en cours d'exercice                                                                                                                           | 516 970 1 011 980 |                           |             |                 |
 
-https://www.legifrance.gouv.fr/codes/texte\_lc/LEGITEXT000005634379
+## Charges à répartir
 
-## 2.4 Art. D441-4 - Délais de paiement
+<!-- image -->
 
-Le Commissaire aux Comptes atteste la sincérité et la concordance des informations relatives aux délais de paiement mentionnées dans les comptes annuels.
+ANNEXE - Elément 6.14
 
-Art. D441-4 (Légifrance) :
+## Capital social
 
-https://www.legifrance.gouv.fr/codes/article\_lc/LEGIARTI000036392952
+<!-- image -->
 
-## 3. Code Général des Impôts (CGI)
+## Variations des Capitaux Propres
 
-## 3.1 Art. 39-1.5e - Provisions pour dépréciation
+| Etat exprimé en euros                      | Capitaux propres clôture 31/12/2024   | Affectation du résultat N-1 1   | effet rétroactif Apports avec   | cours d'exercice Variations en 2   | clôture Capitaux propres 31/12/2025   |
+|--------------------------------------------|---------------------------------------|---------------------------------|---------------------------------|------------------------------------|---------------------------------------|
+| RèglementANC 2022-06                       |                                       |                                 |                                 |                                    |                                       |
+| Capital social                             | 185 370                               |                                 |                                 |                                    | 185 370                               |
+| Primes d'émission, de fusion, d'apport ... | 245 715                               |                                 |                                 |                                    | 245 715                               |
+| Ecarts de réévaluation                     |                                       |                                 |                                 |                                    |                                       |
+| Réserve légale                             | 20 000                                |                                 |                                 |                                    | 20 000                                |
+| Réserves statutaires ou contractuelles     |                                       |                                 |                                 |                                    |                                       |
+| Réserves réglementées                      |                                       |                                 |                                 |                                    |                                       |
+| Autres réserves                            | 3 723 974                             | 465 336                         |                                 |                                    | 4 189 309                             |
+| Report à nouveau                           |                                       |                                 |                                 |                                    |                                       |
+| Résultat de l'exercice                     | 615 336                               | (615 336)                       |                                 | 713 591                            | 713 591                               |
+| Subventions d'investissement               | 637 083                               |                                 |                                 | 37 903                             | 674 986                               |
+| Provisions réglementées                    |                                       |                                 |                                 |                                    |                                       |
+| TOTAL                                      | 5 427 477                             | (150 000)                       |                                 | 751 494                            | 6 028 971                             |
 
-Définit les règles fiscales applicables aux provisions pour dépréciation des titres mis en équivalence. Cité dans le tableau des Provisions du document LUCULLUS (page 41) : la dépréciation à la clôture de l'exercice est calculée selon les règles de cet article.
+Date de l'assemblée générale
 
-CGI art. 39 (Légifrance) : https://www.legifrance.gouv.fr/codes/article\_lc/LEGIARTI000006302570
+29/04/2025
 
-## 4. Livre des Procédures Fiscales - FEC
+Dividendes attribués
 
-## 4.1 Art. A47 A-1 - Format réglementaire du FEC
+150 000
 
-Définit le format du Fichier des Écritures Comptables (FEC) que toute entreprise tenant une comptabilité informatisée doit pouvoir fournir lors d'un contrôle fiscal. Principales exigences :
+dont dividende provenant du résultat n-1 1
 
-- 18 colonnes obligatoires dans un ordre précis
-- JournalCode, JournalLib, EcritureNum, EcritureDate, CompteNum, CompteLib, CompAuxNum, CompAuxLib, PieceRef, PieceDate, EcritureLib, Debit, Credit, EcritureLet, DateLet, ValidDate, Montantdevise, Idevise
-- Écritures classées par ordre chronologique de validation
-- Fichier unique par exercice (sauf dérogation volumétrie)
-- Format texte à plat (CSV) ou XML selon les normes DGFiP
+150 000
 
-Art. A47 A-1 LPF (Légifrance) : https://www.legifrance.gouv.fr/codes/article\_lc/LEGIARTI000027804775/
+Capitaux propres à l'ouverture de l'exercice après affectation du résultat n-1
 
-## 4.2 Art. L47 A - Obligation de remise du FEC
+Capitaux propres à l'ouverture de l'exercice après apports avec effet rétroactif
 
-Oblige le contribuable à remettre la copie du FEC au début des opérations de contrôle fiscal, sous forme dématérialisée répondant aux normes de l'art. A47 A-1.
+2
 
-Art. L47 A LPF (Légifrance) : https://www.legifrance.gouv.fr/codes/article\_lc/LEGIARTI000037526053
+Dont variation dues à des modifications de structure au cours de l'exercice
 
-## 5. Liasse Fiscale - Formulaires DGFiP
+Variation des capitaux propres au cours de l'exercice hors opérations de structure
 
-## 5.1 Formulaires CERFA - Régime réel normal (BIC/IS)
+5 277 477
 
-Ensemble des tableaux que les entreprises au régime réel normal doivent télétransmettre à la DGFiP chaque année. Correspondance avec les états comptables :
+5 277 477
 
-| CERFA      | État comptable           | Contenu                                                                                                                    |
-|------------|--------------------------|----------------------------------------------------------------------------------------------------------------------------|
-| 2050-SD    | Bilan Actif              | Immobilisations incorporelles, corporelles, financières, stocks, créances, disponibilités -3colonnes : Brut / Amort. / Net |
-| 2051-SD    | Bilan Passif             | Capitaux propres, provisions pour risques et charges, dettes financières, d'exploitation et diverses                       |
-| 2052-SD    | Compte de résultat (1/2) | Produits et charges d'exploitation -Résultat d'exploitation                                                                |
-| 2053-SD    | Compte de résultat (2/2) | Résultat financier, résultat exceptionnel, IS, participation, résultat net                                                 |
-| 2054-SD    | Immobilisations          | Mouvements des immobilisations (acquisitions, cessions, virements)                                                         |
-| 2055-SD    | Amortissements           | Dotations et cumul d'amortissements -modes linéaire et dégressif                                                           |
-| 2056-SD    | Provisions               | État des provisions réglementées, pour risques/charges, pour dépréciation                                                  |
-| 2057-SD    | Créances & Dettes        | Échéances : 1 an, 1 à 5 ans, plus de 5 ans                                                                                 |
-| 2058-A à C | Résultat fiscal          | Détermination du résultat fiscal, déficits, affectation du résultat                                                        |
-| 2059-A à G | Tableaux complémentaires | Plus-values, moins-values, filiales, frais généraux, balance des comptes                                                   |
-| 2065-SD    | IS -Déclaration          | Imprimé principal de déclaration des résultats à l'impôt sur les sociétés                                                  |
+601 494
 
-Liasse fiscale officielle DGFiP (2050) : https://www.impots.gouv.fr/formulaire/2050-liasse/liasse-fiscale-duregime-reel-normal-en-matiere-de-bic-et-dis
+## Ventilation du chiffre d'affaires
 
-## 5.2 Télédéclaration et délais
+| Etat exprimé en euros         | France    | Export    | Total      |
+|-------------------------------|-----------|-----------|------------|
+| Ventes de marchandises        | 840 634   | 429 043   | 1 269 677  |
+| Production vendue de biens    | 7 933 156 | 1 453 128 | 9 386 284  |
+| Production vendue de travaux  |           |           |            |
+| Production vendue de services | 476 437   | 774 066   | 1 250 503  |
+| TOTAL                         | 9 250 226 | 2 656 238 | 11 906 464 |
 
-La transmission de la liasse fiscale est obligatoirement dématérialisée via le protocole EDI-TDFC. Toute transmission papier est invalide.
+## Ventilation de l'impôt sur les bénéfices
 
-- Délai de dépôt : 5 mai 2026 pour les exercices clos au 31 décembre 2025
-- Délai avec EDI : + 15 jours calendaires → 20 mai 2026
-- Non-respect des délais : majorations significatives
+Impôts (1)
 
-Informations liasses DGFiP :
+Résultat avant impôts
 
-https://www.impots.gouv.fr/professionnel/les-liasses-fiscales
+RESULTAT COURANT
 
-## 6. Tableau Récapitulatif - 27 Sources Officielles
+RESULTAT EXCEPTIONNEL ( et participation )
 
-Toutes les réglementations mentionnées dans l'analyse du document LUCULLUS et les échanges associés, avec leurs liens cliquables.
+RESULTAT COMPTABLE
 
-| Référence                      | Source     | Objet                                                                                                           | Lien officiel                                           |
-|--------------------------------|------------|-----------------------------------------------------------------------------------------------------------------|---------------------------------------------------------|
-| ANC n°2014-03 (2014)           | ANC        | Plan Comptable Général- texte de base applicable à toutes les entreprises                                       | https://www.anc.gouv.fr/normes-comptables-francaises/…  |
-| ANC n°2022-06 (2022) -page ANC | ANC        | PCG 2025 -Modernisation des états financiers, obligatoire au 01/01/2025                                         | https://www.anc.gouv.fr/reglement-ndeg-2022-06-du-4- n… |
-| ANC n°2022-06 -PDF officiel    | ANC        | Texte intégral du règlement ANC 2022-06 (homologué)                                                             | https://www.anc.gouv.fr/files/anc/files/1_Normes_fran…  |
-| ANC n°2022-06 -PDF commenté    | ANC        | Version avec commentaires infra-réglementaires du règlement ANC 2022-06                                         | https://www.anc.gouv.fr/files/anc/files/1_Normes_fran…  |
-| ANC n°2024-05 (2024)           | ANC        | Comptes consolidés- nouvelles dispositions restructuration entre entités sous contrôle commun                   | https://www.anc.gouv.fr/normes-comptables-francaises/…  |
-| ANC n°2024-06 (2024)           | ANC        | Comptes annuels des sociétés d'épargne forestière et groupements forestiers d'investissement                    | https://www.anc.gouv.fr/reglement-ndeg-2024-06          |
-| ANC n°2024-07 (2024)           | ANC        | Distinction dettes / autres fonds propres -modifie PCG, comptes consolidés et secteurs spécifiques              | https://www.anc.gouv.fr/reglement-anc-ndeg2024-07       |
-| Recueil PCG 2025 (consolidé)   | ANC        | Version consolidée du Plan Comptable Général applicable au 01/01/2025 (versions 2024, 2025, 2026)               | https://www.anc.gouv.fr/normes-comptables-francaises/…  |
-| PCG art. 214-15                | ANC        | Test de dépréciation obligatoire du fonds commercial -au moins une fois par exercice                            | https://www.anc.gouv.fr/normes-comptables-francaises/…  |
-| PCG art. 821-1                 | ANC        | Modèle de bilan -système de base (actif et passif)                                                              | https://www.anc.gouv.fr/normes-comptables-francaises/…  |
-| PCG art. 821-2                 | ANC        | Modèle de compte de résultat -système de base                                                                   | https://www.anc.gouv.fr/normes-comptables-francaises/…  |
-| PCG art. 822-1 / 822-2         | ANC        | Modèles abrégés bilan et compte de résultat -petites entreprises                                                | https://www.anc.gouv.fr/normes-comptables-francaises/…  |
-| C. Com. L123-12 à L123-28      | Légifrance | Obligations comptables de tous les commerçants -tenue des comptes, bilan, CR, image fidèle, conservation 10 ans | https://www.legifrance.gouv.fr/codes/section_lc/LEGIT…  |
-| C. Com. L123-16                | Légifrance | Présentation simplifiée des comptes -petites et moyennes entreprises (seuils)                                   | https://www.legifrance.gouv.fr/codes/article_lc/LEGIA…  |
-| C. Com. L123-16- 1             | Légifrance | Définition des micro- entreprises comptables- seuils spécifiques                                                | https://www.legifrance.gouv.fr/codes/article_lc/LEGIA…  |
-| C. Com. L123-22                | Légifrance | Documents en euros et en français -conservation pendant 10 ans                                                  | https://www.legifrance.gouv.fr/codes/article_lc/LEGIA…  |
+31/12/2025
 
-| Référence                       | Source     | Objet                                                                                                        | Lien officiel                                          |
-|---------------------------------|------------|--------------------------------------------------------------------------------------------------------------|--------------------------------------------------------|
-| C. Com. L821-53                 | Légifrance | Justification des appréciations du Commissaire aux Comptes                                                   | https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEX… |
-| C. Com. R821- 180               | Légifrance | Responsabilités du Commissaire aux Comptes dans l'audit des comptes annuels                                  | https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEX… |
-| C. Com. D441-4                  | Légifrance | Attestation de sincérité sur les délais de paiement par le Commissaire aux Comptes                           | https://www.legifrance.gouv.fr/codes/article_lc/LEGIA… |
-| Décret n°2024- 152 (28/02/2024) | Légifrance | Relèvement des seuils de présentation simplifiée des comptes (art. L123-16 C. Com.)                          | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049… |
-| Décret n°2014- 136 (17/02/2014) | Légifrance | Définition des seuils des micro-entreprises et petites entreprises (art. L123-16 et L123-16-1)               | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000028… |
-| CGI art. 39-1.5e                | Légifrance | Provisions pour dépréciation des titres mis en équivalence -règles fiscales applicables                      | https://www.legifrance.gouv.fr/codes/article_lc/LEGIA… |
-| LPF art. A47 A-1                | Légifrance | FEC -Fichier des Écritures Comptables : format réglementaire, 18 colonnes obligatoires, normes de remise     | https://www.legifrance.gouv.fr/codes/article_lc/LEGIA… |
-| LPF art. L47 A                  | Légifrance | Obligation de remise du FEC lors d'un contrôle fiscal- forme dématérialisée                                  | https://www.legifrance.gouv.fr/codes/article_lc/LEGIA… |
-| CERFA 2050-SD                   | DGFiP      | Bilan Actif (liasse fiscale régime réel normal BIC/IS)                                                       | https://www.impots.gouv.fr/formulaire/2050-liasse/lia… |
-| CERFA 2051 à 2059               | DGFiP      | Liasse fiscale complète : bilan passif, CR, immobilisations, provisions, résultat fiscal, plus- values       | https://www.impots.gouv.fr/formulaire/2050-liasse/lia… |
-| EDI-TDFC (télédéclaration)      | DGFiP      | Protocole de transmission dématérialisée obligatoire de la liasse fiscale -délai : 5 mai (+ 15j si EDI) 2026 | https://www.impots.gouv.fr/professionnel/les-liasses-… |
+937 920
 
-## 7. Application au Document LUCULLUS
+Etat exprimé en
 
-Mapping entre les réglementations et leur apparition concrète dans les Comptes Sociaux 2025 de la SAS LUCULLUS (exercice 01/01/2025 - 31/12/2025) :
+euros
 
-| Référence                       | Page / Document                 | Application concrète                                                                                                          |
-|---------------------------------|---------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
-| ANC n°2014-03 + 2022-06         | Page 35 -Règles et Méthodes     | Cité explicitement comme base des comptes annuels                                                                             |
-| C. Com. L123-12 à L123-28       | Page 35 -Règles et Méthodes     | Base légale des obligations comptables                                                                                        |
-| PCG art. 214-15                 | Page 36 -Règles et Méthodes     | Test d'impairment du fonds commercial 125 K€ via multiples EBITDA                                                             |
-| C. Com. L821-53 + R821- 180     | Pages 26-29 -Rapport CAC        | Fondement du rapport de Maud Parzyjagla (F. Leclercq & Associés, 04/04/2026)                                                  |
-| C. Com. D441-4                  | Page 28 -Rapport CAC            | Attestation délais de paiement par le CAC                                                                                     |
-| CGI art. 39-1.5e                | Page 41 -Tableau Provisions     | Calcul dépréciation titres en équivalence à la clôture                                                                        |
-| ANC 2022-06 (mention directe)   | Pages 39 à 50 -Tableaux annexes | Mention 'Règlement ANC 2022-06' sur chaque tableau (Immobilisations, Amortissements, Provisions, Créances, Capitaux Propres…) |
-| CERFA 2050 / 2051 / 2052 / 2053 | Liasse fiscale DGFiP            | Correspondance directe avec le Bilan Actif, Passif et les 2 parties du Compte de Résultat                                     |
-| LPF art. A47 A-1                | Comptabilité informatisée       | FEC généré par le logiciel BDL Valenciennes -18 colonnes obligatoires                                                         |
+Résultat après impôts
 
-Document généré automatiquement - Sources : ANC (anc.gouv.fr) · Légifrance (legifrance.gouv.fr) · DGFiP (impots.gouv.fr) - Juin 2026
+(1) après retraitements fiscaux.
+
+Règlement ANC 2022-06
+
+937 920
+
+937 920
+
+937 920
+
+## Répartition des effectifs par catégorie
+
+|                             |                                                      |   Interne | Externe   |
+|-----------------------------|------------------------------------------------------|-----------|-----------|
+| EFFECTIFMOYEN PAR CATEGORIE | Cadres et Autres catégories Employés, TOTAL Ouvriers |         2 |           |
+
+<!-- image -->
+
+## Crédit-Bail
+
+| Etat exprimé en euros                  | Etat exprimé en euros                  | Terrains   | Constructions   | Matériels et outillages   | Autres    | 31/12/2025   |
+|----------------------------------------|----------------------------------------|------------|-----------------|---------------------------|-----------|--------------|
+| VALEURD'ORIGINE                        | VALEURD'ORIGINE                        |            |                 |                           | 8 190 067 | 8 190 067    |
+| AMORTISSEMENTS                         | Cumul exercices antérieurs             |            |                 |                           | 1 408 795 | 1 408 795    |
+| Dotation exercice                      |                                        |            |                 |                           | 639 773   | 639 773      |
+|                                        | TOTAL                                  |            |                 |                           | 2 048 569 | 2 048 569    |
+| REDEVANCES PAYEES Cumul                | exercices antérieurs                   |            |                 |                           | 2 339 451 | 2 339 451    |
+| Redevances                             | Exercice                               |            |                 |                           | 763 004   | 763 004      |
+|                                        | TOTAL                                  |            |                 |                           | 3 102 455 | 3 102 455    |
+| RESTANT A PAYER à 1 à                  | an au plus                             |            |                 |                           | 760 629   | 760 629      |
+| entre 1 et 5                           | ans                                    |            |                 |                           | 2 754 985 | 2 754 985    |
+|                                        | plus de 5 ans                          |            |                 |                           | 3 144 607 | 3 144 607    |
+| REDEV.                                 | TOTAL                                  |            |                 |                           | 6 660 221 | 6 660 221    |
+| RESIDUELLE                             | à 1 an au plus                         |            |                 |                           | 261       | 261          |
+|                                        | entre 1 et 5 ans                       |            |                 |                           | 3 639     | 3 639        |
+|                                        | à plus de 5 ans                        |            |                 |                           | 2         | 2            |
+| VALEUR                                 | TOTAL                                  |            |                 |                           | 3 903     | 3 903        |
+| MONTANT PRIS EN CHARGE DANS L'EXERCICE | MONTANT PRIS EN CHARGE DANS L'EXERCICE |            |                 |                           |           |              |
+
+Etat exprimé en euros
+
+## INFORMATIONS COMPLEMENTAIRES SUR LE BILAN PASSIF
+
+En 2018, la société Lucullus a souscrit deux prêts :
+
+- un prêt de 65800 € à la BPN, nantissement du fonds de commerce en principal et intérêts
+
+- un prêt de 100 000€ au CIC, nantissement du fonds de commerce en principal et intérêts
+
+En 2019, la société Lucullus a souscrit deux prêts :
+
+- un prêt de 400 000 € au CIC débloqué en plusieurs  fois, sur 2019 déblocage de 269 237.66€  nantissement du fonds de commerce en principal et intérêts
+
+En 2020, la société Lucullus a souscrit trois prêts :
+
+- un prêt de 350 000 à la BNP, nantissement du fond de commerce jusqu'au 10-03-2025
+
+- les 2 autres prêts ne sont pas garantis
+
+En 2021, la société Lucullus a souscrit un prêt  auprès de la banque CIC pour 52 000 €. Ce prêt ne contient ni caution, ni garantie.
+
+En 2022, la société Lucullus a souscrit un prêt auprès de la banque Crédit Agricole pour 350 000 €. Ce prêt ne contient ni caution, ni garantie.
+
+En 2023, la société Lucullus a souscrit deux prêts auprès de la CIC et de la Banque populaire du Nord  pour 229 000 € et 313 000€. Ces prêts  ne contiennent ni caution, ni garantie.
+
+En 2024, la société Lucullus a souscrit cinq prêts ne contenant ni caution, ni garantie.
+
+En 2025, la société Lucullus a souscrit quatre prêts ne contenant ni caution, ni garantie.
+
+## AUTRES INFORMATIONS COMPLEMENTAIRES
+
+La provision indemnité de départ à la retraite n'est pas comptabilisée. L'indemnité de départ à la retraite à 67 ans avec un taux d'actualisation de 3.96% est estimé à 94 583 €.
+
+## Annexe libre
 

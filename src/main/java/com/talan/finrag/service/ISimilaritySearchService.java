@@ -5,15 +5,15 @@ import com.talan.finrag.dto.SearchResultDto;
 import com.talan.finrag.enums.DocumentType;
 
 import java.util.List;
+import java.util.UUID;
 
 public interface ISimilaritySearchService {
 
-    List<SearchResultDto> search(String query, int topK, DocumentType documentType);
+    List<SearchResultDto> search(String query, int topK, DocumentType documentType, UUID conversationId);
 
     /**
-     * Recherche simultanément dans fin-report et fin-regulation, mais garde les deux résultats
-     * dans des listes séparées (pas de fusion/tri commun) : chaque store a son propre topK et ne
-     * fait plus concurrence à l'autre pour son classement.
+     * conversationId scinde uniquement la recherche dans les rapports (fin_report) : les
+     * règlements (fin_regulation) restent une base commune, toujours cherchée en entier.
      */
-    MultiStoreSearchResult searchAll(String query, int topK);
+    MultiStoreSearchResult searchAll(String query, int topK, UUID conversationId);
 }

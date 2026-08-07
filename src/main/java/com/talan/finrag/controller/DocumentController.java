@@ -2,15 +2,17 @@ package com.talan.finrag.controller;
 
 import com.talan.finrag.dto.DocumentChunkDto;
 import com.talan.finrag.dto.DocumentUploadResponseDto;
+import com.talan.finrag.dto.IngestionHistoryDto;
 import com.talan.finrag.dto.IngestionHistoryPageDto;
 import com.talan.finrag.dto.IngestionJobCreatedDto;
 import com.talan.finrag.dto.IngestionJobStatusDto;
 import com.talan.finrag.dto.IngestionResponseDto;
+import com.talan.finrag.entity.IngestionHistory;
 import com.talan.finrag.enums.DocumentType;
 import com.talan.finrag.enums.IngestionStep;
 import com.talan.finrag.model.Chunk;
 import com.talan.finrag.repository.IngestionHistoryRepository;
-import com.talan.finrag.repository.IngestionHistoryRepository.IngestionHistoryRecord;
+import com.talan.finrag.repository.IngestionHistorySpecifications;
 import com.talan.finrag.service.IChunkStorageService;
 import com.talan.finrag.service.IChunkingService;
 import com.talan.finrag.service.IDocumentService;
@@ -24,6 +26,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -43,6 +48,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 
 @Slf4j
@@ -61,6 +67,10 @@ public class DocumentController {
     private final IChunkStorageService chunkStorageService;
     private final IngestionJobRegistry ingestionJobRegistry;
     private final ExecutorService ingestionExecutor;
+
+    private static final Set<String> SORTABLE_FIELDS = Set.of(
+            "documentName", "regulationType", "strategy", "chunkCount", "success", "createdAt"
+    );
 
     @PostMapping("/upload")
     public ResponseEntity<List<Chunk>> uploadDocument(
@@ -89,13 +99,14 @@ public class DocumentController {
             @RequestParam("file") MultipartFile file,
             @RequestParam(defaultValue = "MIXED") String strategy,
             @RequestParam(required = false) Integer maxTokens,
-            @RequestParam(required = false) Double overlapRatio
+            @RequestParam(required = false) Double overlapRatio,
+            @RequestParam(required = false) java.util.UUID conversationId
     ) {
         long start = System.currentTimeMillis();
         try {
-            DocumentUploadResponseDto result = documentService.ingestReport(file, strategy, maxTokens, overlapRatio);
+            DocumentUploadResponseDto result = documentService.ingestReport(file, strategy, maxTokens, overlapRatio, conversationId);
             return ResponseEntity.status(HttpStatus.CREATED)
-                    .body(IngestionResponseDto.ok(System.currentTimeMillis() - start, result.totalChunks()));
+                    .body(IngestionResponseDto.ok(System.currentTimeMillis() - start, result.totalChunks(), result.conversationId(), result.document()));
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(IngestionResponseDto.fail(System.currentTimeMillis() - start, e.getMessage()));
@@ -126,14 +137,27 @@ public class DocumentController {
                     step -> ingestionJobRegistry.updateStep(jobId, step));
 
             ingestionJobRegistry.updateStep(jobId, IngestionStep.STORING);
-            Long historyId = ingestionHistoryRepository.insert(
-                    documentName, regulationType, strategy, result.totalChunks(), true, null, storedFilePath);
+            IngestionHistory saved = ingestionHistoryRepository.save(IngestionHistory.builder()
+                    .documentName(documentName)
+                    .regulationType(regulationType)
+                    .strategy(strategy)
+                    .chunkCount(result.totalChunks())
+                    .success(true)
+                    .filePath(storedFilePath)
+                    .build());
 
-            ingestionJobRegistry.complete(jobId, historyId);
+            ingestionJobRegistry.complete(jobId, saved.getId());
         } catch (Exception e) {
             log.error("Ingestion {} ({}) a échoué", jobId, documentName, e);
             pdfStorageService.delete(storedFilePath);
-            ingestionHistoryRepository.insert(documentName, regulationType, strategy, 0, false, e.getMessage(), null);
+            ingestionHistoryRepository.save(IngestionHistory.builder()
+                    .documentName(documentName)
+                    .regulationType(regulationType)
+                    .strategy(strategy)
+                    .chunkCount(0)
+                    .success(false)
+                    .errorMessage(e.getMessage())
+                    .build());
             ingestionJobRegistry.fail(jobId, e.getMessage());
         }
     }
@@ -153,43 +177,62 @@ public class DocumentController {
             @RequestParam(required = false, defaultValue = "0") int page,
             @RequestParam(required = false, defaultValue = "4") int size
     ) {
-        IngestionHistoryRepository.Page result = ingestionHistoryRepository.findPage(search, sortBy, sortDir, page, size);
-        return ResponseEntity.ok(new IngestionHistoryPageDto(result.content(), result.totalElements(), page, size));
+        String sortField = SORTABLE_FIELDS.contains(sortBy) ? sortBy : "createdAt";
+        Sort.Direction direction = "asc".equalsIgnoreCase(sortDir) ? Sort.Direction.ASC : Sort.Direction.DESC;
+        Pageable pageable = PageRequest.of(Math.max(0, page), Math.max(1, size), Sort.by(direction, sortField));
+
+        org.springframework.data.domain.Page<IngestionHistory> result =
+                ingestionHistoryRepository.findAll(IngestionHistorySpecifications.matching(search), pageable);
+        List<IngestionHistoryDto> content = result.getContent().stream().map(this::toDto).toList();
+        return ResponseEntity.ok(new IngestionHistoryPageDto(content, result.getTotalElements(), page, size));
     }
 
     @DeleteMapping("/regulation/{id}")
     public ResponseEntity<Void> deleteRegulation(@PathVariable Long id) {
-        Optional<IngestionHistoryRecord> record = ingestionHistoryRepository.findById(id);
+        Optional<IngestionHistory> record = ingestionHistoryRepository.findById(id);
         if (record.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
 
-        IngestionHistoryRecord entry = record.get();
-        chunkStorageService.deleteByDocument(entry.documentName(), DocumentType.REGULATION);
-        pdfStorageService.delete(entry.filePath());
+        IngestionHistory entry = record.get();
+        chunkStorageService.deleteByDocument(entry.getDocumentName(), DocumentType.REGULATION);
+        pdfStorageService.delete(entry.getFilePath());
         ingestionHistoryRepository.deleteById(id);
 
-        log.info("Ingestion {} ({}) supprimée", id, entry.documentName());
+        log.info("Ingestion {} ({}) supprimée", id, entry.getDocumentName());
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/regulation/{id}/pdf")
     public ResponseEntity<Resource> getRegulationPdf(@PathVariable Long id) throws Exception {
-        Optional<IngestionHistoryRecord> record = ingestionHistoryRepository.findById(id);
-        if (record.isEmpty() || record.get().filePath() == null) {
+        Optional<IngestionHistory> record = ingestionHistoryRepository.findById(id);
+        if (record.isEmpty() || record.get().getFilePath() == null) {
             return ResponseEntity.notFound().build();
         }
 
-        Path pdfPath = Path.of(record.get().filePath());
+        Path pdfPath = Path.of(record.get().getFilePath());
         if (!Files.exists(pdfPath)) {
             return ResponseEntity.notFound().build();
         }
 
-        String safeFilename = sanitizeFilename(record.get().documentName());
+        String safeFilename = sanitizeFilename(record.get().getDocumentName());
         return ResponseEntity.ok()
                 .contentType(MediaType.APPLICATION_PDF)
                 .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + safeFilename + "\"")
                 .body(new FileSystemResource(pdfPath));
+    }
+
+    private IngestionHistoryDto toDto(IngestionHistory entity) {
+        return new IngestionHistoryDto(
+                entity.getId(),
+                entity.getDocumentName(),
+                entity.getRegulationType(),
+                entity.getStrategy(),
+                entity.getChunkCount(),
+                entity.isSuccess(),
+                entity.getErrorMessage(),
+                entity.getCreatedAt()
+        );
     }
 
     private String sanitizeFilename(String filename) {

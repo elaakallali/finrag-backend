@@ -7,6 +7,7 @@ import com.talan.finrag.enums.IngestionStep;
 import com.talan.finrag.model.Chunk;
 import com.talan.finrag.service.IChunkStorageService;
 import com.talan.finrag.service.IChunkingService;
+import com.talan.finrag.service.IConversationService;
 import com.talan.finrag.service.IDocumentService;
 import com.talan.finrag.util.ChunkAssembler;
 import com.talan.finrag.util.PageMetadataResolver;
@@ -21,6 +22,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 
@@ -32,15 +34,17 @@ public class DocumentService implements IDocumentService {
     private final ParsingService parsingService;
     private final ChunkingStrategyFactory chunkingStrategyFactory;
     private final IChunkStorageService chunkStorageService;
+    private final IConversationService conversationService;
     private final ChunkAssembler chunkAssembler;
     private final PageMetadataResolver pageMetadataResolver;
 
     @Override
     public DocumentUploadResponseDto ingestReport(
-            MultipartFile file, String strategy, Integer maxTokens, Double overlapRatio) throws Exception {
+            MultipartFile file, String strategy, Integer maxTokens, Double overlapRatio, UUID conversationId) throws Exception {
         String document = resolveDocumentName(file);
+        UUID resolvedConversationId = conversationService.getOrCreateForDocument(conversationId, document);
         String markdown = parsingService.extractText(file);
-        return ingestFromMarkdown(document, DocumentType.REPORT, strategy, markdown, maxTokens, overlapRatio);
+        return ingestFromMarkdown(document, DocumentType.REPORT, strategy, markdown, maxTokens, overlapRatio, resolvedConversationId);
     }
 
     @Override
@@ -56,25 +60,23 @@ public class DocumentService implements IDocumentService {
         List<Chunk> chunks = chunkAssembler.fromSections(sections);
 
         onStep.accept(IngestionStep.EMBEDDING);
-        List<Chunk> stored = chunkStorageService.store(chunks, null, documentName, DocumentType.REGULATION);
+        List<Chunk> stored = chunkStorageService.store(chunks, null, documentName, DocumentType.REGULATION, null);
 
         log.info("Document {} ingéré dans {} ({} chunks)", documentName, DocumentType.REGULATION.getValue(), stored.size());
-        return new DocumentUploadResponseDto("OK", documentName, stored.size(), stored);
+        return new DocumentUploadResponseDto("OK", documentName, stored.size(), stored, null);
     }
 
     private DocumentUploadResponseDto ingestFromMarkdown(
             String document, DocumentType documentType, String strategy, String markdown,
-            Integer maxTokens, Double overlapRatio) {
+            Integer maxTokens, Double overlapRatio, UUID conversationId) {
         log.info("Ingestion {} → vector store {}", document, documentType.getValue());
 
         IChunkingService chunkingService = chunkingStrategyFactory.getStrategy(strategy);
         List<String> sections = maxTokens != null
                 ? chunkingService.chunkDocument(markdown, new ChunkingConfig(
-                        maxTokens, overlapRatio != null ? overlapRatio : ChunkingConfig.DEFAULT_OVERLAP_RATIO))
+                maxTokens, overlapRatio != null ? overlapRatio : ChunkingConfig.DEFAULT_OVERLAP_RATIO))
                 : chunkingService.chunkDocument(markdown);
 
-        // Les blocs PDF découpés par ParsingService (dossier blocks/) sont encore sur disque à ce stade :
-        // on les réutilise pour associer un numéro de page à chaque section, avant qu'un prochain upload ne les remplace.
         Map<String, List<PageRange>> pageRangesByTitle = pageMetadataResolver.loadSectionPageRangesFromPages();
         Map<String, AtomicInteger> titleOccurrences = new HashMap<>();
 
@@ -94,15 +96,10 @@ public class DocumentService implements IDocumentService {
             pages.add(pageRange != null ? pageRange.start() : null);
         }
 
-        List<Chunk> stored = chunkStorageService.store(chunks, pages, document, documentType);
+        List<Chunk> stored = chunkStorageService.store(chunks, pages, document, documentType, conversationId);
 
         log.info("Document {} ingéré dans {} ({} chunks)", document, documentType.getValue(), stored.size());
-        return new DocumentUploadResponseDto(
-                "OK",
-                document,
-                stored.size(),
-                stored
-        );
+        return new DocumentUploadResponseDto("OK", document, stored.size(), stored, conversationId);
     }
 
     private String resolveDocumentName(MultipartFile file) {

@@ -2,6 +2,7 @@ package com.talan.finrag.service;
 
 import com.talan.finrag.dto.ChatMessageDto;
 import com.talan.finrag.dto.ConversationHistoryDto;
+import com.talan.finrag.dto.ConversationSummaryDto;
 
 import java.util.List;
 import java.util.UUID;
@@ -19,4 +20,10 @@ public interface IConversationService {
     void appendMessage(UUID conversationId, String role, String content);
 
     ConversationHistoryDto getConversation(UUID conversationId);
+
+    /**
+     * Toutes les conversations, la plus récente en premier — pour la barre latérale façon
+     * ChatGPT/Claude.
+     */
+    List<ConversationSummaryDto> listConversations();
 }

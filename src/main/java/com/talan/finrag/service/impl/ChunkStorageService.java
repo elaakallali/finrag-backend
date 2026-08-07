@@ -47,7 +47,7 @@ public class ChunkStorageService implements IChunkStorageService {
                 metadata.put("page", page);
             }
             if (conversationId != null) {
-                metadata.put("conversationId", conversationId.toSt&ring());
+                metadata.put("conversationId", conversationId.toString());
             }
 
             documents.add(new Document(chunk.content(), metadata));
