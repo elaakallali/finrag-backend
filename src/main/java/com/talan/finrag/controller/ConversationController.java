@@ -11,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.codec.ServerSentEvent;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -20,8 +21,8 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import reactor.core.publisher.Flux;
-import reactor.core.publisher.Mono;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -33,24 +34,28 @@ public class ConversationController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Mono<ConversationDto> create(@RequestParam(required = false) String title) {
+    public ConversationDto create(@RequestParam(required = false) String title) {
         return conversationService.create(title);
     }
 
     @GetMapping
-    public Flux<ConversationDto> list() {
-        // GET /api/conversations → utilise par le front (store.load / store.refresh)
-        // pour afficher / mettre a jour la sidebar (titres inclus)
+    public List<ConversationDto> list() {
         return conversationService.list();
     }
 
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable UUID id) {
+        conversationService.delete(id);
+    }
+
     @GetMapping("/{id}/messages")
-    public Flux<ChatMessageDto> getMessages(@PathVariable UUID id) {
+    public List<ChatMessageDto> getMessages(@PathVariable UUID id) {
         return conversationService.getMessages(id);
     }
 
     @PostMapping("/{id}/ask")
-    public Mono<RagQueryResponseDto> ask(
+    public RagQueryResponseDto ask(
             @PathVariable UUID id,
             @RequestParam String question
     ) {
@@ -70,7 +75,6 @@ public class ConversationController {
                         .build());
     }
 
-    /** Upload multipart : reste en reponse classique. */
     @PostMapping("/{id}/upload")
     public ResponseEntity<IngestionResponseDto> upload(
             @PathVariable UUID id,

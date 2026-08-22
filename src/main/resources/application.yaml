@@ -7,8 +7,19 @@ spring:
     username: postgres
     password: postgres
     driver-class-name: org.postgresql.Driver
+    hikari:
+      # true = les inserts PgVectorStore (JdbcTemplate) sont bien persistés.
+      # Les @Transactional JPA désactivent autoCommit le temps de la transaction.
+      auto-commit: true
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 20000
+      idle-timeout: 300000
+      max-lifetime: 600000
+      leak-detection-threshold: 30000
 
   jpa:
+    open-in-view: false
     hibernate:
       ddl-auto: update
     show-sql: true
@@ -37,6 +48,9 @@ server:
   port: 8081
 
 finrag:
+  jwt:
+    secret: FinRagJwtSecretKeyMustBeAtLeast256BitsLongForHs256Algorithm2024!
+    expiration-ms: 86400000
   parser:
     python-executable: parser-service/venv/Scripts/python.exe
     split-script-path: parser-service/split_blocks.py

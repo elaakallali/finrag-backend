@@ -9,6 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.document.Document;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -27,6 +28,7 @@ public class ChunkStorageService implements IChunkStorageService {
     private final VectorStoreProperties vectorStoreProperties;
 
     @Override
+    @Transactional
     public List<Chunk> store(
             List<Chunk> chunks,
             String document,
@@ -35,10 +37,14 @@ public class ChunkStorageService implements IChunkStorageService {
             UUID ingestionId,
             UUID conversationId
     ) {
+        if (chunks == null || chunks.isEmpty()) {
+            throw new IllegalArgumentException("Aucun chunk a indexer pour " + document);
+        }
+
         log.info("[VECTOR STORE] Preparation de {} chunks pour '{}' → table {}",
                 chunks.size(), document, documentType.getValue());
 
-        // Un meme fichier ne doit pas etre indexe plusieurs fois : on remplace les anciens chunks
+        // Remplace les anciens chunks du meme fichier dans ce store
         deleteByFilename(document, documentType);
 
         List<Document> documents = new ArrayList<>();
@@ -64,14 +70,37 @@ public class ChunkStorageService implements IChunkStorageService {
             documents.add(new Document(chunk.content(), metadata));
         }
 
-        log.info("[VECTOR STORE] Embedding + insertion en cours...");
+        log.info("[VECTOR STORE] Embedding + insertion en cours ({} documents)...", documents.size());
         vectorStoreRouter.get(documentType).add(documents);
 
-        log.info("[VECTOR STORE] {} chunks indexes dans {}", chunks.size(), documentType.getValue());
+        // Verification : evite un faux statut INDEXED si rien n'a ete persisté
+        if (ingestionId != null) {
+            int persisted = countByIngestionId(ingestionId, documentType);
+            if (persisted <= 0) {
+                throw new IllegalStateException(
+                        "Aucun chunk persisté dans " + tableName(documentType)
+                                + " apres indexation (ingestionId=" + ingestionId + ")"
+                );
+            }
+            log.info("[VECTOR STORE] Verification OK : {} chunks en base pour ingestionId={}",
+                    persisted, ingestionId);
+        } else {
+            int persisted = countByFilename(document, documentType);
+            if (persisted <= 0) {
+                throw new IllegalStateException(
+                        "Aucun chunk persisté dans " + tableName(documentType)
+                                + " apres indexation (fichier=" + document + ")"
+                );
+            }
+            log.info("[VECTOR STORE] Verification OK : {} chunks en base pour '{}'",
+                    persisted, document);
+        }
+
         return chunks;
     }
 
     @Override
+    @Transactional
     public int deleteByIngestionId(UUID ingestionId, DocumentType documentType) {
         String tableName = tableName(documentType);
         log.info("Suppression des chunks pour ingestionId={} dans {}", ingestionId, tableName);
@@ -82,6 +111,7 @@ public class ChunkStorageService implements IChunkStorageService {
     }
 
     @Override
+    @Transactional
     public int deleteByFilename(String filename, DocumentType documentType) {
         String tableName = tableName(documentType);
         log.info("Suppression des anciens chunks de '{}' dans {}", filename, tableName);
@@ -93,10 +123,31 @@ public class ChunkStorageService implements IChunkStorageService {
     }
 
     @Override
+    @Transactional
     public void clearTable(DocumentType documentType) {
         String tableName = tableName(documentType);
         log.info("Vidage de la table {}", tableName);
         jdbcTemplate.execute("TRUNCATE TABLE " + tableName);
+    }
+
+    private int countByIngestionId(UUID ingestionId, DocumentType documentType) {
+        Integer count = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM " + tableName(documentType) + " WHERE metadata->>'ingestionId' = ?",
+                Integer.class,
+                ingestionId.toString()
+        );
+        return count != null ? count : 0;
+    }
+
+    private int countByFilename(String filename, DocumentType documentType) {
+        Integer count = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM " + tableName(documentType)
+                        + " WHERE metadata->>'filename' = ? OR metadata->>'source' = ?",
+                Integer.class,
+                filename,
+                filename
+        );
+        return count != null ? count : 0;
     }
 
     private String tableName(DocumentType documentType) {

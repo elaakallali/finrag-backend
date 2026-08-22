@@ -7,23 +7,23 @@ import com.talan.finrag.dto.IngestionResponseDto;
 import com.talan.finrag.dto.RagQueryResponseDto;
 import org.springframework.web.multipart.MultipartFile;
 import reactor.core.publisher.Flux;
-import reactor.core.publisher.Mono;
 
+import java.util.List;
 import java.util.UUID;
 
 public interface IConversationService {
 
-    Mono<ConversationDto> create(String title);
+    ConversationDto create(String title);
 
-    Flux<ConversationDto> list();
+    List<ConversationDto> list();
 
-    Flux<ChatMessageDto> getMessages(UUID conversationId);
+    List<ChatMessageDto> getMessages(UUID conversationId);
 
-    Mono<RagQueryResponseDto> ask(UUID conversationId, String question);
+    RagQueryResponseDto ask(UUID conversationId, String question);
 
+    /** Stream SSE uniquement (réactif). */
     Flux<ChatStreamEvent> askStream(UUID conversationId, String question);
 
-    /** Upload multipart : reste bloquant (plus simple avec MVC). */
     IngestionResponseDto upload(
             UUID conversationId,
             MultipartFile file,
@@ -31,4 +31,6 @@ public interface IConversationService {
             Integer chunkSize,
             Integer overlap
     );
+
+    void delete(UUID conversationId);
 }

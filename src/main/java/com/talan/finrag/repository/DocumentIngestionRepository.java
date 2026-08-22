@@ -20,6 +20,8 @@ public interface DocumentIngestionRepository extends JpaRepository<DocumentInges
     /** Documents rattaches a une conversation (jointure conversation_id). */
     List<DocumentIngestion> findByConversation_IdOrderByUploadedAtDesc(UUID conversationId);
 
+    void deleteByConversation_Id(UUID conversationId);
+
     @Query("""
             SELECT new com.talan.finrag.dto.DocumentSummaryDto(
                 d.id, d.filename, d.documentType, d.chunkingStrategy, d.chunkSize,

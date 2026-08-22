@@ -7,10 +7,13 @@ import com.talan.finrag.dto.IngestionResponseDto;
 import com.talan.finrag.dto.RagQueryResponseDto;
 import com.talan.finrag.entity.ChatMessage;
 import com.talan.finrag.entity.Conversation;
+import com.talan.finrag.entity.User;
 import com.talan.finrag.enums.DocumentType;
 import com.talan.finrag.enums.MessageRole;
 import com.talan.finrag.repository.ChatMessageRepository;
 import com.talan.finrag.repository.ConversationRepository;
+import com.talan.finrag.repository.DocumentIngestionRepository;
+import com.talan.finrag.security.CurrentUserService;
 import com.talan.finrag.service.IConversationService;
 import com.talan.finrag.service.IDocumentHistoryService;
 import com.talan.finrag.service.IRagQueryService;
@@ -18,7 +21,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 import reactor.core.publisher.Flux;
@@ -38,35 +41,47 @@ public class ConversationService implements IConversationService {
 
     private final ConversationRepository conversationRepository;
     private final ChatMessageRepository chatMessageRepository;
+    private final DocumentIngestionRepository documentIngestionRepository;
     private final IRagQueryService ragQueryService;
     private final IDocumentHistoryService documentHistoryService;
     private final ConversationTitleService conversationTitleService;
+    private final CurrentUserService currentUserService;
+    private final TransactionTemplate transactionTemplate;
 
     @Override
-    public Mono<ConversationDto> create(String title) {
-        return Mono.fromCallable(() -> createBlocking(title))
-                .subscribeOn(Schedulers.boundedElastic());
+    public ConversationDto create(String title) {
+        User owner = currentUserService.requireCurrentUser();
+        return createBlocking(title, owner);
     }
 
     @Override
-    public Flux<ConversationDto> list() {
-        // Liste reactive pour le front : chaque DTO contient le title actuel (defaut ou Ollama)
-        return Mono.fromCallable(this::listBlocking)
-                .subscribeOn(Schedulers.boundedElastic())
-                .flatMapMany(Flux::fromIterable);
+    public List<ConversationDto> list() {
+        Long userId = currentUserService.requireCurrentUserId();
+        return listBlocking(userId);
     }
 
     @Override
-    public Flux<ChatMessageDto> getMessages(UUID conversationId) {
-        return Mono.fromCallable(() -> getMessagesBlocking(conversationId))
-                .subscribeOn(Schedulers.boundedElastic())
-                .flatMapMany(Flux::fromIterable);
+    public void delete(UUID conversationId) {
+        Long userId = currentUserService.requireCurrentUserId();
+        transactionTemplate.executeWithoutResult(status -> {
+            Conversation conversation = findOwnedConversation(conversationId, userId);
+            chatMessageRepository.deleteByConversationId(conversationId);
+            documentIngestionRepository.deleteByConversation_Id(conversationId);
+            conversationRepository.delete(conversation);
+            log.info("Conversation {} supprimée (userId={})", conversationId, userId);
+        });
     }
 
     @Override
-    public Mono<RagQueryResponseDto> ask(UUID conversationId, String question) {
-        return Mono.fromCallable(() -> askBlocking(conversationId, question))
-                .subscribeOn(Schedulers.boundedElastic());
+    public List<ChatMessageDto> getMessages(UUID conversationId) {
+        Long userId = currentUserService.requireCurrentUserId();
+        return getMessagesBlocking(conversationId, userId);
+    }
+
+    @Override
+    public RagQueryResponseDto ask(UUID conversationId, String question) {
+        Long userId = currentUserService.requireCurrentUserId();
+        return askBlocking(conversationId, question, userId);
     }
 
     @Override
@@ -75,22 +90,22 @@ public class ConversationService implements IConversationService {
             return Flux.just(ChatStreamEvent.error("La question est vide"));
         }
 
+        // Capturer l'auth sur le thread HTTP (avant le stream ASYNC)
+        Long userId = currentUserService.requireCurrentUserId();
         String trimmedQuestion = question.trim();
         StringBuilder fullAnswer = new StringBuilder();
 
-        return Mono.fromCallable(() -> saveUserMessage(conversationId, trimmedQuestion))
+        return Mono.fromCallable(() -> saveUserMessage(conversationId, trimmedQuestion, userId))
                 .subscribeOn(Schedulers.boundedElastic())
-                .flatMapMany(conversation -> ragQueryService.askStream(trimmedQuestion, conversationId)
+                .flatMapMany(conversationIdSaved -> ragQueryService.askStream(trimmedQuestion, conversationIdSaved)
                         .doOnNext(event -> {
                             if ("token".equals(event.type()) && event.text() != null) {
                                 fullAnswer.append(event.text());
                             }
                         })
-                        // Apres le stream RAG : sauver la reponse, generer le titre, puis envoyer "done"
                         .concatWith(Mono.fromCallable(() -> {
-                                    saveAssistantMessage(conversation, fullAnswer.toString());
-                                    // Titre Ollama UNIQUEMENT si encore "Nouvelle discussion"
-                                    maybeUpdateTitleWithLlm(conversation, trimmedQuestion);
+                                    saveAssistantMessage(conversationIdSaved, fullAnswer.toString());
+                                    maybeUpdateTitleWithLlm(conversationIdSaved, trimmedQuestion, userId);
                                     return ChatStreamEvent.done();
                                 })
                                 .subscribeOn(Schedulers.boundedElastic())
@@ -101,50 +116,60 @@ public class ConversationService implements IConversationService {
                 ));
     }
 
-    @Transactional
-    protected Conversation saveUserMessage(UUID conversationId, String question) {
-        Conversation conversation = findConversation(conversationId);
-        chatMessageRepository.save(
-                ChatMessage.builder()
-                        .conversation(conversation)
-                        .role(MessageRole.USER)
-                        .content(question)
-                        .createdAt(Instant.now())
-                        .build()
-        );
-        return conversation;
+    private UUID saveUserMessage(UUID conversationId, String question, Long userId) {
+        return transactionTemplate.execute(status -> {
+            Conversation conversation = findOwnedConversation(conversationId, userId);
+            chatMessageRepository.save(
+                    ChatMessage.builder()
+                            .conversation(conversation)
+                            .role(MessageRole.USER)
+                            .content(question)
+                            .createdAt(Instant.now())
+                            .build()
+            );
+            return conversation.getId();
+        });
     }
 
-    @Transactional
-    protected void saveAssistantMessage(Conversation conversation, String answer) {
-        chatMessageRepository.save(
-                ChatMessage.builder()
-                        .conversation(conversation)
-                        .role(MessageRole.ASSISTANT)
-                        .content(answer != null ? answer : "")
-                        .createdAt(Instant.now())
-                        .build()
-        );
+    private void saveAssistantMessage(UUID conversationId, String answer) {
+        transactionTemplate.executeWithoutResult(status -> {
+            Conversation conversation = conversationRepository.findById(conversationId)
+                    .orElseThrow(() -> new ResponseStatusException(
+                            HttpStatus.NOT_FOUND,
+                            "Conversation introuvable : " + conversationId
+                    ));
+            chatMessageRepository.save(
+                    ChatMessage.builder()
+                            .conversation(conversation)
+                            .role(MessageRole.ASSISTANT)
+                            .content(answer != null ? answer : "")
+                            .createdAt(Instant.now())
+                            .build()
+            );
+        });
     }
 
-    /**
-     * Met a jour le titre via Ollama si (et seulement si) il vaut encore DEFAULT_TITLE.
-     * Ainsi la 2e, 3e… question ne regenere pas le titre.
-     */
-    @Transactional
-    protected void maybeUpdateTitleWithLlm(Conversation conversation, String question) {
-        Conversation managed = findConversation(conversation.getId());
+    private void maybeUpdateTitleWithLlm(UUID conversationId, String question, Long userId) {
+        Boolean needsTitle = transactionTemplate.execute(status -> {
+            Conversation managed = findOwnedConversation(conversationId, userId);
+            return DEFAULT_TITLE.equals(managed.getTitle());
+        });
 
-        // Deja un vrai titre → on ne touche a rien
-        if (!DEFAULT_TITLE.equals(managed.getTitle())) {
+        if (!Boolean.TRUE.equals(needsTitle)) {
             return;
         }
 
-        // Appel Ollama + nettoyage (voir ConversationTitleService)
         String generated = conversationTitleService.generateFromQuestion(question);
-        managed.setTitle(generated);
-        conversationRepository.save(managed);
-        log.info("Titre conversation {} mis a jour : {}", managed.getId(), generated);
+
+        transactionTemplate.executeWithoutResult(status -> {
+            Conversation managed = findOwnedConversation(conversationId, userId);
+            if (!DEFAULT_TITLE.equals(managed.getTitle())) {
+                return;
+            }
+            managed.setTitle(generated);
+            conversationRepository.save(managed);
+            log.info("Titre conversation {} mis a jour : {}", managed.getId(), generated);
+        });
     }
 
     @Override
@@ -155,7 +180,8 @@ public class ConversationService implements IConversationService {
             Integer chunkSize,
             Integer overlap
     ) {
-        findConversation(conversationId);
+        Long userId = currentUserService.requireCurrentUserId();
+        transactionTemplate.executeWithoutResult(status -> findOwnedConversation(conversationId, userId));
 
         String resolvedStrategy = (strategy == null || strategy.isBlank()) ? "TABLE_AWARE" : strategy;
 
@@ -169,80 +195,79 @@ public class ConversationService implements IConversationService {
         );
     }
 
-    @Transactional
-    protected ConversationDto createBlocking(String title) {
-        String resolvedTitle = (title == null || title.isBlank()) ? DEFAULT_TITLE : title.trim();
+    private ConversationDto createBlocking(String title, User owner) {
+        return transactionTemplate.execute(status -> {
+            String resolvedTitle = (title == null || title.isBlank()) ? DEFAULT_TITLE : title.trim();
+            Conversation conversation = conversationRepository.save(
+                    Conversation.builder()
+                            .title(resolvedTitle)
+                            .createdAt(Instant.now())
+                            .user(owner)
+                            .build()
+            );
+            return toConversationDto(conversation);
+        });
+    }
 
-        Conversation conversation = conversationRepository.save(
-                Conversation.builder()
-                        .title(resolvedTitle)
-                        .createdAt(Instant.now())
-                        .build()
+    private List<ConversationDto> listBlocking(Long userId) {
+        return transactionTemplate.execute(status ->
+                conversationRepository.findByUserIdOrderByCreatedAtDesc(userId).stream()
+                        .map(this::toConversationDto)
+                        .toList()
         );
-
-        return toConversationDto(conversation);
     }
 
-    /** Lit toutes les conversations en base (titre inclus) pour la sidebar. */
-    @Transactional(readOnly = true)
-    protected List<ConversationDto> listBlocking() {
-        return conversationRepository.findAllByOrderByCreatedAtDesc().stream()
-                .map(this::toConversationDto)
-                .toList();
+    private List<ChatMessageDto> getMessagesBlocking(UUID conversationId, Long userId) {
+        return transactionTemplate.execute(status -> {
+            findOwnedConversation(conversationId, userId);
+            return chatMessageRepository.findByConversationIdOrderByCreatedAtAsc(conversationId).stream()
+                    .map(this::toMessageDto)
+                    .toList();
+        });
     }
 
-    @Transactional(readOnly = true)
-    protected List<ChatMessageDto> getMessagesBlocking(UUID conversationId) {
-        findConversation(conversationId);
-        return chatMessageRepository.findByConversationIdOrderByCreatedAtAsc(conversationId).stream()
-                .map(this::toMessageDto)
-                .toList();
-    }
-
-    @Transactional
-    protected RagQueryResponseDto askBlocking(UUID conversationId, String question) {
-        Conversation conversation = findConversation(conversationId);
-
+    private RagQueryResponseDto askBlocking(UUID conversationId, String question, Long userId) {
         if (question == null || question.isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La question est vide");
         }
 
         String trimmedQuestion = question.trim();
+        transactionTemplate.executeWithoutResult(status -> findOwnedConversation(conversationId, userId));
+
         RagQueryResponseDto response = ragQueryService.ask(trimmedQuestion, conversationId);
 
-        chatMessageRepository.save(
-                ChatMessage.builder()
-                        .conversation(conversation)
-                        .role(MessageRole.USER)
-                        .content(trimmedQuestion)
-                        .createdAt(Instant.now())
-                        .build()
-        );
+        transactionTemplate.executeWithoutResult(status -> {
+            Conversation conversation = findOwnedConversation(conversationId, userId);
+            chatMessageRepository.save(
+                    ChatMessage.builder()
+                            .conversation(conversation)
+                            .role(MessageRole.USER)
+                            .content(trimmedQuestion)
+                            .createdAt(Instant.now())
+                            .build()
+            );
+            chatMessageRepository.save(
+                    ChatMessage.builder()
+                            .conversation(conversation)
+                            .role(MessageRole.ASSISTANT)
+                            .content(response.answer() != null ? response.answer() : "")
+                            .createdAt(Instant.now())
+                            .build()
+            );
+        });
 
-        chatMessageRepository.save(
-                ChatMessage.builder()
-                        .conversation(conversation)
-                        .role(MessageRole.ASSISTANT)
-                        .content(response.answer() != null ? response.answer() : "")
-                        .createdAt(Instant.now())
-                        .build()
-        );
-
-        // Meme logique titre pour l'API non-stream (POST /ask)
-        maybeUpdateTitleWithLlm(conversation, trimmedQuestion);
-
+        maybeUpdateTitleWithLlm(conversationId, trimmedQuestion, userId);
         return response;
     }
 
-    private Conversation findConversation(UUID conversationId) {
-        return conversationRepository.findById(conversationId)
+    private Conversation findOwnedConversation(UUID conversationId, Long userId) {
+        return conversationRepository.findByIdAndUserId(conversationId, userId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Conversation introuvable : " + conversationId
                 ));
     }
 
-    /** Mapping entite → DTO : c'est ce title que la sidebar affiche. */
     private ConversationDto toConversationDto(Conversation conversation) {
         return new ConversationDto(
                 conversation.getId(),
